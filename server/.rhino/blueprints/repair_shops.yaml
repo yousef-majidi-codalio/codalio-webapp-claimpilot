@@ -1,0 +1,180 @@
+model: RepairShop
+slug: repair_shops
+table: repair_shops
+
+options:
+  belongs_to_organization: true
+  pagination: true
+  per_page: 25
+
+columns:
+  name:
+    type: string
+    nullable: false
+    filterable: true
+    sortable: true
+    searchable: true
+  certification_number:
+    type: string
+    nullable: true
+    searchable: true
+  partner_code:
+    type: string
+    nullable: true
+    filterable: true
+    searchable: true
+  certification_status:
+    type: string
+    default: "Active"
+    filterable: true
+  contact_name:
+    type: string
+    nullable: true
+  contact_email:
+    type: string
+    nullable: true
+  phone_number:
+    type: string
+    nullable: true
+  street_address:
+    type: string
+    nullable: true
+  city:
+    type: string
+    nullable: true
+    filterable: true
+  state:
+    type: string
+    nullable: true
+    filterable: true
+  postal_code:
+    type: string
+    nullable: true
+    filterable: true
+    searchable: true
+  payout_account_token:
+    type: string
+    nullable: true
+  rating:
+    type: decimal
+    precision: 3
+    scale: 1
+    nullable: true
+    sortable: true
+  review_count:
+    type: integer
+    default: 0
+    sortable: true
+  distance_miles:
+    type: decimal
+    precision: 5
+    scale: 1
+    nullable: true
+    sortable: true
+  next_bay_slot:
+    type: string
+    nullable: true
+  tags:
+    type: json
+    nullable: true
+  badges:
+    type: json
+    nullable: true
+  accepts_rtp:
+    type: boolean
+    default: true
+    filterable: true
+  hourly_labor_rate:
+    type: decimal
+    precision: 10
+    scale: 2
+    nullable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: hasMany
+    model: Claim
+  - type: hasMany
+    model: Settlement
+  - type: hasMany
+    model: InsurancePolicy
+
+permissions:
+  policyholder:
+    actions: [index, show]
+    show_fields: "*"
+    hidden_fields:
+      - payout_account_token
+    create_fields: []
+    update_fields: []
+  adjuster:
+    actions: [index, show]
+    show_fields:
+      - id
+      - name
+      - certification_number
+      - partner_code
+      - certification_status
+      - contact_name
+      - contact_email
+      - phone_number
+      - street_address
+      - city
+      - state
+      - postal_code
+      - rating
+      - review_count
+      - distance_miles
+      - next_bay_slot
+      - tags
+      - badges
+      - accepts_rtp
+      - hourly_labor_rate
+    create_fields: []
+    update_fields: []
+  claims_manager:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields:
+      - name
+      - certification_number
+      - partner_code
+      - certification_status
+      - contact_name
+      - contact_email
+      - phone_number
+      - street_address
+      - city
+      - state
+      - postal_code
+      - payout_account_token
+      - rating
+      - review_count
+      - distance_miles
+      - next_bay_slot
+      - tags
+      - badges
+      - accepts_rtp
+      - hourly_labor_rate
+    update_fields:
+      - name
+      - certification_number
+      - partner_code
+      - certification_status
+      - contact_name
+      - contact_email
+      - phone_number
+      - street_address
+      - city
+      - state
+      - postal_code
+      - payout_account_token
+      - rating
+      - review_count
+      - distance_miles
+      - next_bay_slot
+      - tags
+      - badges
+      - accepts_rtp
+      - hourly_labor_rate

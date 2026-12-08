@@ -1,0 +1,270 @@
+{
+  "gaps": [
+    {
+      "code": "SITEMAP_PAGE_NO_AC",
+      "severity": "high",
+      "message": "Sitemap page 'Claim Details' (/claims/:id) has no user story with acceptance criteria: no story describes the claim dossier (status timeline, document/photos viewer, extracted line items, settlement math).",
+      "path": "/claims/:id",
+      "page_name": "Claim Details",
+      "compensation_hint": "Plan the Claim Detail dossier screen (prototype page ClaimDetail.tsx), add a ui-handoff entry with data/action contracts, and add a compensated AC row."
+    },
+    {
+      "code": "PROTECTED_ROUTE_NO_AUTH_AC",
+      "severity": "high",
+      "message": "Sitemap routes /claims/:id and /claims/:id/status are authenticated policyholder routes but no acceptance criterion states the unauthenticated redirect. Only /claims/:id/approved has an explicit auth AC.",
+      "path": "/claims/:id/status",
+      "page_name": "Claim Processing Status",
+      "compensation_hint": "Add a compensated AC row for the /login redirect on /claims/:id and /claims/:id/status, plus a frontend route guard Extra and ui-handoff roles/auth fields."
+    },
+    {
+      "code": "DATA_MODEL_UX_MISMATCH",
+      "severity": "high",
+      "message": "User stories require adjusters to view and correct individual OCR-extracted repair line items (part description, OEM vs aftermarket, part cost, labor hours) with per-field override auditing, and the prototype renders line-item tables on five pages, but the PRD data model only stores an opaque extracted_data_json blob on DocumentExtraction.",
+      "path": "/adjuster/claims/:id",
+      "compensation_hint": "Add a ClaimLineItem model (claim_id, claim_document_id, category, description, part_type, part_cost, labor_hours, labor_rate, amount, benchmark_amount, variance_percent, confidence_score, verified) plus a compensated AC row."
+    },
+    {
+      "code": "DATA_MODEL_UX_MISMATCH",
+      "severity": "high",
+      "message": "Stories require a real-time concurrency lock that displays the holding adjuster's name and is automatically cleared at the end of the work shift, but Claim has no lock-owner, lock-timestamp or lock-expiry columns.",
+      "path": "/adjuster/claims",
+      "page_name": "Adjuster Claims Queue",
+      "compensation_hint": "Add locked_by_email, locked_by_name, locked_at, lock_expires_at and handoff_notes columns to Claim, a lock/unlock/assign custom endpoint, and a shift-end auto-release job Extra; add a compensated AC row."
+    },
+    {
+      "code": "DATA_MODEL_UX_MISMATCH",
+      "severity": "medium",
+      "message": "Stories require charging the policyholder's payment method on file for the deductible and recording the charge reference, but neither a payment method nor its verified/tokenized state exists on any PRD model (Settlement only has a free-text payment_method).",
+      "path": "/claims/new/repair-shop",
+      "page_name": "Certified Repair Shop Selection",
+      "compensation_hint": "Add payment_method_type/label/expires/verified fields to InsurancePolicy and deductible_charge_reference to Settlement; add a compensated AC row."
+    },
+    {
+      "code": "FLOW_JOURNEY_MISMATCH",
+      "severity": "medium",
+      "message": "navigation_design describes a 3-step FNOL stepper (/claims/new -> /claims/new/documents -> /claims/:id/status) while user_flows and user_journeys describe 4 steps including /claims/new/repair-shop; the prototype ships a 4-step stepper.",
+      "path": "/claims/new/repair-shop",
+      "page_name": "Certified Repair Shop Selection",
+      "compensation_hint": "Plan the more complete 4-step flow (user_flows + prototype): incident -> documents -> repair shop & deductible -> status. Keep the shared stepper at 4 steps; add a compensated AC row."
+    },
+    {
+      "code": "VAGUE_STORY_ROLE",
+      "severity": "medium",
+      "message": "The registration story uses as_a 'guest', which does not exist in the role registry (policyholder/adjuster/claims_manager).",
+      "path": "/register",
+      "page_name": "Register",
+      "compensation_hint": "Treat 'guest' as an unauthenticated visitor: /register and /login are public pages; completing registration creates a user with the policyholder role. Document the mapping in the plan and add a compensated AC row."
+    },
+    {
+      "code": "PRD_PROTOTYPE_BEHAVIOR_GAP",
+      "severity": "medium",
+      "message": "Criterion 'Report data can be exported to CSV format with columns claim_id, incident_date, filing_date, resolution_date, decision_type, payout_amount, assigned_adjuster' has no control or handler in the prototype Analytics page.",
+      "path": "/admin/analytics",
+      "page_name": "Operations Analytics",
+      "compensation_hint": "Add a behavior_task on AdminAnalytics for a scaffolded Export CSV control wired to GET /api/{org}/analytics/claims.csv."
+    },
+    {
+      "code": "PRD_PROTOTYPE_BEHAVIOR_GAP",
+      "severity": "medium",
+      "message": "Criterion 'Manager can filter metrics by date range, adjuster team, loss category (collision, comprehensive, glass), and severity' has no filter controls in the prototype Analytics page.",
+      "path": "/admin/analytics",
+      "page_name": "Operations Analytics",
+      "compensation_hint": "Add a behavior_task implementing date-range/team/category/severity filters wired to the analytics aggregate endpoint query params."
+    },
+    {
+      "code": "PRD_PROTOTYPE_BEHAVIOR_GAP",
+      "severity": "medium",
+      "message": "Criteria 'Denying or reducing a claim requires selecting a standard policy reason code and entering an adjuster narrative' and SIU referral with mandatory narrative have no deny action, reason-code selector or narrative input in the prototype workbench action dock.",
+      "path": "/adjuster/claims/:id",
+      "page_name": "Claim Adjudication Workbench",
+      "compensation_hint": "Add behavior_tasks for Deny (reason code + narrative) and SIU referral (mandatory rationale) wired to POST /api/{org}/claims/:id/disposition."
+    },
+    {
+      "code": "PRD_PROTOTYPE_BEHAVIOR_GAP",
+      "severity": "medium",
+      "message": "Criterion 'Adjuster can dismiss non-fraudulent false alarms by providing a justification note, which updates the claim status to Risk Cleared' has no control in the prototype fraud tab.",
+      "path": "/adjuster/claims/:id",
+      "page_name": "Claim Adjudication Workbench",
+      "compensation_hint": "Add a behavior_task for a Risk Cleared action with mandatory justification wired to the disposition endpoint."
+    },
+    {
+      "code": "PRD_PROTOTYPE_BEHAVIOR_GAP",
+      "severity": "medium",
+      "message": "Criterion 'Saving updated STP rules requires re-authentication' has no re-authentication step in the prototype STP rules page (Commit button saves directly).",
+      "path": "/admin/stp-rules",
+      "page_name": "STP Rules Engine",
+      "compensation_hint": "Add a behavior_task inserting a re-authentication modal before commit, wired to POST /api/{org}/stp_policy_rules/:id/verify_and_commit."
+    },
+    {
+      "code": "PRD_PROTOTYPE_BEHAVIOR_GAP",
+      "severity": "medium",
+      "message": "Criterion 'session auto-locks after 15 minutes of inactivity' after PHI unmasking has no timer/handler in the prototype HIPAA modal or workbench.",
+      "path": "/adjuster/claims/:id",
+      "page_name": "Claim Adjudication Workbench",
+      "compensation_hint": "Add a behavior_task: 15-minute inactivity timer that re-masks PHI locally and calls the PHI lock endpoint."
+    },
+    {
+      "code": "PRD_PROTOTYPE_BEHAVIOR_GAP",
+      "severity": "medium",
+      "message": "Criterion 'If deductible payment charge fails, system prompts policyholder to update payment method with an alert and holds shop disbursement' has no failure path in the prototype settlement/approval pages.",
+      "path": "/claims/:id/approved",
+      "page_name": "Auto-Approval Confirmation",
+      "compensation_hint": "Add a behavior_task rendering the failed-charge alert and update-payment-method action when Settlement payment_status is failed/held."
+    },
+    {
+      "code": "PRD_PROTOTYPE_BEHAVIOR_GAP",
+      "severity": "low",
+      "message": "Criterion 'Adjusters can manually release a claimed file back into the unassigned shared queue with handoff notes' — the prototype Release action carries no handoff-notes input.",
+      "path": "/adjuster/claims",
+      "page_name": "Adjuster Claims Queue",
+      "compensation_hint": "Add a behavior_task: release dialog with required handoff notes wired to POST /api/{org}/claims/:id/unlock."
+    },
+    {
+      "code": "PRD_PROTOTYPE_BEHAVIOR_GAP",
+      "severity": "low",
+      "message": "Criterion 'with an option to defer or modify shop selection at /claims/:id/approved' has no shop-change control on the approval confirmation page.",
+      "path": "/claims/:id/approved",
+      "page_name": "Auto-Approval Confirmation",
+      "compensation_hint": "Add a behavior_task / scaffolded control linking to repair-shop selection for the claim."
+    },
+    {
+      "code": "PRD_PROTOTYPE_BEHAVIOR_GAP",
+      "severity": "low",
+      "message": "Criterion 'Manager can search and filter audit logs by user ID, claim ID, event category, date range, and severity level' — the prototype audit log offers search and category only, with no date-range or severity filters.",
+      "path": "/admin/audit-log",
+      "page_name": "Compliance Audit Log",
+      "compensation_hint": "Add a behavior_task for date-range and severity filters wired to audit_logs filter query params."
+    }
+  ],
+  "summary": {
+    "gap_count": 17,
+    "high_severity": 4,
+    "medium_severity": 11,
+    "low_severity": 2,
+    "sitemap_page_count": 15,
+    "user_story_count": 15,
+    "key_feature_count": 6
+  },
+  "role_registry": [
+    {
+      "id": "policyholder",
+      "label": "Policyholder",
+      "prd_sources": [
+        "Alex Rivera persona (application role: policyholder)",
+        "user_story as_a: policyholder (7 stories)",
+        "user_flow primary_role: policyholder",
+        "navigation_design: Policyholder Experience"
+      ],
+      "auth": "required"
+    },
+    {
+      "id": "adjuster",
+      "label": "Claims Adjuster",
+      "prd_sources": [
+        "Brenda Vance persona (application role: adjuster)",
+        "user_story as_a: adjuster (5 stories)",
+        "user_flow primary_role: adjuster",
+        "navigation_design: Claims Adjuster Experience"
+      ],
+      "auth": "required"
+    },
+    {
+      "id": "claims_manager",
+      "label": "Claims Operations Manager",
+      "prd_sources": [
+        "Marcus Chen persona (application role: claims_manager)",
+        "user_story as_a: claims_manager (3 stories)",
+        "user_flow primary_role: claims_manager",
+        "navigation_design: Claims Operations Manager Experience"
+      ],
+      "auth": "required"
+    },
+    {
+      "id": "guest",
+      "label": "Unauthenticated visitor",
+      "prd_sources": [
+        "user_story as_a: guest (registration story)",
+        "Public sitemap nodes /, /login, /register"
+      ],
+      "auth": "none"
+    }
+  ],
+  "coverage_matrix": [
+    {
+      "key_feature": "Self-Service Claim Intake & Multimedia Upload",
+      "has_user_story": true,
+      "has_sitemap_route": true,
+      "has_user_flow": true,
+      "has_user_journey": true,
+      "gap_codes": [
+        "FLOW_JOURNEY_MISMATCH",
+        "VAGUE_STORY_ROLE",
+        "DATA_MODEL_UX_MISMATCH"
+      ]
+    },
+    {
+      "key_feature": "In-App Automated Document Extraction",
+      "has_user_story": true,
+      "has_sitemap_route": true,
+      "has_user_flow": true,
+      "has_user_journey": true,
+      "gap_codes": [
+        "DATA_MODEL_UX_MISMATCH"
+      ]
+    },
+    {
+      "key_feature": "Automated Fraud Risk Scoring Engine",
+      "has_user_story": true,
+      "has_sitemap_route": true,
+      "has_user_flow": true,
+      "has_user_journey": true,
+      "gap_codes": [
+        "PRD_PROTOTYPE_BEHAVIOR_GAP"
+      ]
+    },
+    {
+      "key_feature": "Straight-Through Processing (STP) Auto-Approval",
+      "has_user_story": true,
+      "has_sitemap_route": true,
+      "has_user_flow": true,
+      "has_user_journey": true,
+      "gap_codes": [
+        "DATA_MODEL_UX_MISMATCH",
+        "PRD_PROTOTYPE_BEHAVIOR_GAP"
+      ]
+    },
+    {
+      "key_feature": "Adjuster Adjudication & Comparison Workbench",
+      "has_user_story": true,
+      "has_sitemap_route": true,
+      "has_user_flow": true,
+      "has_user_journey": true,
+      "gap_codes": [
+        "DATA_MODEL_UX_MISMATCH",
+        "PRD_PROTOTYPE_BEHAVIOR_GAP"
+      ]
+    },
+    {
+      "key_feature": "HIPAA-Compliant PHI Vault & Operational Audit Trail",
+      "has_user_story": true,
+      "has_sitemap_route": true,
+      "has_user_flow": true,
+      "has_user_journey": true,
+      "gap_codes": [
+        "PROTECTED_ROUTE_NO_AUTH_AC",
+        "PRD_PROTOTYPE_BEHAVIOR_GAP"
+      ]
+    }
+  ],
+  "hints_for_planner": [
+    "Add a ClaimLineItem model (not a JSON blob) so line-item tables and per-field override auditing are real data.",
+    "Add lock columns (locked_by_email, locked_by_name, locked_at, lock_expires_at, handoff_notes) to Claim plus lock/unlock/assign endpoints and a shift-end auto-release job.",
+    "Add payment-method fields to InsurancePolicy and deductible_charge_reference to Settlement; store the chosen repair shop on Claim (repair_shop_id).",
+    "Scaffold Claim Detail (/claims/:id) as a first-class screen with data + action contract and a compensated AC.",
+    "Add compensated ACs for the missing auth redirects on /claims/:id and /claims/:id/status.",
+    "Keep the 4-step FNOL stepper (incident -> documents -> repair shop & deductible -> status) — the prototype and user_flows agree; navigation_design is stale.",
+    "Treat 'guest' as unauthenticated: /, /login, /register are public; registration yields a policyholder account.",
+    "Add behavior_tasks for CSV export, analytics filters, deny/reason code + narrative, SIU rationale, risk-cleared justification, STP re-authentication, PHI 15-minute auto-lock, failed deductible charge, release-with-handoff-notes, shop change after approval, and audit-log date/severity filters."
+  ],
+  "updated_at": "2026-12-07T19:14:30Z"
+}

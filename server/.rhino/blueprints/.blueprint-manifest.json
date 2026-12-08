@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-07T19:25:24+00:00",
+  "files": {
+    "audit_logs.yaml": {
+      "content_hash": "10d6268792cd25d82b31f9a4c2609642d538bdc934d0b3e128422ccb79e2ce50",
+      "generated_files": [
+        "app/models/audit_log.rb",
+        "db/migrate/20261207192547_create_audit_logs.rb",
+        "app/models/scopes/audit_log_scope.rb",
+        "app/policies/audit_log_policy.rb"
+      ],
+      "generated_at": "2026-12-07T19:25:24+00:00"
+    },
+    "claim_documents.yaml": {
+      "content_hash": "8ffb4ddc05e5d1c78d9aa0951a6897976e7a796150f9d339af6e3375db64d3c3",
+      "generated_files": [
+        "app/models/claim_document.rb",
+        "db/migrate/20261207192548_create_claim_documents.rb",
+        "app/models/scopes/claim_document_scope.rb",
+        "app/policies/claim_document_policy.rb"
+      ],
+      "generated_at": "2026-12-07T19:25:24+00:00"
+    },
+    "document_extractions.yaml": {
+      "content_hash": "4145cd5c60d620a9241f6748b7bb9f74247cc06a295ca7529e222df5b826d9b1",
+      "generated_files": [
+        "app/models/document_extraction.rb",
+        "db/migrate/20261207192550_create_document_extractions.rb",
+        "app/models/scopes/document_extraction_scope.rb",
+        "app/policies/document_extraction_policy.rb"
+      ],
+      "generated_at": "2026-12-07T19:25:24+00:00"
+    },
+    "fraud_assessments.yaml": {
+      "content_hash": "6ac6146e88b919da9eb52bb75d11fa180153e23aa3ec954399c38171bd5eb40b",
+      "generated_files": [
+        "app/models/fraud_assessment.rb",
+        "db/migrate/20261207192551_create_fraud_assessments.rb",
+        "app/models/scopes/fraud_assessment_scope.rb",
+        "app/policies/fraud_assessment_policy.rb"
+      ],
+      "generated_at": "2026-12-07T19:25:24+00:00"
+    },
+    "settlements.yaml": {
+      "content_hash": "1d2fa4aa39320f0f1cabe29d9b72534f72ccc2b1938abf7d49c49f382024c34f",
+      "generated_files": [
+        "app/models/settlement.rb",
+        "db/migrate/20261207192552_create_settlements.rb",
+        "app/models/scopes/settlement_scope.rb",
+        "app/policies/settlement_policy.rb"
+      ],
+      "generated_at": "2026-12-07T19:25:24+00:00"
+    },
+    "repair_shops.yaml": {
+      "content_hash": "2ab4fe946447be6dfbabe6165d16c7efff8e4a6af51e8d5c550cf6319206fd97",
+      "generated_files": [
+        "app/models/repair_shop.rb",
+        "db/migrate/20261207192544_create_repair_shops.rb",
+        "app/models/scopes/repair_shop_scope.rb",
+        "app/policies/repair_shop_policy.rb"
+      ],
+      "generated_at": "2026-12-07T20:26:26+00:00"
+    },
+    "insurance_policies.yaml": {
+      "content_hash": "73323886f10435991e057ffd2b172bf2fcb687b0031ee6a7fbe10ac3b6557753",
+      "generated_files": [
+        "app/models/insurance_policy.rb",
+        "db/migrate/20261207192545_create_insurance_policies.rb",
+        "app/models/scopes/insurance_policy_scope.rb",
+        "app/policies/insurance_policy_policy.rb"
+      ],
+      "generated_at": "2026-12-07T20:26:26+00:00"
+    },
+    "claims.yaml": {
+      "content_hash": "1e762d340b7aa477d8901854cabe3d0266b49826c8590aabf4ade7bfb4c2486d",
+      "generated_files": [
+        "app/models/claim.rb",
+        "db/migrate/20261207192546_create_claims.rb",
+        "app/models/scopes/claim_scope.rb",
+        "app/policies/claim_policy.rb"
+      ],
+      "generated_at": "2026-12-07T20:26:26+00:00"
+    },
+    "claim_line_items.yaml": {
+      "content_hash": "7c15c20c021f968299ea360bb493a7d8485cc68df14e0cc735d8375d3bace5e3",
+      "generated_files": [
+        "app/models/claim_line_item.rb",
+        "db/migrate/20261207192549_create_claim_line_items.rb",
+        "app/models/scopes/claim_line_item_scope.rb",
+        "app/policies/claim_line_item_policy.rb"
+      ],
+      "generated_at": "2026-12-07T20:26:26+00:00"
+    },
+    "stp_policy_rules.yaml": {
+      "content_hash": "273dab3082adf60b612cce86f8869de5ada2dde6bdca20f5ef9ca095d60c289e",
+      "generated_files": [
+        "app/models/stp_policy_rule.rb",
+        "db/migrate/20261207192553_create_stp_policy_rules.rb",
+        "app/models/scopes/stp_policy_rule_scope.rb",
+        "app/policies/stp_policy_rule_policy.rb"
+      ],
+      "generated_at": "2026-12-07T20:26:26+00:00"
+    }
+  }
+}

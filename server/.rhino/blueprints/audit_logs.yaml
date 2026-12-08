@@ -1,0 +1,75 @@
+model: AuditLog
+slug: audit_logs
+table: audit_logs
+
+options:
+  belongs_to_organization: true
+  pagination: true
+  per_page: 50
+
+columns:
+  claim_id:
+    type: foreignId
+    foreign_model: Claim
+    index: true
+    nullable: true
+  user_id:
+    type: foreignId
+    foreign_model: User
+    index: true
+    nullable: true
+  action:
+    type: string
+    nullable: false
+    filterable: true
+    searchable: true
+  category:
+    type: string
+    nullable: true
+    filterable: true
+  target_object:
+    type: string
+    nullable: true
+    searchable: true
+  justification:
+    type: text
+    nullable: true
+    searchable: true
+  phi_accessed:
+    type: boolean
+    default: false
+    filterable: true
+  ip_address:
+    type: string
+    nullable: true
+  severity:
+    type: string
+    default: "info"
+    filterable: true
+  record_hash:
+    type: string
+    nullable: true
+    searchable: true
+  timestamp:
+    type: datetime
+    nullable: false
+    filterable: true
+    sortable: true
+  metadata_json:
+    type: json
+    nullable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: Claim
+  - type: belongsTo
+    model: User
+
+permissions:
+  claims_manager:
+    actions: [index, show]
+    show_fields: "*"
+    create_fields: []
+    update_fields: []

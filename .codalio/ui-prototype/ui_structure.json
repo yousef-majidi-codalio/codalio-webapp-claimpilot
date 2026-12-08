@@ -1,0 +1,3184 @@
+{
+  "pages": [
+    {
+      "name": "Landing",
+      "route": "/",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Roadside to Instant Settlement Hero & Interactive Role Switcher",
+          "images": [
+            {
+              "url": "/images/ui-prototype/5190050.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/opel-gt-antique-car-youngtimer-5190050/",
+              "pixabay_id": 5190050
+            },
+            {
+              "url": "/images/ui-prototype/8177051.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/hot-wheels-car-toy-vehicle-8177051/",
+              "pixabay_id": 8177051
+            },
+            {
+              "url": "/images/ui-prototype/1400243.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/buick-oldtimer-old-car-blue-car-1400243/",
+              "pixabay_id": 1400243
+            },
+            {
+              "url": "/images/ui-prototype/63930.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/car-vehicle-sports-car-auto-63930/",
+              "pixabay_id": 63930
+            },
+            {
+              "url": "https://pixabay.com/get/gc7a065bcbe4ffd6d513791d0200b67c6c81dc26e49d6f33292b907d13c80ec54a28cf4dc17caf48043cbb623847548e1_640.jpg",
+              "keyword": "insurance",
+              "page_url": "https://pixabay.com/photos/calculator-calculation-insurance-385506/",
+              "pixabay_id": 385506
+            },
+            {
+              "url": "https://pixabay.com/get/g0bd5e43422ecb5471117e8f7a71cee15dab48b3c3302fb19d53b251f06598ddf8414aeff096b6b32511fa290aed2cec6ac1940f7f570f4a265c8aaf92f665456_640.jpg",
+              "keyword": "insurance",
+              "page_url": "https://pixabay.com/photos/real-estate-homeownership-homebuying-6688945/",
+              "pixabay_id": 6688945
+            },
+            {
+              "url": "https://pixabay.com/get/g87254c42bbcf9f61a01581d0d9130a5d238a03d95e98f06d27a1307f7d04ffaf17c88e58aacbdd258d2998c3e4289ef92e505c5b8baeaa4bb6c84defd2df08d4_640.jpg",
+              "keyword": "insurance",
+              "page_url": "https://pixabay.com/photos/accident-driver-escape-police-1497298/",
+              "pixabay_id": 1497298
+            },
+            {
+              "url": "https://pixabay.com/get/g57eb19b26755e7ea0aa86e0ed50d2d7200e34637ef03542de6d283c025ebd352d0902ede29b4879a4d6ff227b6c1a9fb_640.jpg",
+              "keyword": "insurance",
+              "page_url": "https://pixabay.com/photos/health-card-health-wallet-491714/",
+              "pixabay_id": 491714
+            }
+          ],
+          "spacing": "loose",
+          "image_urls": [
+            "/images/ui-prototype/5190050.jpg",
+            "/images/ui-prototype/8177051.jpg",
+            "/images/ui-prototype/1400243.jpg",
+            "/images/ui-prototype/63930.jpg",
+            "https://pixabay.com/get/gc7a065bcbe4ffd6d513791d0200b67c6c81dc26e49d6f33292b907d13c80ec54a28cf4dc17caf48043cbb623847548e1_640.jpg",
+            "https://pixabay.com/get/g0bd5e43422ecb5471117e8f7a71cee15dab48b3c3302fb19d53b251f06598ddf8414aeff096b6b32511fa290aed2cec6ac1940f7f570f4a265c8aaf92f665456_640.jpg",
+            "https://pixabay.com/get/g87254c42bbcf9f61a01581d0d9130a5d238a03d95e98f06d27a1307f7d04ffaf17c88e58aacbdd258d2998c3e4289ef92e505c5b8baeaa4bb6c84defd2df08d4_640.jpg",
+            "https://pixabay.com/get/g57eb19b26755e7ea0aa86e0ed50d2d7200e34637ef03542de6d283c025ebd352d0902ede29b4879a4d6ff227b6c1a9fb_640.jpg"
+          ],
+          "section_type": "hero",
+          "image_keywords": [
+            "car",
+            "insurance"
+          ],
+          "component_specs": [
+            {
+              "name": "HeroClaimFastTrackBanner",
+              "props": {
+                "headline": "From Roadside Collision to Instant Settlement in Under 3 Minutes",
+                "primaryCta": {
+                  "label": "File a Claim Now",
+                  "route": "/claims/new"
+                },
+                "liveStpRate": "68.4% Straight-Through Auto-Approved",
+                "subheadline": "Empathetic, jargon-free accident filing for drivers paired with AI-assisted document extraction, transparent fraud scoring, and high-density adjudication for adjusters.",
+                "secondaryCta": {
+                  "label": "Open Adjuster Workbench",
+                  "route": "/adjuster/claims"
+                },
+                "avgPayoutTime": "4 mins 12 secs"
+              },
+              "images": [
+                {
+                  "url": "/images/ui-prototype/5190050.jpg",
+                  "keyword": "car",
+                  "page_url": "https://pixabay.com/photos/opel-gt-antique-car-youngtimer-5190050/",
+                  "pixabay_id": 5190050
+                },
+                {
+                  "url": "/images/ui-prototype/8177051.jpg",
+                  "keyword": "car",
+                  "page_url": "https://pixabay.com/photos/hot-wheels-car-toy-vehicle-8177051/",
+                  "pixabay_id": 8177051
+                },
+                {
+                  "url": "/images/ui-prototype/1400243.jpg",
+                  "keyword": "car",
+                  "page_url": "https://pixabay.com/photos/buick-oldtimer-old-car-blue-car-1400243/",
+                  "pixabay_id": 1400243
+                },
+                {
+                  "url": "/images/ui-prototype/63930.jpg",
+                  "keyword": "car",
+                  "page_url": "https://pixabay.com/photos/car-vehicle-sports-car-auto-63930/",
+                  "pixabay_id": 63930
+                },
+                {
+                  "url": "https://pixabay.com/get/g08e6fee529f753068181fd611f06a447f8c74c85240128178ced6288c5271d3a7944ae9600bdf027fea27170080708e469eb932a94014c3903ba42a56bd0dd54_640.jpg",
+                  "keyword": "highway",
+                  "page_url": "https://pixabay.com/photos/way-sky-clouds-street-forest-7642285/",
+                  "pixabay_id": 7642285
+                },
+                {
+                  "url": "https://pixabay.com/get/gfb74882e11260c8fc5d1179bd9df5b7fca924614848fa4caae0e766b434b74cb1c4a916b256d80733f6b4844513f38a7d5819fe7c8335a10268c65103964e2be_640.jpg",
+                  "keyword": "highway",
+                  "page_url": "https://pixabay.com/photos/highway-road-trucks-vehicles-3392100/",
+                  "pixabay_id": 3392100
+                },
+                {
+                  "url": "https://pixabay.com/get/g978dc5e4dc1061a387c7bfb23d535313cdb3530129cd6af21e0130c8f8f448f90bed53b48c94975327d7dcd076ea88ed_640.jpg",
+                  "keyword": "highway",
+                  "page_url": "https://pixabay.com/photos/highway-traffic-long-exposure-393492/",
+                  "pixabay_id": 393492
+                },
+                {
+                  "url": "https://pixabay.com/get/ga1b873043d5f39c366e2c513f518b2141390966323951aaffb8ed7c17053bb1944fe0431f29c86df29cc2ea6cb6c2802_640.jpg",
+                  "keyword": "highway",
+                  "page_url": "https://pixabay.com/photos/traffic-highway-lights-night-speed-332857/",
+                  "pixabay_id": 332857
+                }
+              ],
+              "styling": {
+                "className": "grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-6"
+              },
+              "has_state": true,
+              "image_urls": [
+                "/images/ui-prototype/5190050.jpg",
+                "/images/ui-prototype/8177051.jpg",
+                "/images/ui-prototype/1400243.jpg",
+                "/images/ui-prototype/63930.jpg",
+                "https://pixabay.com/get/g08e6fee529f753068181fd611f06a447f8c74c85240128178ced6288c5271d3a7944ae9600bdf027fea27170080708e469eb932a94014c3903ba42a56bd0dd54_640.jpg",
+                "https://pixabay.com/get/gfb74882e11260c8fc5d1179bd9df5b7fca924614848fa4caae0e766b434b74cb1c4a916b256d80733f6b4844513f38a7d5819fe7c8335a10268c65103964e2be_640.jpg",
+                "https://pixabay.com/get/g978dc5e4dc1061a387c7bfb23d535313cdb3530129cd6af21e0130c8f8f448f90bed53b48c94975327d7dcd076ea88ed_640.jpg",
+                "https://pixabay.com/get/ga1b873043d5f39c366e2c513f518b2141390966323951aaffb8ed7c17053bb1944fe0431f29c86df29cc2ea6cb6c2802_640.jpg"
+              ],
+              "data_source": "claims",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": [
+                "car",
+                "highway"
+              ],
+              "shadcn_components": [
+                "Button",
+                "Badge",
+                "Card",
+                "CardContent",
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "TabsContent"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Enterprise Carrier Performance & Compliance Metrics",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": "social_proof",
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "EnterpriseTrustMetricsBar",
+              "props": {
+                "metrics": [
+                  {
+                    "label": "Straight-Through Processing (STP)",
+                    "value": "68.4%",
+                    "detail": "Eligible claims under $2,000 settled automatically"
+                  },
+                  {
+                    "label": "OCR Line-Item Accuracy",
+                    "value": "99.2%",
+                    "detail": "Repair estimates, VINs, and police reports parsed"
+                  },
+                  {
+                    "label": "Adjuster Cycle Time Reduction",
+                    "value": "-64%",
+                    "detail": "Split-screen photo & estimate comparison"
+                  },
+                  {
+                    "label": "HIPAA & SOC2 Compliance",
+                    "value": "100%",
+                    "detail": "Field-level PHI encryption & immutable audit trail"
+                  }
+                ]
+              },
+              "images": null,
+              "styling": {
+                "className": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+              },
+              "has_state": false,
+              "image_urls": null,
+              "data_source": "organizations",
+              "event_handlers": [],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Badge"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Role-Optimized Claims Architecture",
+          "images": null,
+          "spacing": "loose",
+          "image_urls": null,
+          "section_type": "features",
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "CoreCapabilitiesShowcase",
+              "props": {
+                "pillars": [
+                  {
+                    "route": "/claims/new",
+                    "title": "Empathetic Guided FNOL",
+                    "persona": "Alex Rivera (Policyholder)",
+                    "description": "Camera-guided vehicle photo capture, instant file validation, and clear step-by-step progress with zero insurance jargon."
+                  },
+                  {
+                    "route": "/adjuster/claims/CP-8842",
+                    "title": "High-Density Adjuster Workbench",
+                    "persona": "Brenda Vance (Senior Adjuster)",
+                    "description": "Synchronized side-by-side damage photo comparison, line-item OCR repair estimate diffing, and one-click disposition controls."
+                  },
+                  {
+                    "route": "/admin/stp-rules",
+                    "title": "Explainable Fraud & STP Rules",
+                    "persona": "Marcus Chen (Claims Ops Manager)",
+                    "description": "Plain-language risk factor breakdowns, configurable dollar caps, and HIPAA-gated bodily injury medical record auditing."
+                  }
+                ]
+              },
+              "images": null,
+              "styling": {
+                "className": "grid grid-cols-1 lg:grid-cols-3 gap-6"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "document_extractions",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Button",
+                "Badge",
+                "Progress"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Interactive Straight-Through Processing Pipeline Simulator",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": "how_it_works",
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "InteractiveStpSimulatorSection",
+              "props": {
+                "title": "Live Straight-Through Processing (STP) Eligibility Simulator",
+                "description": "Test how ClaimPilot evaluates claim amount, damage category, OCR estimate verification, and composite fraud score to trigger instant payout."
+              },
+              "images": null,
+              "styling": {
+                "className": "bg-card border border-border rounded-xl p-6 shadow-sm"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "stp_policy_rules",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Badge",
+                "Button",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Progress",
+                "Separator"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Role Quick-Launch Call to Action",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": "final_cta",
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "ReadyToModernizeCtaBanner",
+              "props": {
+                "actions": [
+                  {
+                    "label": "Start Guided FNOL Claim",
+                    "route": "/claims/new",
+                    "variant": "default"
+                  },
+                  {
+                    "label": "Policyholder Portal",
+                    "route": "/dashboard",
+                    "variant": "secondary"
+                  },
+                  {
+                    "label": "Sign In to Carrier Portal",
+                    "route": "/login",
+                    "variant": "outline"
+                  }
+                ],
+                "headline": "Experience Frictionless Claims Resolution Today",
+                "subheadline": "Jump directly into a roadside FNOL filing, inspect a flagged claim in the adjuster workbench, or calibrate STP rules."
+              },
+              "images": null,
+              "styling": {
+                "className": "bg-primary text-primary-foreground rounded-2xl p-8 flex flex-col lg:flex-row items-center justify-between gap-6"
+              },
+              "has_state": false,
+              "image_urls": null,
+              "data_source": "subscriptions",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Button",
+                "Badge"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "ClaimPilot \u2014 Intelligent Auto Claims & Instant STP Settlement",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "Register",
+      "route": "/register",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Policy Verification, Payment Method on File & Driver Account Onboarding",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "PolicyholderRegistrationForm",
+              "props": {
+                "title": "Activate Your Policyholder Account",
+                "benefits": [
+                  "Instant policy coverage & vehicle VIN verification",
+                  "Payment method on file setup for seamless deductible collection",
+                  "Direct STP settlement disbursement to certified partner repair shops with live dispatch tracking"
+                ],
+                "subtitle": "Link your auto policy number, VIN, and deductible payment card for instant roadside claim filing and direct certified repair shop payouts."
+              },
+              "images": null,
+              "styling": {
+                "className": "max-w-2xl mx-auto my-6 border border-border shadow-sm"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "insurance_policies",
+              "event_handlers": [
+                "onSubmit",
+                "onChange",
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Input",
+                "Label",
+                "Button",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Checkbox",
+                "Badge"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Register Policy & Roadside Account",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "ClaimStatus",
+      "route": "/claims/:id/status",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Live Animated Document Parsing, LangGraph Fraud Agent & STP Auto-Disbursement Stepper",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "LiveStpEvaluationPipelineStepper",
+              "props": {
+                "stages": [
+                  {
+                    "id": "intake",
+                    "label": "1. Incident, Photo & Partner Repair Shop Verification",
+                    "detail": "3 high-res damage photos validated; EXIF timestamp & GPS consistent; Metro Collision selected",
+                    "status": "complete"
+                  },
+                  {
+                    "id": "ocr",
+                    "label": "2. In-App OCR Estimate & Metadata Extraction",
+                    "detail": "Extracted 4 repair line items totaling $1,420.00 from Metro Collision Estimate; VIN verified",
+                    "status": "complete"
+                  },
+                  {
+                    "id": "fraud",
+                    "label": "3. LangGraph Fraud Risk Scoring Engine (3 Tools Invoked)",
+                    "detail": "LangGraph Agent tools (Photo Duplicate Check, Prior Loss History, Regional Labor Rates) returned Risk Score: 12/100 (Low Risk Tier)",
+                    "status": "complete"
+                  },
+                  {
+                    "id": "stp",
+                    "label": "4. STP Auto-Approval, Deductible Collection & Direct Shop Disbursement",
+                    "detail": "Qualifies under Rule #STP-101 (< $2,000, Risk < 25). Charging $500.00 deductible to Visa \u2022\u2022\u2022\u2022 4821 & disbursing $920.00 net balance to Metro Collision.",
+                    "status": "complete"
+                  }
+                ],
+                "agentFallbackNotice": "If LangGraph agent encounters an error or risk threshold breach, claim automatically falls back to shared adjuster triage queue.",
+                "approvedRedirectRoute": "/claims/CP-8842/approved"
+              },
+              "images": null,
+              "styling": {
+                "className": "border border-border bg-card rounded-xl shadow-sm"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "claims",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Progress",
+                "Badge",
+                "Button",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Transparent OCR Line-Item Breakdown & LangGraph Tool Invocation Audit",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "TransparentExtractionAndRiskSummary",
+              "props": {
+                "langGraphTools": [
+                  {
+                    "name": "Photo Duplicate & Perceptual Hash Check",
+                    "result": "0 duplicates across 4.2M industry loss images",
+                    "status": "Passed"
+                  },
+                  {
+                    "name": "Prior Loss History & VIN Cross-Check",
+                    "result": "No overlapping prior claims on VIN 5J6RW2H89PL019284",
+                    "status": "Passed"
+                  },
+                  {
+                    "name": "Regional Labor Rate Calibration",
+                    "result": "$75/hr matches San Francisco Bay Area certified benchmark",
+                    "status": "Passed"
+                  }
+                ],
+                "selectedRepairShop": "Metro Collision & EV Certified Center (Partner ID #RS-104)",
+                "showPlainLanguageExplanation": true
+              },
+              "images": null,
+              "styling": {
+                "className": "grid grid-cols-1 lg:grid-cols-2 gap-6"
+              },
+              "has_state": false,
+              "image_urls": null,
+              "data_source": "document_extractions",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Badge"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Claim Evaluation Status \u2014 Real-Time STP Pipeline",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": true
+    },
+    {
+      "name": "Login",
+      "route": "/login",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Multi-Role Authentication & Demo Persona Switcher",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "RoleAwareLoginCard",
+              "props": {
+                "title": "Sign In to ClaimPilot",
+                "subtitle": "Select a quick-demo persona or enter your policy / enterprise credentials",
+                "demoPersonas": [
+                  {
+                    "name": "Alex Rivera",
+                    "role": "Policyholder (FNOL & Partner Repair Shop STP)",
+                    "badge": "Active Policy #POL-2025-88419",
+                    "email": "alex.rivera@example.com",
+                    "targetRoute": "/dashboard"
+                  },
+                  {
+                    "name": "Brenda Vance",
+                    "role": "Senior Claims Adjuster (Concurrency Workbench)",
+                    "badge": "Shared Queue & Active Docket",
+                    "email": "b.vance@claimpilot-ins.com",
+                    "targetRoute": "/adjuster/claims"
+                  },
+                  {
+                    "name": "Marcus Chen",
+                    "role": "Claims Operations Manager",
+                    "badge": "STP Rules & HIPAA Audit",
+                    "email": "m.chen@claimpilot-ins.com",
+                    "targetRoute": "/admin/analytics"
+                  }
+                ]
+              },
+              "images": null,
+              "styling": {
+                "className": "max-w-xl mx-auto my-8 border border-border shadow-md"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "users",
+              "event_handlers": [
+                "onSubmit",
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Input",
+                "Label",
+                "Button",
+                "Checkbox",
+                "Badge",
+                "Separator",
+                "Alert",
+                "AlertDescription"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Sign In \u2014 ClaimPilot Portal",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "ClaimsNewDocuments",
+      "route": "/claims/new/documents",
+      "locked": false,
+      "sections": [
+        {
+          "title": "FNOL Step 2 Progress Header & Draft State Indicator",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "FnolStepTwoTrackerBar",
+              "props": {
+                "nextRoute": "/claims/new/repair-shop",
+                "prevRoute": "/claims/new",
+                "stepTitle": "Step 2 of 4: Camera-Guided Damage Photos & Repair Estimates",
+                "totalSteps": 4,
+                "currentStep": 2
+              },
+              "images": null,
+              "styling": {
+                "className": "w-full"
+              },
+              "has_state": false,
+              "image_urls": null,
+              "data_source": "claim_documents",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Progress",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Camera-Guided Vehicle Angle Capture with Instant Quality Validation",
+          "images": [
+            {
+              "url": "/images/ui-prototype/5190050.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/opel-gt-antique-car-youngtimer-5190050/",
+              "pixabay_id": 5190050
+            },
+            {
+              "url": "/images/ui-prototype/8177051.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/hot-wheels-car-toy-vehicle-8177051/",
+              "pixabay_id": 8177051
+            },
+            {
+              "url": "/images/ui-prototype/1400243.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/buick-oldtimer-old-car-blue-car-1400243/",
+              "pixabay_id": 1400243
+            },
+            {
+              "url": "/images/ui-prototype/63930.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/car-vehicle-sports-car-auto-63930/",
+              "pixabay_id": 63930
+            },
+            {
+              "url": "https://pixabay.com/get/g347ad96e20978375ae91743d5df7ed272622a8caef75817ee8676a9a96cde3508b5df2dbdf6843fb451ea9341e9b8933e003eedd5b3676a75613c804557f5f6b_640.jpg",
+              "keyword": "repair",
+              "page_url": "https://pixabay.com/photos/welding-wheel-repair-metalworking-8445458/",
+              "pixabay_id": 8445458
+            },
+            {
+              "url": "https://pixabay.com/get/gd94fa0e047e62a12308233e982b5ad7bdd368174ddc7485a899c7d5f133c9e6226a1493dccf998bd2df2aa05711bf5788b77209a020b632a9d51a2139a3b0ff6_640.jpg",
+              "keyword": "repair",
+              "page_url": "https://pixabay.com/photos/welding-wheel-repair-weld-tig-mend-7913385/",
+              "pixabay_id": 7913385
+            },
+            {
+              "url": "https://pixabay.com/get/ga4d472a589c766eb5260e4c4c9207c0abd91fae8d469b616a84bfbf5b748f52c884a331646c8aa0786294775fdb26cda15e64154d01ade708680c6ad30d40a90_640.jpg",
+              "keyword": "repair",
+              "page_url": "https://pixabay.com/photos/macro-cogwheel-gear-engine-vintage-1452987/",
+              "pixabay_id": 1452987
+            },
+            {
+              "url": "https://pixabay.com/get/g865aa246194569a5654ad199cba8f07a17af19f9eb4d67401d82ad49218858f470ddcac437ba38d80e826c3539c517cef8fddda91ccd4975b2914e8b3407e722_640.jpg",
+              "keyword": "repair",
+              "page_url": "https://pixabay.com/photos/handyman-construction-site-workers-3094035/",
+              "pixabay_id": 3094035
+            }
+          ],
+          "spacing": "normal",
+          "image_urls": [
+            "/images/ui-prototype/5190050.jpg",
+            "/images/ui-prototype/8177051.jpg",
+            "/images/ui-prototype/1400243.jpg",
+            "/images/ui-prototype/63930.jpg",
+            "https://pixabay.com/get/g347ad96e20978375ae91743d5df7ed272622a8caef75817ee8676a9a96cde3508b5df2dbdf6843fb451ea9341e9b8933e003eedd5b3676a75613c804557f5f6b_640.jpg",
+            "https://pixabay.com/get/gd94fa0e047e62a12308233e982b5ad7bdd368174ddc7485a899c7d5f133c9e6226a1493dccf998bd2df2aa05711bf5788b77209a020b632a9d51a2139a3b0ff6_640.jpg",
+            "https://pixabay.com/get/ga4d472a589c766eb5260e4c4c9207c0abd91fae8d469b616a84bfbf5b748f52c884a331646c8aa0786294775fdb26cda15e64154d01ade708680c6ad30d40a90_640.jpg",
+            "https://pixabay.com/get/g865aa246194569a5654ad199cba8f07a17af19f9eb4d67401d82ad49218858f470ddcac437ba38d80e826c3539c517cef8fddda91ccd4975b2914e8b3407e722_640.jpg"
+          ],
+          "section_type": null,
+          "image_keywords": [
+            "car",
+            "repair"
+          ],
+          "component_specs": [
+            {
+              "name": "CameraGuidedPhotoUploadGrid",
+              "props": {
+                "angles": [
+                  {
+                    "id": "rear_bumper",
+                    "label": "Rear Bumper & Impact Zone",
+                    "required": true,
+                    "validationStatus": "Verified: Clear lighting, VIN tag matched"
+                  },
+                  {
+                    "id": "vin_plate",
+                    "label": "Driver Door VIN Barcode / Odometer",
+                    "required": true,
+                    "validationStatus": "Verified: VIN 5J6RW2H89PL019284"
+                  },
+                  {
+                    "id": "wide_angle",
+                    "label": "Full Vehicle 45\u00b0 Angle",
+                    "required": true,
+                    "validationStatus": "Verified: License plate visible"
+                  },
+                  {
+                    "id": "optional_detail",
+                    "label": "Close-Up Paint / Sensor Detail",
+                    "required": false,
+                    "validationStatus": "Ready to capture"
+                  }
+                ]
+              },
+              "images": [
+                {
+                  "url": "/images/ui-prototype/5190050.jpg",
+                  "keyword": "car",
+                  "page_url": "https://pixabay.com/photos/opel-gt-antique-car-youngtimer-5190050/",
+                  "pixabay_id": 5190050
+                },
+                {
+                  "url": "/images/ui-prototype/8177051.jpg",
+                  "keyword": "car",
+                  "page_url": "https://pixabay.com/photos/hot-wheels-car-toy-vehicle-8177051/",
+                  "pixabay_id": 8177051
+                },
+                {
+                  "url": "/images/ui-prototype/1400243.jpg",
+                  "keyword": "car",
+                  "page_url": "https://pixabay.com/photos/buick-oldtimer-old-car-blue-car-1400243/",
+                  "pixabay_id": 1400243
+                },
+                {
+                  "url": "/images/ui-prototype/63930.jpg",
+                  "keyword": "car",
+                  "page_url": "https://pixabay.com/photos/car-vehicle-sports-car-auto-63930/",
+                  "pixabay_id": 63930
+                },
+                {
+                  "url": "/images/ui-prototype/1868726.jpg",
+                  "keyword": "mechanic",
+                  "page_url": "https://pixabay.com/photos/auto-car-garage-auto-shop-vintage-1868726/",
+                  "pixabay_id": 1868726
+                },
+                {
+                  "url": "https://pixabay.com/get/g0f4295e87830f5f834817480e5d39e57c31d661095e3720edc3f2dc146f657b40ec7a211a5d1fd38535576306d927e94_640.jpg",
+                  "keyword": "mechanic",
+                  "page_url": "https://pixabay.com/photos/motorbike-garage-repairs-workshop-407186/",
+                  "pixabay_id": 407186
+                },
+                {
+                  "url": "https://pixabay.com/get/g8d6aa0a6cfe7be2f8e92b90deee86a86376da8f21d44db72d886d991e7d55ee77b89af0524b2819e6362a6d64f45b0cff0dd82f382955fc3ae50a6ce104e0b25_640.jpg",
+                  "keyword": "mechanic",
+                  "page_url": "https://pixabay.com/photos/screw-pin-engineering-gold-golden-4929711/",
+                  "pixabay_id": 4929711
+                },
+                {
+                  "url": "https://pixabay.com/get/g3aab01ddc280af8b259580b2a314661e40edd078d0e138336ba8be0850659bec1b0ed15cc6bf8f375b5bfe78793aa648_640.jpg",
+                  "keyword": "mechanic",
+                  "page_url": "https://pixabay.com/photos/man-car-repair-car-repair-362150/",
+                  "pixabay_id": 362150
+                }
+              ],
+              "styling": {
+                "className": "grid grid-cols-1 md:grid-cols-2 gap-6"
+              },
+              "has_state": true,
+              "image_urls": [
+                "/images/ui-prototype/5190050.jpg",
+                "/images/ui-prototype/8177051.jpg",
+                "/images/ui-prototype/1400243.jpg",
+                "/images/ui-prototype/63930.jpg",
+                "/images/ui-prototype/1868726.jpg",
+                "https://pixabay.com/get/g0f4295e87830f5f834817480e5d39e57c31d661095e3720edc3f2dc146f657b40ec7a211a5d1fd38535576306d927e94_640.jpg",
+                "https://pixabay.com/get/g8d6aa0a6cfe7be2f8e92b90deee86a86376da8f21d44db72d886d991e7d55ee77b89af0524b2819e6362a6d64f45b0cff0dd82f382955fc3ae50a6ce104e0b25_640.jpg",
+                "https://pixabay.com/get/g3aab01ddc280af8b259580b2a314661e40edd078d0e138336ba8be0850659bec1b0ed15cc6bf8f375b5bfe78793aa648_640.jpg"
+              ],
+              "data_source": "claim_documents",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": [
+                "car",
+                "mechanic"
+              ],
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Button",
+                "Badge",
+                "Progress",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Repair Estimate & Police Report Upload with Real-Time OCR Line-Item Preview",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "LiveOcrDocumentUploaderAndPreview",
+              "props": {
+                "submitRoute": "/claims/new/repair-shop",
+                "acceptedTypes": [
+                  "Body Shop Repair Estimate (PDF/JPG)",
+                  "Police Incident Report",
+                  "Medical / Bodily Injury Bill (HIPAA Encrypted Vault)"
+                ],
+                "nextStepLabel": "Continue to Step 3: Select Certified Repair Shop"
+              },
+              "images": null,
+              "styling": {
+                "className": "grid grid-cols-1 lg:grid-cols-12 gap-6"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "document_extractions",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Button",
+                "Badge",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Switch",
+                "Label"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "File New Claim \u2014 Step 2: Damage Photos & Documents",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "ClaimDetail",
+      "route": "/claims/:id",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Claim Summary Header, Partner Repair Facility & Deductible Settlement Metadata",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "ClaimDossierHeaderBanner",
+              "props": {
+                "selectedRepairShop": "Metro Collision & EV Certified Center",
+                "allowStatusRedirect": true,
+                "allowApprovedRedirect": true,
+                "allowRepairShopUpdate": true,
+                "deductiblePaymentStatus": "$500.00 Deductible Paid (Visa \u2022\u2022\u2022\u2022 4821)"
+              },
+              "images": null,
+              "styling": {
+                "className": "bg-card border border-border rounded-xl p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4"
+              },
+              "has_state": false,
+              "image_urls": null,
+              "data_source": "claims",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Badge",
+                "Button",
+                "Separator"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Extracted Repair Estimate Line Items, Partner Shop Dispatch & LangGraph Audit Timeline",
+          "images": [
+            {
+              "url": "/images/ui-prototype/5190050.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/opel-gt-antique-car-youngtimer-5190050/",
+              "pixabay_id": 5190050
+            },
+            {
+              "url": "/images/ui-prototype/8177051.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/hot-wheels-car-toy-vehicle-8177051/",
+              "pixabay_id": 8177051
+            },
+            {
+              "url": "/images/ui-prototype/1400243.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/buick-oldtimer-old-car-blue-car-1400243/",
+              "pixabay_id": 1400243
+            },
+            {
+              "url": "/images/ui-prototype/63930.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/car-vehicle-sports-car-auto-63930/",
+              "pixabay_id": 63930
+            },
+            {
+              "url": "https://pixabay.com/get/gebeda8831a950295e527442009aee96b7ecb794674f04548d9f8fdd9816b8ded56d5e2e88d7998673a9e397813705e59_640.jpg",
+              "keyword": "garage",
+              "page_url": "https://pixabay.com/photos/man-car-repair-car-repair-362150/",
+              "pixabay_id": 362150
+            },
+            {
+              "url": "https://pixabay.com/get/g7a0459e7d02da018c3802db1fc072d2384a68c64dcf45e53f91ca72a0fd11a28e43bf5edce5b6d0ef392aaba7378a17a5f9acc10506c1825294f1751eda29809_640.jpg",
+              "keyword": "garage",
+              "page_url": "https://pixabay.com/photos/garage-texture-building-house-8544624/",
+              "pixabay_id": 8544624
+            },
+            {
+              "url": "https://pixabay.com/get/g48375ecadfd58d74fa4092f15c9d178998d3ef948b85ea80f0b6de1c5d4ba902b7057b0984698adb68d3105294972146eb3af1d9a0167677f1941e99730b9ed3_640.jpg",
+              "keyword": "garage",
+              "page_url": "https://pixabay.com/photos/house-architecture-front-yard-1836070/",
+              "pixabay_id": 1836070
+            },
+            {
+              "url": "/images/ui-prototype/1868726.jpg",
+              "keyword": "garage",
+              "page_url": "https://pixabay.com/photos/auto-car-garage-auto-shop-vintage-1868726/",
+              "pixabay_id": 1868726
+            }
+          ],
+          "spacing": "normal",
+          "image_urls": [
+            "/images/ui-prototype/5190050.jpg",
+            "/images/ui-prototype/8177051.jpg",
+            "/images/ui-prototype/1400243.jpg",
+            "/images/ui-prototype/63930.jpg",
+            "https://pixabay.com/get/gebeda8831a950295e527442009aee96b7ecb794674f04548d9f8fdd9816b8ded56d5e2e88d7998673a9e397813705e59_640.jpg",
+            "https://pixabay.com/get/g7a0459e7d02da018c3802db1fc072d2384a68c64dcf45e53f91ca72a0fd11a28e43bf5edce5b6d0ef392aaba7378a17a5f9acc10506c1825294f1751eda29809_640.jpg",
+            "https://pixabay.com/get/g48375ecadfd58d74fa4092f15c9d178998d3ef948b85ea80f0b6de1c5d4ba902b7057b0984698adb68d3105294972146eb3af1d9a0167677f1941e99730b9ed3_640.jpg",
+            "/images/ui-prototype/1868726.jpg"
+          ],
+          "section_type": null,
+          "image_keywords": [
+            "car",
+            "garage"
+          ],
+          "component_specs": [
+            {
+              "name": "ClaimEvidenceAndOcrBreakdownTabs",
+              "props": {
+                "tabs": [
+                  "Extracted Repair Line Items",
+                  "Certified Repair Shop & Dispatch Tracking",
+                  "Uploaded Damage Photos",
+                  "Deductible & Settlement Disbursement Math",
+                  "LangGraph Fraud Audit & Activity Log"
+                ]
+              },
+              "images": [
+                {
+                  "url": "/images/ui-prototype/841465.jpg",
+                  "keyword": "automobile",
+                  "page_url": "https://pixabay.com/photos/mercedes-benz-car-white-white-car-841465/",
+                  "pixabay_id": 841465
+                },
+                {
+                  "url": "/images/ui-prototype/63930.jpg",
+                  "keyword": "automobile",
+                  "page_url": "https://pixabay.com/photos/car-vehicle-sports-car-auto-63930/",
+                  "pixabay_id": 63930
+                },
+                {
+                  "url": "/images/ui-prototype/2705402.jpg",
+                  "keyword": "automobile",
+                  "page_url": "https://pixabay.com/photos/ford-mustang-car-vehicle-red-car-2705402/",
+                  "pixabay_id": 2705402
+                },
+                {
+                  "url": "/images/ui-prototype/1957037.jpg",
+                  "keyword": "automobile",
+                  "page_url": "https://pixabay.com/photos/car-thunderbird-drive-driving-1957037/",
+                  "pixabay_id": 1957037
+                },
+                {
+                  "url": "https://pixabay.com/get/g03203426f6d195666ac89e3f95218b25fbdfd22cf2bf530bf24b0035e35ed6984f2f6c0665746186b46f46487e0735bc2304da7209cebdd8ad5cd3dae8761e3c_640.jpg",
+                  "keyword": "workshop",
+                  "page_url": "https://pixabay.com/photos/people-girls-women-students-2557399/",
+                  "pixabay_id": 2557399
+                },
+                {
+                  "url": "https://pixabay.com/get/gc0c2e017bdf8b0867f14c1cbed86f60d0acad23c579b63641b70d29f6370755f9c13eaecf79e90cf4cb24ed548e4e08de370b52614f13219bd3326eec420c183_640.jpg",
+                  "keyword": "workshop",
+                  "page_url": "https://pixabay.com/photos/workshop-carpenter-crafts-artisan-4863393/",
+                  "pixabay_id": 4863393
+                },
+                {
+                  "url": "https://pixabay.com/get/g82972e0c85a9f057417e126f5e93eb48c1d23d84583eff2ff039b7ac589110fd6668228d2902122ff45bffb0ef719a153d36d9ce9610d47913ec895878b6d41e_640.jpg",
+                  "keyword": "workshop",
+                  "page_url": "https://pixabay.com/photos/workshop-instrument-wood-craftsman-4524838/",
+                  "pixabay_id": 4524838
+                },
+                {
+                  "url": "https://pixabay.com/get/g1529435aba02e44ba778f328a46c839dfb0070c9c1ee98a716d014291d9f5667c2f60ac9fdc8b9d1620428621d0feb9e886ce102ebccbe75215d26f4a67d0aad_640.jpg",
+                  "keyword": "workshop",
+                  "page_url": "https://pixabay.com/photos/worker-grinder-factory-workplace-5736096/",
+                  "pixabay_id": 5736096
+                }
+              ],
+              "styling": {
+                "className": "w-full"
+              },
+              "has_state": true,
+              "image_urls": [
+                "/images/ui-prototype/841465.jpg",
+                "/images/ui-prototype/63930.jpg",
+                "/images/ui-prototype/2705402.jpg",
+                "/images/ui-prototype/1957037.jpg",
+                "https://pixabay.com/get/g03203426f6d195666ac89e3f95218b25fbdfd22cf2bf530bf24b0035e35ed6984f2f6c0665746186b46f46487e0735bc2304da7209cebdd8ad5cd3dae8761e3c_640.jpg",
+                "https://pixabay.com/get/gc0c2e017bdf8b0867f14c1cbed86f60d0acad23c579b63641b70d29f6370755f9c13eaecf79e90cf4cb24ed548e4e08de370b52614f13219bd3326eec420c183_640.jpg",
+                "https://pixabay.com/get/g82972e0c85a9f057417e126f5e93eb48c1d23d84583eff2ff039b7ac589110fd6668228d2902122ff45bffb0ef719a153d36d9ce9610d47913ec895878b6d41e_640.jpg",
+                "https://pixabay.com/get/g1529435aba02e44ba778f328a46c839dfb0070c9c1ee98a716d014291d9f5667c2f60ac9fdc8b9d1620428621d0feb9e886ce102ebccbe75215d26f4a67d0aad_640.jpg"
+              ],
+              "data_source": "document_extractions",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": [
+                "automobile",
+                "workshop"
+              ],
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "TabsContent",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Claim Detail & Extracted Dossier",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": true
+    },
+    {
+      "name": "Dashboard",
+      "route": "/dashboard",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Driver Welcome, Active Policy Status & Quick FNOL Action",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "PolicyholderWelcomeBanner",
+              "props": {
+                "vehicle": "2023 Honda CR-V Hybrid (VIN: 5J6RW2H89PL019284)",
+                "driverName": "Alex Rivera",
+                "policyNumber": "POL-2025-88419",
+                "emergencyPhone": "1-800-555-ROAD",
+                "activeClaimStatus": "Approved \u2014 Disbursed to Metro Collision"
+              },
+              "images": null,
+              "styling": {
+                "className": "bg-card border border-border rounded-xl p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4"
+              },
+              "has_state": false,
+              "image_urls": null,
+              "data_source": "claims",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Button",
+                "Badge",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Active & Recent Claims with Certified Repair Shop Dispatch Tracking",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "ActiveClaimsTrackerGrid",
+              "props": {
+                "showTimelinePreview": true,
+                "allowDirectNavigation": true,
+                "showRepairShopDispatch": true
+              },
+              "images": null,
+              "styling": {
+                "className": "grid grid-cols-1 lg:grid-cols-2 gap-6"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "claims",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Badge",
+                "Button",
+                "Progress",
+                "Separator"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Coverage Plain-Language Summary, Payment Method on File & Partner Repair Shop Preferences",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "PolicyCoverageAndPayoutPreferences",
+              "props": {
+                "medicalPayments": "$10,000 per person",
+                "collisionDeductible": "$500.00 (Auto-collected via card on file upon STP approval)",
+                "paymentMethodOnFile": "Visa Signature \u2022\u2022\u2022\u2022 4821 (Verified for Deductible Auto-Charge)",
+                "preferredRepairShop": "Metro Collision & EV Certified Center (Direct Partner RTP Disbursement)",
+                "rentalReimbursement": "$50/day up to $1,500",
+                "comprehensiveDeductible": "$250.00"
+              },
+              "images": null,
+              "styling": {
+                "className": "grid grid-cols-1 lg:grid-cols-3 gap-6"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "insurance_policies",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "TabsContent",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Policyholder Dashboard \u2014 My Claims & Coverage",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "ClaimsNew",
+      "route": "/claims/new",
+      "locked": false,
+      "sections": [
+        {
+          "title": "FNOL Step 1 Progress Header & Auto-Save Pill",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "FnolStepOneTrackerBar",
+              "props": {
+                "nextRoute": "/claims/new/documents",
+                "stepTitle": "Step 1 of 4: Incident Specifics & Safety Check",
+                "totalSteps": 4,
+                "currentStep": 1
+              },
+              "images": null,
+              "styling": {
+                "className": "w-full"
+              },
+              "has_state": false,
+              "image_urls": null,
+              "data_source": "claims",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Progress",
+                "Badge"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Safety Check, Policy Vehicle Selector & Jargon-Free Incident Form",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "EmpatheticIncidentIntakeForm",
+              "props": {
+                "nextRoute": "/claims/new/documents",
+                "stepsPreview": [
+                  {
+                    "step": 1,
+                    "route": "/claims/new",
+                    "title": "Incident Specifics"
+                  },
+                  {
+                    "step": 2,
+                    "route": "/claims/new/documents",
+                    "title": "Photos & Documents"
+                  },
+                  {
+                    "step": 3,
+                    "route": "/claims/new/repair-shop",
+                    "title": "Certified Repair Shop & Deductible"
+                  },
+                  {
+                    "step": 4,
+                    "route": "/claims/CP-8842/status",
+                    "title": "Review & STP Evaluation"
+                  }
+                ],
+                "incidentTypes": [
+                  "Rear-End Bumper Impact",
+                  "Windshield / Glass Crack",
+                  "Parking Lot Scrape or Dent",
+                  "Side-Swipe / Intersection Collision",
+                  "Weather / Hail Damage"
+                ],
+                "jargonFreeLabels": true,
+                "safetyCheckPrompt": "First, is everyone safe and out of immediate traffic danger?"
+              },
+              "images": null,
+              "styling": {
+                "className": "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "insurance_policies",
+              "event_handlers": [
+                "onChange",
+                "onClick",
+                "onSubmit"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Input",
+                "Label",
+                "Textarea",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "RadioGroup",
+                "RadioGroupItem",
+                "Checkbox",
+                "Button",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription",
+                "Badge"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "File New Claim \u2014 Step 1: Incident Specifics",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "AdjusterClaimsQueue",
+      "route": "/adjuster/claims",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Shared Unassigned Queue & Active Docket Switcher, Multi-Dimensional Sorting & Shift-End Lock Monitor",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "AdjusterQueueKpiAndFilterHeader",
+              "props": {
+                "queues": [
+                  {
+                    "id": "unassigned",
+                    "count": 11,
+                    "label": "Shared Unassigned Queue"
+                  },
+                  {
+                    "id": "my_docket",
+                    "count": 4,
+                    "label": "My Active Docket (Locked)"
+                  },
+                  {
+                    "id": "urgent",
+                    "count": 4,
+                    "label": "Urgent SLA Triage (< 2h)"
+                  },
+                  {
+                    "id": "fraud_flagged",
+                    "count": 3,
+                    "label": "Fraud Flagged / Agent Fallback"
+                  },
+                  {
+                    "id": "closed",
+                    "count": 142,
+                    "label": "Closed / Settled Archive"
+                  }
+                ],
+                "dailyTarget": "40 claims/day",
+                "sortOptions": [
+                  "Urgency / SLA Remaining",
+                  "Loss Date (Newest)",
+                  "Estimated Damage Amount (High to Low)",
+                  "Fraud Risk Score (High to Low)"
+                ],
+                "adjusterName": "Brenda Vance",
+                "avgCycleTime": "6.4 mins",
+                "completedToday": 31,
+                "shiftEndAutoReleaseTime": "18:00 EST (Auto-releases incomplete claim locks to shared queue)"
+              },
+              "images": null,
+              "styling": {
+                "className": "flex flex-col gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "claims",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Input",
+                "Button",
+                "Badge",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "High-Density Triage Table with On-Demand Docket Claiming, Concurrency Locks & Shift-End Release",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "HighDensityClaimsTriageTable",
+              "props": {
+                "columns": [
+                  "Claim ID & Concurrency Lock Status",
+                  "Urgency & SLA Countdown",
+                  "Policyholder, VIN & Loss Date",
+                  "Damage Category & Selected Repair Shop",
+                  "OCR Estimate Amount",
+                  "LangGraph Fraud Score & Tier",
+                  "Self-Service Claim / Release Action"
+                ],
+                "workbenchRoutePrefix": "/adjuster/claims/",
+                "allowOnDemandClaiming": true,
+                "allowReleaseOrReassignLock": true
+              },
+              "images": null,
+              "styling": {
+                "className": "border border-border bg-card rounded-xl shadow-sm overflow-hidden"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "claims",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Badge",
+                "Button",
+                "Progress",
+                "Tooltip",
+                "TooltipTrigger",
+                "TooltipContent",
+                "TooltipProvider"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Adjuster Claims Queue \u2014 High-Density Triage & SLA Monitor",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "AdminAnalytics",
+      "route": "/admin/analytics",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Executive Operations Navigation Bar & Real-Time Regional SLA Alert Banner",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "OperationsExecutiveHeaderAndSlaAlert",
+              "props": {
+                "adminNav": [
+                  {
+                    "label": "Operations Analytics",
+                    "route": "/admin/analytics"
+                  },
+                  {
+                    "label": "STP Rules Engine",
+                    "route": "/admin/stp-rules"
+                  },
+                  {
+                    "label": "HIPAA Compliance Audit Log",
+                    "route": "/admin/audit-log"
+                  }
+                ],
+                "managerName": "Marcus Chen",
+                "slaBreachAlert": "Regional Alert: 2 Bodily Injury claims in Northeast Queue approaching 4-hour SLA target"
+              },
+              "images": null,
+              "styling": {
+                "className": "flex flex-col gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "audit_logs",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription",
+                "Button",
+                "Badge"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "STP Conversion, Cycle Time & Fraud Precision Executive KPIs",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "OperationalThroughputKpiGrid",
+              "props": {
+                "kpis": [
+                  {
+                    "title": "STP Auto-Approval Rate",
+                    "trend": "+5.2% vs last 30d",
+                    "value": "68.4%",
+                    "target": "70.0% Target"
+                  },
+                  {
+                    "title": "Median FNOL-to-Payout Cycle Time",
+                    "trend": "-41% cycle reduction",
+                    "value": "4m 12s (STP) / 3.8h (Adj)",
+                    "target": "SLA < 6.0h"
+                  },
+                  {
+                    "title": "Fraud Engine Precision & SIU Yield",
+                    "trend": "$412K prevented loss MTD",
+                    "value": "94.1%",
+                    "target": "False positive < 4%"
+                  },
+                  {
+                    "title": "HIPAA PHI Access Audit Integrity",
+                    "trend": "0 unverified access events",
+                    "value": "100% Verified",
+                    "target": "Zero-trust enforced"
+                  }
+                ]
+              },
+              "images": null,
+              "styling": {
+                "className": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "claims",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Badge",
+                "Progress"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Damage Category STP Cohort Analysis & Fraud Score Calibration Distribution",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "CohortBreakdownAndCalibrationTables",
+              "props": {
+                "cohorts": [
+                  "Windshield & Glass (< $1,000)",
+                  "Rear/Front Bumper Fascia (< $2,000)",
+                  "Multi-Panel Collision ($2,000 - $7,500)",
+                  "Bodily Injury & Medical PHI (Manual Mandatory)"
+                ]
+              },
+              "images": null,
+              "styling": {
+                "className": "grid grid-cols-1 lg:grid-cols-12 gap-6"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "fraud_assessments",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "TabsContent",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Badge",
+                "Progress",
+                "Button"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Operations Analytics \u2014 Throughput, STP & Fraud Calibration",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "AdminStpRules",
+      "route": "/admin/stp-rules",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Dual-Control Threshold Governance Banner & Admin Sub-Navigation",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "DualControlGovernanceBanner",
+              "props": {
+                "warningTitle": "Dual-Control Governance Active",
+                "warningDetail": "Modifying STP dollar caps above $2,500 or relaxing fraud score thresholds requires secondary manager sign-off and generates an immutable compliance audit entry."
+              },
+              "images": null,
+              "styling": {
+                "className": "border-primary/40 bg-card"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "stp_policy_rules",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Alert",
+                "AlertTitle",
+                "AlertDescription",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Configurable STP Rule Cards, Dollar Cap Sliders & Live Backtest Impact Simulator",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "StpPolicyRuleConfigurationMatrix",
+              "props": {
+                "defaultRules": [
+                  {
+                    "name": "Express Windshield & Glass Replacement",
+                    "active": true,
+                    "ruleCode": "STP-101",
+                    "maxFraudScore": 28,
+                    "maxClaimAmount": 1200,
+                    "requiresOcrMatch": true,
+                    "allowBodilyInjury": false
+                  },
+                  {
+                    "name": "Minor Bumper & Paint Scratch Fast-Track",
+                    "active": true,
+                    "ruleCode": "STP-102",
+                    "maxFraudScore": 22,
+                    "maxClaimAmount": 2000,
+                    "requiresOcrMatch": true,
+                    "allowBodilyInjury": false
+                  },
+                  {
+                    "name": "Comprehensive Weather / Hail Minor Dent",
+                    "active": false,
+                    "ruleCode": "STP-103",
+                    "maxFraudScore": 20,
+                    "maxClaimAmount": 2500,
+                    "requiresOcrMatch": true,
+                    "allowBodilyInjury": false
+                  }
+                ]
+              },
+              "images": null,
+              "styling": {
+                "className": "grid grid-cols-1 lg:grid-cols-12 gap-6"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "stp_policy_rules",
+              "event_handlers": [
+                "onClick",
+                "onChange",
+                "onSubmit"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Input",
+                "Label",
+                "Switch",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Button",
+                "Badge",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Separator"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "STP Rules Engine \u2014 Auto-Approval Thresholds & Governance",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "AdminAuditLog",
+      "route": "/admin/audit-log",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Cryptographic Integrity Verification Bar & Compliance Event Filters",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "AuditLogFilterAndCryptographicHeader",
+              "props": {
+                "eventCategories": [
+                  "All Events",
+                  "HIPAA PHI Medical Access",
+                  "STP Rule Modification",
+                  "Adjuster Settlement Override",
+                  "Automated STP Payout"
+                ],
+                "hashChainStatus": "SHA-256 Ledger Verified \u2022 100% Immutable"
+              },
+              "images": null,
+              "styling": {
+                "className": "flex flex-col gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "audit_logs",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Input",
+                "Select",
+                "SelectTrigger",
+                "SelectValue",
+                "SelectContent",
+                "SelectItem",
+                "Button",
+                "Badge"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Immutable Operational & HIPAA PHI Access Ledger with Payload Inspector",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "ImmutableComplianceLedgerTable",
+              "props": {
+                "columns": [
+                  "Timestamp (UTC)",
+                  "Actor & Role",
+                  "Event Type & HIPAA Classification",
+                  "Target Claim / Policy Rule",
+                  "Verification Justification & IP",
+                  "Cryptographic Hash"
+                ]
+              },
+              "images": null,
+              "styling": {
+                "className": "border border-border bg-card rounded-xl shadow-sm"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "audit_logs",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Badge",
+                "Button",
+                "Dialog",
+                "DialogTrigger",
+                "DialogContent",
+                "DialogHeader",
+                "DialogTitle",
+                "DialogDescription"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Compliance Audit Log \u2014 Immutable HIPAA PHI & Decision Trail",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": false
+    },
+    {
+      "name": "ClaimApproved",
+      "route": "/claims/:id/approved",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Emerald STP Approval Banner, Deductible Charge Receipt & Direct-to-Shop Disbursement Confirmation",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "EmeraldSettlementConfirmationCard",
+              "props": {
+                "claimId": "CP-8842",
+                "approvalType": "Straight-Through Processing (STP) Instant Auto-Approval",
+                "grossEstimate": "$1,420.00",
+                "dispatchStatus": "Bay #4 Reserved \u2022 OEM Bumper Parts Ordered \u2022 Drop-off Ready Tomorrow 8:30 AM",
+                "repairShopName": "Metro Collision & EV Certified Center",
+                "deductibleCharged": "$500.00 (Auto-charged to Visa Signature \u2022\u2022\u2022\u2022 4821 \u2014 Receipt #CHG-99281)",
+                "repairShopAddress": "1240 Harrison St, San Francisco, CA 94103 \u2022 (415) 555-0192",
+                "netSettlementPayout": "$920.00",
+                "directShopDisbursement": "$920.00 Disbursed Directly via RTP/ACH to Metro Collision & EV Center (Partner #RS-104)"
+              },
+              "images": null,
+              "styling": {
+                "className": "border-2 border-primary/30 bg-card rounded-2xl shadow-md"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "settlements",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Badge",
+                "Button",
+                "Separator",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription",
+                "Progress"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Real-Time Repair Facility Dispatch Tracker & Approved Line-Item Receipt",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "ApprovedRepairDispatchAndLineItemReceipt",
+              "props": {
+                "dispatchSteps": [
+                  {
+                    "time": "Just now",
+                    "label": "Deductible Collected ($500.00) & Net Balance Disbursed ($920.00)",
+                    "status": "completed"
+                  },
+                  {
+                    "time": "Just now",
+                    "label": "Digital Work Order & OCR Line Items Transmitted to Metro Collision",
+                    "status": "completed"
+                  },
+                  {
+                    "time": "Est. Ready in 2 Business Days",
+                    "label": "Parts Pre-Order & Repair Bay Dispatch Confirmed",
+                    "status": "active"
+                  },
+                  {
+                    "time": "Upon Pickup",
+                    "label": "Final Quality Inspection & Lifetime Warranty Activation",
+                    "status": "upcoming"
+                  }
+                ],
+                "guaranteedRepairWarranty": "Lifetime workmanship guarantee at certified network partner shops"
+              },
+              "images": null,
+              "styling": {
+                "className": "grid grid-cols-1 lg:grid-cols-12 gap-6"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "repair_shops",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Claim Approved \u2014 Instant Settlement & Payout Confirmation",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": true
+    },
+    {
+      "name": "AdjusterClaimWorkbench",
+      "route": "/adjuster/claims/:id",
+      "locked": false,
+      "sections": [
+        {
+          "title": "Persistent Adjudication Sub-Header with Concurrency Lock Controls, SLA Countdown & Fraud Risk Pill",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "WorkbenchPersistentSubHeader",
+              "props": {
+                "claimId": "CP-8910",
+                "lossDate": "2025-05-11 17:42 EST",
+                "claimantName": "Jordan Mercer",
+                "policyNumber": "POL-2025-44102",
+                "slaCountdown": "01h 18m remaining",
+                "fraudRiskLabel": "Elevated Risk Tier (64/100) \u2014 LangGraph Regional Labor Rate & Prior Loss Flag",
+                "fraudRiskScore": 64,
+                "selectedRepairShop": "Bay Area Precision Auto Body (Partner #RS-208)",
+                "stpIneligibleReason": "Exceeds $2,000 STP threshold ($3,840) + Bodily Injury PHI attached",
+                "concurrencyLockStatus": "Locked by Brenda Vance (Active Docket \u2022 Auto-releases at 18:00 EST Shift End)"
+              },
+              "images": null,
+              "styling": {
+                "className": "sticky top-16 z-20 bg-card/95 backdrop-blur border border-border rounded-xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "claims",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Badge",
+                "Button",
+                "Separator"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Split-Screen Synchronized Photo Comparison & Tabbed Adjudication Inspector (LangGraph Breakdown & HIPAA PHI Gate)",
+          "images": [
+            {
+              "url": "/images/ui-prototype/5190050.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/opel-gt-antique-car-youngtimer-5190050/",
+              "pixabay_id": 5190050
+            },
+            {
+              "url": "/images/ui-prototype/8177051.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/hot-wheels-car-toy-vehicle-8177051/",
+              "pixabay_id": 8177051
+            },
+            {
+              "url": "/images/ui-prototype/1400243.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/buick-oldtimer-old-car-blue-car-1400243/",
+              "pixabay_id": 1400243
+            },
+            {
+              "url": "/images/ui-prototype/63930.jpg",
+              "keyword": "car",
+              "page_url": "https://pixabay.com/photos/car-vehicle-sports-car-auto-63930/",
+              "pixabay_id": 63930
+            },
+            {
+              "url": "https://pixabay.com/get/g347ad96e20978375ae91743d5df7ed272622a8caef75817ee8676a9a96cde3508b5df2dbdf6843fb451ea9341e9b8933e003eedd5b3676a75613c804557f5f6b_640.jpg",
+              "keyword": "repair",
+              "page_url": "https://pixabay.com/photos/welding-wheel-repair-metalworking-8445458/",
+              "pixabay_id": 8445458
+            },
+            {
+              "url": "https://pixabay.com/get/gd94fa0e047e62a12308233e982b5ad7bdd368174ddc7485a899c7d5f133c9e6226a1493dccf998bd2df2aa05711bf5788b77209a020b632a9d51a2139a3b0ff6_640.jpg",
+              "keyword": "repair",
+              "page_url": "https://pixabay.com/photos/welding-wheel-repair-weld-tig-mend-7913385/",
+              "pixabay_id": 7913385
+            },
+            {
+              "url": "https://pixabay.com/get/ga4d472a589c766eb5260e4c4c9207c0abd91fae8d469b616a84bfbf5b748f52c884a331646c8aa0786294775fdb26cda15e64154d01ade708680c6ad30d40a90_640.jpg",
+              "keyword": "repair",
+              "page_url": "https://pixabay.com/photos/macro-cogwheel-gear-engine-vintage-1452987/",
+              "pixabay_id": 1452987
+            },
+            {
+              "url": "https://pixabay.com/get/g865aa246194569a5654ad199cba8f07a17af19f9eb4d67401d82ad49218858f470ddcac437ba38d80e826c3539c517cef8fddda91ccd4975b2914e8b3407e722_640.jpg",
+              "keyword": "repair",
+              "page_url": "https://pixabay.com/photos/handyman-construction-site-workers-3094035/",
+              "pixabay_id": 3094035
+            }
+          ],
+          "spacing": "tight",
+          "image_urls": [
+            "/images/ui-prototype/5190050.jpg",
+            "/images/ui-prototype/8177051.jpg",
+            "/images/ui-prototype/1400243.jpg",
+            "/images/ui-prototype/63930.jpg",
+            "https://pixabay.com/get/g347ad96e20978375ae91743d5df7ed272622a8caef75817ee8676a9a96cde3508b5df2dbdf6843fb451ea9341e9b8933e003eedd5b3676a75613c804557f5f6b_640.jpg",
+            "https://pixabay.com/get/gd94fa0e047e62a12308233e982b5ad7bdd368174ddc7485a899c7d5f133c9e6226a1493dccf998bd2df2aa05711bf5788b77209a020b632a9d51a2139a3b0ff6_640.jpg",
+            "https://pixabay.com/get/ga4d472a589c766eb5260e4c4c9207c0abd91fae8d469b616a84bfbf5b748f52c884a331646c8aa0786294775fdb26cda15e64154d01ade708680c6ad30d40a90_640.jpg",
+            "https://pixabay.com/get/g865aa246194569a5654ad199cba8f07a17af19f9eb4d67401d82ad49218858f470ddcac437ba38d80e826c3539c517cef8fddda91ccd4975b2914e8b3407e722_640.jpg"
+          ],
+          "section_type": null,
+          "image_keywords": [
+            "car",
+            "repair"
+          ],
+          "component_specs": [
+            {
+              "name": "SynchronizedDamagePhotoComparisonPane",
+              "props": {
+                "photos": [
+                  {
+                    "id": "photo-1",
+                    "label": "Rear Quarter Impact (Submitted)",
+                    "resolution": "4032x3024",
+                    "exifVerified": true,
+                    "detectedZones": [
+                      "Rear Bumper Fascia",
+                      "Tail Light Assembly",
+                      "Quarter Panel Dent"
+                    ]
+                  },
+                  {
+                    "id": "photo-2",
+                    "label": "Shop Tear-Down Photo #2",
+                    "resolution": "3840x2160",
+                    "exifVerified": true,
+                    "detectedZones": [
+                      "Impact Bar Deformation",
+                      "Parking Sensor Harness"
+                    ]
+                  }
+                ],
+                "comparisonModes": [
+                  "Side-by-Side Sync Zoom",
+                  "Overlay Damage Bounding Boxes",
+                  "EXIF & GPS Metadata Inspector"
+                ]
+              },
+              "images": [
+                {
+                  "url": "/images/ui-prototype/5190050.jpg",
+                  "keyword": "car",
+                  "page_url": "https://pixabay.com/photos/opel-gt-antique-car-youngtimer-5190050/",
+                  "pixabay_id": 5190050
+                },
+                {
+                  "url": "/images/ui-prototype/8177051.jpg",
+                  "keyword": "car",
+                  "page_url": "https://pixabay.com/photos/hot-wheels-car-toy-vehicle-8177051/",
+                  "pixabay_id": 8177051
+                },
+                {
+                  "url": "/images/ui-prototype/1400243.jpg",
+                  "keyword": "car",
+                  "page_url": "https://pixabay.com/photos/buick-oldtimer-old-car-blue-car-1400243/",
+                  "pixabay_id": 1400243
+                },
+                {
+                  "url": "/images/ui-prototype/63930.jpg",
+                  "keyword": "car",
+                  "page_url": "https://pixabay.com/photos/car-vehicle-sports-car-auto-63930/",
+                  "pixabay_id": 63930
+                },
+                {
+                  "url": "https://pixabay.com/get/gca053e22cd6657b3ab3b74b46a727fb4b44c17b5e4e37164441361b613773f17ef150e9c31cd6c2a18bed7e4a69ce9cb_640.jpg",
+                  "keyword": "damage",
+                  "page_url": "https://pixabay.com/photos/light-bulb-incandescent-smoke-crack-503881/",
+                  "pixabay_id": 503881
+                },
+                {
+                  "url": "https://pixabay.com/get/g5d075d40393797911a2ba91605ba0f14468d0ed907bd10e4f61f920a66c052e2703212eb3a387aed5577badfd49666ed_640.jpg",
+                  "keyword": "damage",
+                  "page_url": "https://pixabay.com/photos/train-wreck-accident-railway-station-67775/",
+                  "pixabay_id": 67775
+                },
+                {
+                  "url": "https://pixabay.com/get/g53357ccc9f50a2c34d7125e8c5e0f50eae772feaf96d0b1ee6886404b534bac9e1d7f18687ce02764e17e10f4744e08bf5e3bba9a541583fe9eb7310a390b2e2_640.jpg",
+                  "keyword": "damage",
+                  "page_url": "https://pixabay.com/photos/bavarian-forest-forest-trees-3385966/",
+                  "pixabay_id": 3385966
+                },
+                {
+                  "url": "https://pixabay.com/get/gac1caf0ea5eddd4ab257cd1aa801be2acca62fcd3d78f658111cdaa2b564cda96c335c9f7fca475fa3c223177a754bf3_640.jpg",
+                  "keyword": "damage",
+                  "page_url": "https://pixabay.com/photos/i-beg-your-pardon-glasses-rose-3d-824194/",
+                  "pixabay_id": 824194
+                }
+              ],
+              "styling": {
+                "className": "lg:col-span-6 flex flex-col gap-4"
+              },
+              "has_state": true,
+              "image_urls": [
+                "/images/ui-prototype/5190050.jpg",
+                "/images/ui-prototype/8177051.jpg",
+                "/images/ui-prototype/1400243.jpg",
+                "/images/ui-prototype/63930.jpg",
+                "https://pixabay.com/get/gca053e22cd6657b3ab3b74b46a727fb4b44c17b5e4e37164441361b613773f17ef150e9c31cd6c2a18bed7e4a69ce9cb_640.jpg",
+                "https://pixabay.com/get/g5d075d40393797911a2ba91605ba0f14468d0ed907bd10e4f61f920a66c052e2703212eb3a387aed5577badfd49666ed_640.jpg",
+                "https://pixabay.com/get/g53357ccc9f50a2c34d7125e8c5e0f50eae772feaf96d0b1ee6886404b534bac9e1d7f18687ce02764e17e10f4744e08bf5e3bba9a541583fe9eb7310a390b2e2_640.jpg",
+                "https://pixabay.com/get/gac1caf0ea5eddd4ab257cd1aa801be2acca62fcd3d78f658111cdaa2b564cda96c335c9f7fca475fa3c223177a754bf3_640.jpg"
+              ],
+              "data_source": "claim_documents",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": [
+                "car",
+                "damage"
+              ],
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Button",
+                "Badge",
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "TabsContent"
+              ]
+            },
+            {
+              "name": "TabbedAdjudicationInspectorPane",
+              "props": {
+                "tabs": [
+                  {
+                    "id": "estimate",
+                    "label": "Extracted Estimate Diff (4 Items)"
+                  },
+                  {
+                    "id": "fraud",
+                    "label": "LangGraph Fraud Agent (64/100)"
+                  },
+                  {
+                    "id": "police",
+                    "label": "Police Report OCR"
+                  },
+                  {
+                    "id": "phi",
+                    "label": "PHI Medical Records (HIPAA Locked)"
+                  }
+                ],
+                "langGraphToolsInvoked": [
+                  {
+                    "tool": "photo_duplicate_check",
+                    "finding": "No perceptual hash match found in industry claim database",
+                    "scoreImpact": 0
+                  },
+                  {
+                    "tool": "prior_loss_history",
+                    "finding": "1 prior rear bumper claim in 2023 on same VIN; requires adjuster photo diff verification",
+                    "scoreImpact": 38
+                  },
+                  {
+                    "tool": "regional_labor_rates",
+                    "finding": "Body labor rate billed at $115/hr vs $78/hr regional certified average (+47% variance)",
+                    "scoreImpact": 26
+                  }
+                ],
+                "requiresHipaaReAuthForPhi": true
+              },
+              "images": null,
+              "styling": {
+                "className": "lg:col-span-6 flex flex-col gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "document_extractions",
+              "event_handlers": [
+                "onClick",
+                "onChange",
+                "onSubmit"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "TabsContent",
+                "Table",
+                "TableHeader",
+                "TableRow",
+                "TableHead",
+                "TableBody",
+                "TableCell",
+                "Badge",
+                "Button",
+                "Input",
+                "Label",
+                "Dialog",
+                "DialogTrigger",
+                "DialogContent",
+                "DialogHeader",
+                "DialogTitle",
+                "DialogDescription",
+                "DialogFooter",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "One-Click Floating Disposition, Direct Shop Disbursement & Lock Release Action Dock",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "FloatingAdjudicationActionDock",
+              "props": {
+                "actions": [
+                  {
+                    "id": "approve",
+                    "label": "Approve Settlement ($3,340 Net to Partner Shop)",
+                    "variant": "default"
+                  },
+                  {
+                    "id": "counter",
+                    "label": "Counter Estimate ($2,690 Net)",
+                    "variant": "secondary"
+                  },
+                  {
+                    "id": "request_docs",
+                    "label": "Request Additional Documentation",
+                    "variant": "outline"
+                  },
+                  {
+                    "id": "release_lock",
+                    "label": "Release Lock to Shared Queue",
+                    "variant": "outline"
+                  },
+                  {
+                    "id": "escalate_siu",
+                    "label": "Escalate to SIU Fraud Unit",
+                    "variant": "destructive"
+                  }
+                ]
+              },
+              "images": null,
+              "styling": {
+                "className": "sticky bottom-4 z-20 bg-card/95 backdrop-blur border-2 border-primary/20 rounded-xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-4"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "settlements",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Button",
+                "Badge",
+                "Input",
+                "Textarea",
+                "Popover",
+                "PopoverTrigger",
+                "PopoverContent"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "Adjuster Adjudication Workbench \u2014 Split-Screen Inspector",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": true
+    },
+    {
+      "name": "ClaimsNewRepairShop",
+      "route": "/claims/new/repair-shop",
+      "locked": false,
+      "sections": [
+        {
+          "title": "FNOL Step 3 Progress Header & Auto-Save Status Pill",
+          "images": null,
+          "spacing": "tight",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "FnolStepThreeTrackerBar",
+              "props": {
+                "nextRoute": "/claims/CP-8842/status",
+                "prevRoute": "/claims/new/documents",
+                "stepTitle": "Step 3 of 4: Certified Repair Shop Selection & Deductible Payment Method",
+                "totalSteps": 4,
+                "currentStep": 3
+              },
+              "images": null,
+              "styling": {
+                "className": "w-full"
+              },
+              "has_state": false,
+              "image_urls": null,
+              "data_source": "claims",
+              "event_handlers": [
+                "onClick"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardContent",
+                "Progress",
+                "Badge",
+                "Button"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "In-Network Certified Partner Repair Shop Search & Direct Disbursement Selection",
+          "images": [
+            {
+              "url": "https://pixabay.com/get/gebeda8831a950295e527442009aee96b7ecb794674f04548d9f8fdd9816b8ded56d5e2e88d7998673a9e397813705e59_640.jpg",
+              "keyword": "garage",
+              "page_url": "https://pixabay.com/photos/man-car-repair-car-repair-362150/",
+              "pixabay_id": 362150
+            },
+            {
+              "url": "https://pixabay.com/get/g7a0459e7d02da018c3802db1fc072d2384a68c64dcf45e53f91ca72a0fd11a28e43bf5edce5b6d0ef392aaba7378a17a5f9acc10506c1825294f1751eda29809_640.jpg",
+              "keyword": "garage",
+              "page_url": "https://pixabay.com/photos/garage-texture-building-house-8544624/",
+              "pixabay_id": 8544624
+            },
+            {
+              "url": "https://pixabay.com/get/g48375ecadfd58d74fa4092f15c9d178998d3ef948b85ea80f0b6de1c5d4ba902b7057b0984698adb68d3105294972146eb3af1d9a0167677f1941e99730b9ed3_640.jpg",
+              "keyword": "garage",
+              "page_url": "https://pixabay.com/photos/house-architecture-front-yard-1836070/",
+              "pixabay_id": 1836070
+            },
+            {
+              "url": "/images/ui-prototype/1868726.jpg",
+              "keyword": "garage",
+              "page_url": "https://pixabay.com/photos/auto-car-garage-auto-shop-vintage-1868726/",
+              "pixabay_id": 1868726
+            },
+            {
+              "url": "https://pixabay.com/get/g0f4295e87830f5f834817480e5d39e57c31d661095e3720edc3f2dc146f657b40ec7a211a5d1fd38535576306d927e94_640.jpg",
+              "keyword": "mechanic",
+              "page_url": "https://pixabay.com/photos/motorbike-garage-repairs-workshop-407186/",
+              "pixabay_id": 407186
+            },
+            {
+              "url": "https://pixabay.com/get/g8d6aa0a6cfe7be2f8e92b90deee86a86376da8f21d44db72d886d991e7d55ee77b89af0524b2819e6362a6d64f45b0cff0dd82f382955fc3ae50a6ce104e0b25_640.jpg",
+              "keyword": "mechanic",
+              "page_url": "https://pixabay.com/photos/screw-pin-engineering-gold-golden-4929711/",
+              "pixabay_id": 4929711
+            }
+          ],
+          "spacing": "normal",
+          "image_urls": [
+            "https://pixabay.com/get/gebeda8831a950295e527442009aee96b7ecb794674f04548d9f8fdd9816b8ded56d5e2e88d7998673a9e397813705e59_640.jpg",
+            "https://pixabay.com/get/g7a0459e7d02da018c3802db1fc072d2384a68c64dcf45e53f91ca72a0fd11a28e43bf5edce5b6d0ef392aaba7378a17a5f9acc10506c1825294f1751eda29809_640.jpg",
+            "https://pixabay.com/get/g48375ecadfd58d74fa4092f15c9d178998d3ef948b85ea80f0b6de1c5d4ba902b7057b0984698adb68d3105294972146eb3af1d9a0167677f1941e99730b9ed3_640.jpg",
+            "/images/ui-prototype/1868726.jpg",
+            "https://pixabay.com/get/g0f4295e87830f5f834817480e5d39e57c31d661095e3720edc3f2dc146f657b40ec7a211a5d1fd38535576306d927e94_640.jpg",
+            "https://pixabay.com/get/g8d6aa0a6cfe7be2f8e92b90deee86a86376da8f21d44db72d886d991e7d55ee77b89af0524b2819e6362a6d64f45b0cff0dd82f382955fc3ae50a6ce104e0b25_640.jpg"
+          ],
+          "section_type": null,
+          "image_keywords": [
+            "garage",
+            "mechanic"
+          ],
+          "component_specs": [
+            {
+              "name": "CertifiedRepairShopDirectoryAndSelector",
+              "props": {
+                "filters": [
+                  "All Certified Partners",
+                  "EV & Hybrid Certified",
+                  "Express Bumper & Glass STP",
+                  "Loaner Vehicle Available"
+                ],
+                "benefits": [
+                  "Direct digital settlement disbursement to shop upon STP approval",
+                  "Lifetime workmanship warranty across in-network partners",
+                  "Real-time repairbay dispatch & parts ordering tracking"
+                ],
+                "defaultZipCode": "94107"
+              },
+              "images": [
+                {
+                  "url": "/images/ui-prototype/1868726.jpg",
+                  "keyword": "auto repair",
+                  "page_url": "https://pixabay.com/photos/auto-car-garage-auto-shop-vintage-1868726/",
+                  "pixabay_id": 1868726
+                },
+                {
+                  "url": "/images/ui-prototype/3691962.jpg",
+                  "keyword": "auto repair",
+                  "page_url": "https://pixabay.com/photos/auto-repair-oil-change-oil-auto-3691962/",
+                  "pixabay_id": 3691962
+                },
+                {
+                  "url": "/images/ui-prototype/346231.jpg",
+                  "keyword": "auto repair",
+                  "page_url": "https://pixabay.com/photos/young-woman-car-service-photosession-346231/",
+                  "pixabay_id": 346231
+                },
+                {
+                  "url": "/images/ui-prototype/3691963.jpg",
+                  "keyword": "auto repair",
+                  "page_url": "https://pixabay.com/photos/auto-repair-oil-change-oil-auto-3691963/",
+                  "pixabay_id": 3691963
+                },
+                {
+                  "url": "https://pixabay.com/get/gebeda8831a950295e527442009aee96b7ecb794674f04548d9f8fdd9816b8ded56d5e2e88d7998673a9e397813705e59_640.jpg",
+                  "keyword": "garage",
+                  "page_url": "https://pixabay.com/photos/man-car-repair-car-repair-362150/",
+                  "pixabay_id": 362150
+                },
+                {
+                  "url": "https://pixabay.com/get/g7a0459e7d02da018c3802db1fc072d2384a68c64dcf45e53f91ca72a0fd11a28e43bf5edce5b6d0ef392aaba7378a17a5f9acc10506c1825294f1751eda29809_640.jpg",
+                  "keyword": "garage",
+                  "page_url": "https://pixabay.com/photos/garage-texture-building-house-8544624/",
+                  "pixabay_id": 8544624
+                },
+                {
+                  "url": "https://pixabay.com/get/g48375ecadfd58d74fa4092f15c9d178998d3ef948b85ea80f0b6de1c5d4ba902b7057b0984698adb68d3105294972146eb3af1d9a0167677f1941e99730b9ed3_640.jpg",
+                  "keyword": "garage",
+                  "page_url": "https://pixabay.com/photos/house-architecture-front-yard-1836070/",
+                  "pixabay_id": 1836070
+                }
+              ],
+              "styling": {
+                "className": "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+              },
+              "has_state": true,
+              "image_urls": [
+                "/images/ui-prototype/1868726.jpg",
+                "/images/ui-prototype/3691962.jpg",
+                "/images/ui-prototype/346231.jpg",
+                "/images/ui-prototype/3691963.jpg",
+                "https://pixabay.com/get/gebeda8831a950295e527442009aee96b7ecb794674f04548d9f8fdd9816b8ded56d5e2e88d7998673a9e397813705e59_640.jpg",
+                "https://pixabay.com/get/g7a0459e7d02da018c3802db1fc072d2384a68c64dcf45e53f91ca72a0fd11a28e43bf5edce5b6d0ef392aaba7378a17a5f9acc10506c1825294f1751eda29809_640.jpg",
+                "https://pixabay.com/get/g48375ecadfd58d74fa4092f15c9d178998d3ef948b85ea80f0b6de1c5d4ba902b7057b0984698adb68d3105294972146eb3af1d9a0167677f1941e99730b9ed3_640.jpg"
+              ],
+              "data_source": "repair_shops",
+              "event_handlers": [
+                "onClick",
+                "onChange"
+              ],
+              "image_keywords": [
+                "auto repair",
+                "garage"
+              ],
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Input",
+                "Button",
+                "Badge",
+                "RadioGroup",
+                "RadioGroupItem",
+                "Label",
+                "Tabs",
+                "TabsList",
+                "TabsTrigger",
+                "TabsContent",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Payment Method on File Verification for Deductible Collection & Final FNOL Submission",
+          "images": null,
+          "spacing": "normal",
+          "image_urls": null,
+          "section_type": null,
+          "image_keywords": null,
+          "component_specs": [
+            {
+              "name": "DeductiblePaymentMethodCaptureCard",
+              "props": {
+                "submitRoute": "/claims/CP-8842/status",
+                "deductibleAmount": "$500.00",
+                "grossEstimateAmount": "$1,420.00",
+                "netShopDisbursement": "$920.00",
+                "paymentMethodOnFile": "Visa Signature \u2022\u2022\u2022\u2022 4821 (Exp 09/28)",
+                "authorizeDeductibleCharge": true
+              },
+              "images": null,
+              "styling": {
+                "className": "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+              },
+              "has_state": true,
+              "image_urls": null,
+              "data_source": "insurance_policies",
+              "event_handlers": [
+                "onClick",
+                "onChange",
+                "onSubmit"
+              ],
+              "image_keywords": null,
+              "shadcn_components": [
+                "Card",
+                "CardHeader",
+                "CardTitle",
+                "CardDescription",
+                "CardContent",
+                "CardFooter",
+                "Input",
+                "Label",
+                "RadioGroup",
+                "RadioGroupItem",
+                "Checkbox",
+                "Button",
+                "Badge",
+                "Separator",
+                "Alert",
+                "AlertTitle",
+                "AlertDescription"
+              ]
+            }
+          ]
+        }
+      ],
+      "display_title": "File New Claim \u2014 Step 3: Certified Repair Shop & Deductible Payment",
+      "required_imports": [
+        "react-router-dom",
+        "lucide-react"
+      ],
+      "has_dynamic_params": false
+    }
+  ],
+  "layout": {
+    "name": "Layout",
+    "props": {
+      "brandName": "ClaimPilot",
+      "primaryCta": {
+        "label": "File New Claim",
+        "route": "/claims/new"
+      },
+      "primaryNav": [
+        {
+          "icon": "Home",
+          "label": "Overview",
+          "route": "/"
+        },
+        {
+          "icon": "LayoutDashboard",
+          "label": "My Policy",
+          "route": "/dashboard"
+        },
+        {
+          "icon": "Wrench",
+          "label": "Repair Shops",
+          "route": "/claims/new/repair-shop"
+        },
+        {
+          "icon": "ClipboardList",
+          "label": "Claims Queue",
+          "route": "/adjuster/claims"
+        },
+        {
+          "icon": "BarChart3",
+          "label": "Analytics",
+          "route": "/admin/analytics"
+        }
+      ],
+      "roleContexts": [
+        {
+          "id": "policyholder",
+          "label": "Policyholder (Alex Rivera)",
+          "routes": [
+            "/dashboard",
+            "/claims/new",
+            "/claims/new/documents",
+            "/claims/new/repair-shop",
+            "/claims/CP-8842/status",
+            "/claims/CP-8842/approved"
+          ]
+        },
+        {
+          "id": "adjuster",
+          "label": "Claims Adjuster (Brenda Vance)",
+          "routes": [
+            "/adjuster/claims",
+            "/adjuster/claims/CP-8910"
+          ]
+        },
+        {
+          "id": "admin",
+          "label": "Ops Manager (Marcus Chen)",
+          "routes": [
+            "/admin/analytics",
+            "/admin/stp-rules",
+            "/admin/audit-log"
+          ]
+        }
+      ],
+      "secondaryLinks": [
+        {
+          "icon": "ShieldCheck",
+          "label": "STP Rules Engine",
+          "route": "/admin/stp-rules"
+        },
+        {
+          "icon": "FileLock2",
+          "label": "HIPAA Audit Log",
+          "route": "/admin/audit-log"
+        },
+        {
+          "icon": "LogIn",
+          "label": "Sign In",
+          "route": "/login"
+        }
+      ]
+    },
+    "images": null,
+    "styling": {
+      "className": "min-h-screen bg-background text-foreground flex flex-col",
+      "mainContent": "flex-1 w-full min-w-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-6"
+    },
+    "has_state": true,
+    "image_urls": null,
+    "data_source": null,
+    "event_handlers": [
+      "onClick",
+      "onChange"
+    ],
+    "image_keywords": null,
+    "shadcn_components": [
+      "Sheet",
+      "SheetTrigger",
+      "SheetContent",
+      "Button",
+      "DropdownMenu",
+      "DropdownMenuTrigger",
+      "DropdownMenuContent",
+      "DropdownMenuItem",
+      "DropdownMenuSeparator",
+      "Avatar",
+      "AvatarFallback",
+      "Breadcrumb",
+      "BreadcrumbList",
+      "BreadcrumbItem",
+      "BreadcrumbLink",
+      "BreadcrumbSeparator",
+      "BreadcrumbPage",
+      "Separator"
+    ]
+  },
+  "design_notes": "Trustworthy deep navy and enterprise blue balanced with high-clarity neutrals, emerald approval indicators, and distinct warning tones for rapid triage and low cognitive fatigue.",
+  "project_name": "ClaimPilot",
+  "design_tokens": {
+    "dark": {
+      "card": "#131d33",
+      "ring": "#3b82f6",
+      "input": "#293548",
+      "muted": "#1e293b",
+      "accent": "#1e3a5f",
+      "border": "#293548",
+      "radius": "0.5rem",
+      "primary": "#3b82f6",
+      "secondary": "#1e293b",
+      "background": "#0b1120",
+      "foreground": "#f8fafc",
+      "destructive": "#ef4444",
+      "card_foreground": "#f8fafc",
+      "muted_foreground": "#94a3b8",
+      "accent_foreground": "#bae6fd",
+      "primary_foreground": "#ffffff",
+      "secondary_foreground": "#f1f5f9",
+      "destructive_foreground": "#ffffff"
+    },
+    "light": {
+      "card": "#ffffff",
+      "ring": "#1e40af",
+      "input": "#cbd5e1",
+      "muted": "#f1f5f9",
+      "accent": "#e0f2fe",
+      "border": "#cbd5e1",
+      "radius": "0.5rem",
+      "primary": "#1e40af",
+      "secondary": "#f1f5f9",
+      "background": "#f8fafc",
+      "foreground": "#0f172a",
+      "destructive": "#b91c1c",
+      "card_foreground": "#0f172a",
+      "muted_foreground": "#475569",
+      "accent_foreground": "#0369a1",
+      "primary_foreground": "#ffffff",
+      "secondary_foreground": "#1e293b",
+      "destructive_foreground": "#ffffff"
+    },
+    "gradients": null,
+    "typography": {
+      "body": "Inter",
+      "heading": "Plus Jakarta Sans"
+    }
+  },
+  "layout_archetype": "dashboard",
+  "shared_components": [
+    {
+      "name": "FnolProgressStepper",
+      "props": {
+        "steps": [
+          {
+            "step": 1,
+            "label": "Incident Specifics",
+            "route": "/claims/new"
+          },
+          {
+            "step": 2,
+            "label": "Damage Photos & Docs",
+            "route": "/claims/new/documents"
+          },
+          {
+            "step": 3,
+            "label": "Certified Repair Shop & Deductible",
+            "route": "/claims/new/repair-shop"
+          },
+          {
+            "step": 4,
+            "label": "STP Evaluation & Submit",
+            "route": "/claims/CP-8842/status"
+          }
+        ],
+        "autoSaveText": "Draft Auto-Saved to Roadside Cloud"
+      },
+      "images": null,
+      "styling": {
+        "className": "sticky top-16 z-20 bg-card/95 backdrop-blur border-b border-border py-3 px-4 sm:px-6"
+      },
+      "has_state": false,
+      "image_urls": null,
+      "data_source": "claims",
+      "event_handlers": [
+        "onClick"
+      ],
+      "image_keywords": null,
+      "shadcn_components": [
+        "Card",
+        "CardContent",
+        "Progress",
+        "Badge",
+        "Button"
+      ]
+    },
+    {
+      "name": "Footer",
+      "props": {
+        "links": [
+          {
+            "label": "Policyholder Portal",
+            "route": "/dashboard"
+          },
+          {
+            "label": "File FNOL Claim",
+            "route": "/claims/new"
+          },
+          {
+            "label": "Adjuster Workbench",
+            "route": "/adjuster/claims"
+          },
+          {
+            "label": "STP Rules Engine",
+            "route": "/admin/stp-rules"
+          },
+          {
+            "label": "HIPAA Audit Log",
+            "route": "/admin/audit-log"
+          }
+        ],
+        "companyName": "ClaimPilot Enterprise Insurance Systems",
+        "complianceBadges": [
+          "SOC 2 Type II",
+          "HIPAA Compliant PHI Vault",
+          "ISO 27001",
+          "NAIC Fair Claims Ready"
+        ]
+      },
+      "images": null,
+      "styling": {
+        "className": "border-t border-border bg-card/60 py-8 px-4 sm:px-6 lg:px-8 mt-auto text-sm text-muted-foreground"
+      },
+      "has_state": false,
+      "image_urls": null,
+      "data_source": "organizations",
+      "event_handlers": [
+        "onClick"
+      ],
+      "image_keywords": null,
+      "shadcn_components": [
+        "Separator",
+        "Badge",
+        "Button"
+      ]
+    },
+    {
+      "name": "HipaaPhiAccessModal",
+      "props": {
+        "title": "HIPAA Protected Health Information (PHI) Gate",
+        "description": "Accessing bodily injury medical records requires explicit identity re-verification. This access event will be permanently recorded in the immutable compliance audit log.",
+        "requiredRole": "Senior Claims Adjuster / SIU",
+        "complianceStandard": "HIPAA 45 CFR \u00a7 164.312"
+      },
+      "images": null,
+      "styling": {
+        "className": "max-w-lg border-2 border-primary/20 bg-card shadow-xl"
+      },
+      "has_state": true,
+      "image_urls": null,
+      "data_source": "audit_logs",
+      "event_handlers": [
+        "onClick",
+        "onSubmit",
+        "onChange"
+      ],
+      "image_keywords": null,
+      "shadcn_components": [
+        "Dialog",
+        "DialogTrigger",
+        "DialogContent",
+        "DialogHeader",
+        "DialogTitle",
+        "DialogDescription",
+        "DialogFooter",
+        "Input",
+        "Label",
+        "Checkbox",
+        "Button",
+        "Alert",
+        "AlertTitle",
+        "AlertDescription",
+        "Badge"
+      ]
+    },
+    {
+      "name": "FraudScoreExplainabilityCard",
+      "props": {
+        "tools": [
+          {
+            "id": "photo_duplicate_check",
+            "label": "Photo Duplicate Check"
+          },
+          {
+            "id": "prior_loss_history",
+            "label": "Prior Loss History"
+          },
+          {
+            "id": "regional_labor_rates",
+            "label": "Regional Labor Rates"
+          }
+        ],
+        "fallbackBehavior": "Automatic fallback to shared adjuster review queue if agent fails or encounters an error",
+        "agentArchitecture": "LangGraph Python Fraud Scoring Agent"
+      },
+      "images": null,
+      "styling": {
+        "className": "border border-border bg-card rounded-xl p-5 shadow-sm"
+      },
+      "has_state": true,
+      "image_urls": null,
+      "data_source": "fraud_assessments",
+      "event_handlers": [
+        "onClick"
+      ],
+      "image_keywords": null,
+      "shadcn_components": [
+        "Card",
+        "CardHeader",
+        "CardTitle",
+        "CardDescription",
+        "CardContent",
+        "Badge",
+        "Progress",
+        "Alert",
+        "AlertTitle",
+        "AlertDescription"
+      ]
+    }
+  ],
+  "image_urls_refreshed_at": "2026-12-07T19:10:34Z",
+  "image_urls_refresh_complete": true
+}

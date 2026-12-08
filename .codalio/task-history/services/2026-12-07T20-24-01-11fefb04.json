@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Read service-plan.json, .rhino-plan.md, and inspect existing services/ + server/ client",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Build fraud-scoring-agent service (code, health, internal endpoints, peers, tests, Dockerfile, manifest, env, gitignore)",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Build claims-worker service (code, health, internal endpoints, peers, tests, Dockerfile, manifest, env, gitignore)",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Smoke-run both processes over HTTP (health, peers 401/200, evaluate, job)",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Add main-backend clients for services that main-app talks to",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Final verification: declared test/quality commands, Rails suite, no .git, manifest shape",
+    "notes": "",
+    "status": "done"
+  }
+]

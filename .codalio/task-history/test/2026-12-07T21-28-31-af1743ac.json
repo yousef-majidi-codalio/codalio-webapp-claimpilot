@@ -1,0 +1,17 @@
+[
+  {
+    "title": "1. Read acceptance criteria and implementation plan",
+    "notes": "Verify acceptance-criteria.json, .rhino-plan.md, and existing test files",
+    "status": "done"
+  },
+  {
+    "title": "2. Run backend and frontend test suites",
+    "notes": "Run server Minitest suite and client Vitest suite to verify all tests pass",
+    "status": "done"
+  },
+  {
+    "title": "3. Verify coverage and acceptance criteria evidence",
+    "notes": "Cross-check all 136 criteria in acceptance-criteria.json against passing tests",
+    "status": "done"
+  }
+]

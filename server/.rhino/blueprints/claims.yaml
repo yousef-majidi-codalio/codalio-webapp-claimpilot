@@ -1,0 +1,273 @@
+model: Claim
+slug: claims
+table: claims
+
+options:
+  belongs_to_organization: true
+  pagination: true
+  per_page: 25
+
+columns:
+  insurance_policy_id:
+    type: foreignId
+    foreign_model: InsurancePolicy
+    index: true
+    nullable: false
+  user_id:
+    type: foreignId
+    foreign_model: User
+    index: true
+    nullable: true
+  claim_number:
+    type: string
+    nullable: true
+    filterable: true
+    sortable: true
+    searchable: true
+  claimant_name:
+    type: string
+    nullable: true
+    searchable: true
+  vehicle_description:
+    type: string
+    nullable: true
+  vehicle_vin:
+    type: string
+    nullable: true
+    searchable: true
+  incident_date:
+    type: date
+    nullable: false
+    filterable: true
+    sortable: true
+  incident_time:
+    type: string
+    nullable: true
+  safety_status:
+    type: string
+    default: "safe_no_injury"
+    filterable: true
+  incident_type:
+    type: string
+    nullable: true
+    filterable: true
+  claim_type:
+    type: string
+    nullable: true
+    filterable: true
+  damage_category:
+    type: string
+    nullable: true
+    filterable: true
+  incident_location:
+    type: string
+    nullable: false
+  incident_latitude:
+    type: decimal
+    precision: 10
+    scale: 6
+    nullable: true
+  incident_longitude:
+    type: decimal
+    precision: 10
+    scale: 6
+    nullable: true
+  incident_description:
+    type: text
+    nullable: false
+    searchable: true
+  is_drivable:
+    type: boolean
+    default: true
+  status:
+    type: string
+    default: "draft"
+    filterable: true
+    sortable: true
+  total_claimed_amount:
+    type: decimal
+    precision: 12
+    scale: 2
+    default: 0
+    sortable: true
+  approved_settlement_amount:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  deductible_amount:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  stp_eligible:
+    type: boolean
+    default: false
+    filterable: true
+  stp_disqualification_reason:
+    type: string
+    nullable: true
+  fraud_score:
+    type: integer
+    nullable: true
+    filterable: true
+    sortable: true
+  risk_tier:
+    type: string
+    nullable: true
+    filterable: true
+  fraud_agent_failed:
+    type: boolean
+    default: false
+    filterable: true
+  phi_present:
+    type: boolean
+    default: false
+    filterable: true
+  assigned_adjuster_email:
+    type: string
+    nullable: true
+    filterable: true
+  repair_shop_id:
+    type: foreignId
+    foreign_model: RepairShop
+    index: true
+    nullable: true
+  locked_by_email:
+    type: string
+    nullable: true
+    filterable: true
+  locked_by_name:
+    type: string
+    nullable: true
+  locked_at:
+    type: datetime
+    nullable: true
+  lock_expires_at:
+    type: datetime
+    nullable: true
+  handoff_notes:
+    type: text
+    nullable: true
+  adjuster_notes:
+    type: text
+    nullable: true
+  denial_reason_code:
+    type: string
+    nullable: true
+  disposition:
+    type: string
+    nullable: true
+    filterable: true
+  sla_due_at:
+    type: datetime
+    nullable: true
+    sortable: true
+  submitted_at:
+    type: datetime
+    nullable: true
+  decided_at:
+    type: datetime
+    nullable: true
+  resolved_at:
+    type: datetime
+    nullable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: InsurancePolicy
+  - type: belongsTo
+    model: User
+  - type: belongsTo
+    model: RepairShop
+  - type: hasMany
+    model: ClaimDocument
+  - type: hasMany
+    model: ClaimLineItem
+  - type: hasMany
+    model: FraudAssessment
+  - type: hasMany
+    model: Settlement
+  - type: hasMany
+    model: AuditLog
+
+permissions:
+  policyholder:
+    actions: [index, show, store, update]
+    show_fields: "*"
+    hidden_fields:
+      - handoff_notes
+      - adjuster_notes
+      - denial_reason_code
+      - locked_by_email
+      - locked_by_name
+      - locked_at
+      - lock_expires_at
+    create_fields:
+      - insurance_policy_id
+      - incident_date
+      - incident_time
+      - safety_status
+      - incident_type
+      - claim_type
+      - damage_category
+      - incident_location
+      - incident_latitude
+      - incident_longitude
+      - incident_description
+      - is_drivable
+      - vehicle_description
+      - vehicle_vin
+      - total_claimed_amount
+      - deductible_amount
+      - repair_shop_id
+    update_fields:
+      - insurance_policy_id
+      - incident_date
+      - incident_time
+      - safety_status
+      - incident_type
+      - claim_type
+      - damage_category
+      - incident_location
+      - incident_latitude
+      - incident_longitude
+      - incident_description
+      - is_drivable
+      - vehicle_description
+      - vehicle_vin
+      - total_claimed_amount
+      - deductible_amount
+      - repair_shop_id
+  adjuster:
+    actions: [index, show, update]
+    show_fields: "*"
+    update_fields:
+      - status
+      - stp_eligible
+      - stp_disqualification_reason
+      - assigned_adjuster_email
+      - repair_shop_id
+      - locked_by_email
+      - locked_by_name
+      - locked_at
+      - lock_expires_at
+      - handoff_notes
+      - adjuster_notes
+      - denial_reason_code
+      - disposition
+      - approved_settlement_amount
+      - total_claimed_amount
+      - fraud_score
+      - risk_tier
+      - phi_present
+      - sla_due_at
+      - decided_at
+      - resolved_at
+  claims_manager:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

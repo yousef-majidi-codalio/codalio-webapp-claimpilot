@@ -1,0 +1,157 @@
+model: ClaimLineItem
+slug: claim_line_items
+table: claim_line_items
+
+options:
+  belongs_to_organization: true
+  pagination: true
+  per_page: 100
+
+columns:
+  claim_id:
+    type: foreignId
+    foreign_model: Claim
+    index: true
+    nullable: false
+  claim_document_id:
+    type: foreignId
+    foreign_model: ClaimDocument
+    index: true
+    nullable: true
+  line_number:
+    type: integer
+    nullable: true
+    sortable: true
+  category:
+    type: string
+    nullable: false
+    filterable: true
+  description:
+    type: string
+    nullable: false
+    searchable: true
+  part_number:
+    type: string
+    nullable: true
+  part_type:
+    type: string
+    nullable: true
+    filterable: true
+  quantity_label:
+    type: string
+    nullable: true
+  part_cost:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  labor_hours:
+    type: decimal
+    precision: 8
+    scale: 2
+    nullable: true
+  labor_rate:
+    type: decimal
+    precision: 10
+    scale: 2
+    nullable: true
+  labor_cost:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  paint_materials_cost:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  sales_tax:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  amount:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  benchmark_amount:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  variance_percent:
+    type: decimal
+    precision: 8
+    scale: 2
+    nullable: true
+  confidence_score:
+    type: float
+    nullable: true
+  verified:
+    type: boolean
+    default: false
+    filterable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: Claim
+  - type: belongsTo
+    model: ClaimDocument
+
+permissions:
+  policyholder:
+    actions: [index, show]
+    show_fields: "*"
+    create_fields: []
+    update_fields: []
+  adjuster:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields:
+      - claim_id
+      - claim_document_id
+      - line_number
+      - category
+      - description
+      - part_number
+      - part_type
+      - quantity_label
+      - part_cost
+      - labor_hours
+      - labor_rate
+      - labor_cost
+      - paint_materials_cost
+      - sales_tax
+      - amount
+      - benchmark_amount
+      - variance_percent
+      - confidence_score
+      - verified
+    update_fields:
+      - claim_id
+      - claim_document_id
+      - line_number
+      - category
+      - description
+      - part_number
+      - part_type
+      - quantity_label
+      - part_cost
+      - labor_hours
+      - labor_rate
+      - labor_cost
+      - paint_materials_cost
+      - sales_tax
+      - amount
+      - benchmark_amount
+      - variance_percent
+      - confidence_score
+      - verified
+  claims_manager:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

@@ -1,0 +1,98 @@
+model: ClaimDocument
+slug: claim_documents
+table: claim_documents
+
+options:
+  belongs_to_organization: true
+  pagination: true
+  per_page: 50
+
+columns:
+  claim_id:
+    type: foreignId
+    foreign_model: Claim
+    index: true
+    nullable: false
+  document_type:
+    type: string
+    nullable: false
+    filterable: true
+  file_name:
+    type: string
+    nullable: true
+    searchable: true
+  file_url:
+    type: string
+    nullable: true
+  file_size:
+    type: integer
+    nullable: true
+  mime_type:
+    type: string
+    nullable: true
+    filterable: true
+  is_phi:
+    type: boolean
+    default: false
+    filterable: true
+  extraction_status:
+    type: string
+    default: "pending"
+    filterable: true
+  exif_captured_at:
+    type: datetime
+    nullable: true
+  exif_latitude:
+    type: decimal
+    precision: 10
+    scale: 6
+    nullable: true
+  exif_longitude:
+    type: decimal
+    precision: 10
+    scale: 6
+    nullable: true
+  perceptual_hash:
+    type: string
+    nullable: true
+    searchable: true
+  uploaded_at:
+    type: datetime
+    nullable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: Claim
+  - type: hasMany
+    model: ClaimLineItem
+  - type: hasMany
+    model: DocumentExtraction
+
+permissions:
+  policyholder:
+    actions: [index, show, store, destroy]
+    show_fields: "*"
+    create_fields:
+      - claim_id
+      - document_type
+      - file_name
+      - file_url
+      - file_size
+      - mime_type
+      - is_phi
+      - uploaded_at
+    update_fields: []
+  adjuster:
+    actions: [index, show, update]
+    show_fields: "*"
+    update_fields:
+      - is_phi
+      - extraction_status
+      - document_type
+  claims_manager:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

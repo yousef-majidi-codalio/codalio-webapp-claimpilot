@@ -1,0 +1,27 @@
+[
+  {
+    "title": "PRD integrity audit \u2192 write .codalio/prd-integrity-report.json",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Design data model + write blueprints (_roles.yaml, model YAMLs)",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Identify permissions + Extras",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Design screens + write ui-handoff.json",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Write acceptance criteria + plan + index + service-plan",
+    "notes": "",
+    "status": "done"
+  }
+]

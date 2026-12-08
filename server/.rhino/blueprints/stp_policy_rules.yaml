@@ -1,0 +1,92 @@
+model: StpPolicyRule
+slug: stp_policy_rules
+table: stp_policy_rules
+
+options:
+  belongs_to_organization: true
+  pagination: true
+  per_page: 50
+
+columns:
+  user_id:
+    type: foreignId
+    foreign_model: User
+    index: true
+    nullable: true
+  rule_code:
+    type: string
+    nullable: false
+    filterable: true
+    sortable: true
+    searchable: true
+  rule_name:
+    type: string
+    nullable: false
+    searchable: true
+  max_claim_amount:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: false
+    sortable: true
+  max_fraud_score:
+    type: integer
+    nullable: false
+    default: 29
+    filterable: true
+  allowed_claim_types:
+    type: json
+    nullable: true
+  is_active:
+    type: boolean
+    default: true
+    filterable: true
+  requires_secondary_approval:
+    type: boolean
+    default: false
+  last_revised_by:
+    type: string
+    nullable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: User
+
+permissions:
+  adjuster:
+    actions: [index, show]
+    show_fields:
+      - id
+      - rule_code
+      - rule_name
+      - max_claim_amount
+      - max_fraud_score
+      - allowed_claim_types
+      - is_active
+    create_fields: []
+    update_fields: []
+  claims_manager:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields:
+      - user_id
+      - rule_code
+      - rule_name
+      - max_claim_amount
+      - max_fraud_score
+      - allowed_claim_types
+      - is_active
+      - requires_secondary_approval
+      - last_revised_by
+    update_fields:
+      - user_id
+      - rule_code
+      - rule_name
+      - max_claim_amount
+      - max_fraud_score
+      - allowed_claim_types
+      - is_active
+      - requires_secondary_approval
+      - last_revised_by

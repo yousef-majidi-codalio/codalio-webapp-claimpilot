@@ -1,0 +1,10 @@
+roles:
+  policyholder:
+    name: Policyholder
+    description: "Vehicle owner who files and tracks their own insurance claims."
+  adjuster:
+    name: Claims Adjuster
+    description: "Claims professional who works the shared queue and adjudicates assigned claims."
+  claims_manager:
+    name: Claims Operations Manager
+    description: "Operations lead who configures auto-approval rules, monitors analytics, and audits compliance."

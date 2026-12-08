@@ -1,0 +1,57 @@
+[
+  {
+    "title": "Validate scope and coverage (pattern gate, spec/capability matching)",
+    "notes": "in_app; 2 specs match 2 PRD capabilities; document-extraction -> main app, fraud -> services/fraud-scoring-agent",
+    "status": "done"
+  },
+  {
+    "title": "Inspect application conventions (controllers, routes, policies, services, tests)",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Create capability traceability checklist",
+    "notes": "",
+    "status": "done"
+  },
+  {
+    "title": "Write ai/<slug>/prompt.md + schema.json for both capabilities",
+    "notes": "",
+    "status": "in_progress"
+  },
+  {
+    "title": "Implement shared Rails provider boundary (APP_AI_*) + json_schemer validation",
+    "notes": "",
+    "status": "todo"
+  },
+  {
+    "title": "Implement capability 1: Document Extraction & Parsing Engine (Rails service, replace EstimateParser)",
+    "notes": "",
+    "status": "todo"
+  },
+  {
+    "title": "Expose the 5 declared API contracts as tenant-scoped routes",
+    "notes": "",
+    "status": "todo"
+  },
+  {
+    "title": "Implement capability 2 in services/fraud-scoring-agent (LLM tool loop, schema validation)",
+    "notes": "",
+    "status": "todo"
+  },
+  {
+    "title": "Remove placeholder implementations (LocalEngine, heuristic scoring) and duplicates",
+    "notes": "",
+    "status": "todo"
+  },
+  {
+    "title": "Add focused automated tests (stubbed provider) on both sides",
+    "notes": "",
+    "status": "todo"
+  },
+  {
+    "title": "Run full suites, lint, and review against contracts",
+    "notes": "",
+    "status": "todo"
+  }
+]

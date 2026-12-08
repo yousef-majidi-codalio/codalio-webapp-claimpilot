@@ -1,0 +1,95 @@
+model: Settlement
+slug: settlements
+table: settlements
+
+options:
+  belongs_to_organization: true
+  pagination: true
+  per_page: 25
+
+columns:
+  claim_id:
+    type: foreignId
+    foreign_model: Claim
+    index: true
+    nullable: false
+  approved_amount:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: false
+  deductible_applied:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  net_payout:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  payment_method:
+    type: string
+    nullable: true
+  payment_status:
+    type: string
+    default: "pending"
+    filterable: true
+    sortable: true
+  processed_at:
+    type: datetime
+    nullable: true
+    sortable: true
+  repair_shop_id:
+    type: foreignId
+    foreign_model: RepairShop
+    index: true
+    nullable: true
+  disbursement_type:
+    type: string
+    nullable: true
+  disbursement_reference:
+    type: string
+    nullable: true
+    searchable: true
+  deductible_charge_reference:
+    type: string
+    nullable: true
+  work_order_number:
+    type: string
+    nullable: true
+    searchable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: Claim
+  - type: belongsTo
+    model: RepairShop
+
+permissions:
+  policyholder:
+    actions: [index, show]
+    show_fields: "*"
+    create_fields: []
+    update_fields: []
+  adjuster:
+    actions: [index, show, update]
+    show_fields: "*"
+    update_fields:
+      - approved_amount
+      - deductible_applied
+      - net_payout
+      - payment_method
+      - payment_status
+      - processed_at
+      - disbursement_type
+      - disbursement_reference
+      - deductible_charge_reference
+      - work_order_number
+  claims_manager:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

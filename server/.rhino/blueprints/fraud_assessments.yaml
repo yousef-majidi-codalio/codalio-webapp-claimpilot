@@ -1,0 +1,84 @@
+model: FraudAssessment
+slug: fraud_assessments
+table: fraud_assessments
+
+options:
+  belongs_to_organization: true
+  pagination: true
+  per_page: 25
+
+columns:
+  claim_id:
+    type: foreignId
+    foreign_model: Claim
+    index: true
+    nullable: false
+  fraud_score:
+    type: integer
+    nullable: false
+    filterable: true
+    sortable: true
+  risk_tier:
+    type: string
+    nullable: false
+    filterable: true
+  anomaly_flags:
+    type: json
+    nullable: true
+  assessment_details_json:
+    type: json
+    nullable: true
+  feature_contributions:
+    type: json
+    nullable: true
+  stp_recommendation:
+    type: string
+    nullable: true
+    filterable: true
+  recommended_action:
+    type: string
+    nullable: true
+  evaluation_summary:
+    type: text
+    nullable: true
+  agent_status:
+    type: string
+    default: "completed"
+    filterable: true
+  evaluated_at:
+    type: datetime
+    nullable: true
+    sortable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: Claim
+
+permissions:
+  policyholder:
+    actions: [index, show]
+    show_fields:
+      - id
+      - claim_id
+      - fraud_score
+      - risk_tier
+      - anomaly_flags
+      - feature_contributions
+      - stp_recommendation
+      - evaluation_summary
+      - agent_status
+      - evaluated_at
+    create_fields: []
+    update_fields: []
+  adjuster:
+    actions: [index, show]
+    show_fields: "*"
+    create_fields: []
+    update_fields: []
+  claims_manager:
+    actions: [index, show, store, update]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"

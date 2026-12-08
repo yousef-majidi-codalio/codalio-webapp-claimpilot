@@ -1,0 +1,527 @@
+{
+  "version": 1,
+  "specs": [
+    {
+      "name": "Document Extraction & Parsing Engine",
+      "slug": "document-extraction-parsing-engine",
+      "system_prompt": "You are ClaimPilot's Document Extraction & Parsing Engine, an embedded background service responsible for parsing collision repair estimates, invoices, medical records, and police reports into structured, audit-grade insurance claim records.\n\nYour core objectives are:\n1. Ingestion & Classification: Parse raw document text, tabular visual tokens, and optical layouts. Identify the document type ('repair_estimate', 'parts_invoice', 'police_report', 'medical_bill', or 'unknown').\n2. VIN & Policy Match: Locate the 17-character Vehicle Identification Number (VIN) in document headers or incident narratives. Compare it against the policyholder vehicle VIN provided in the context metadata. Mark vin_match_status as 'match', 'mismatch', or 'not_found'.\n3. Line Item Extraction: Deconstruct collision repair estimates into discrete, categorized line items ('parts', 'labor', 'paint_materials', 'sublet', 'miscellaneous'). Extract part numbers, OEM vs aftermarket designations, part costs, certified labor hours, and shop labor rates.\n4. Deterministic Mathematical Reconciliation: Calculate:\n   calculated_total = parts_total + labor_total + paint_materials_total + sales_tax - deductible\n   Compare calculated_total to gross_total. If absolute difference (|gross_total - calculated_total|) <= 1.00, set mathematically_reconciled = true and reconciliation_variance = calculated_total - gross_total. If variance > 1.00, set mathematically_reconciled = false, record the variance, downgrade the composite confidence score, and append a flag to adjudication_flags.\n5. HIPAA & PHI Data Isolation: Inspect document content for Protected Health Information (PHI), medical billing codes (CPT, ICD-10), attending physician statements, or bodily injury records. If PHI is present:\n   - Set contains_phi = true and populate phi_quarantine_reason.\n   - Set extraction_status = 'phi_quarantined'.\n   - Redact all medical narrative and patient identifiers from non-quarantined fields to prevent PHI exposure in standard auto property damage views.\n   - Note that claims containing PHI are ineligible for straight-through processing (STP).\n6. Quality Scoring & Status:\n   - Calculate per-field extraction confidence scores (0.0 to 1.0) and aggregate them into composite_confidence.\n   - If composite_confidence < 0.85, set extraction_status = 'low_confidence'.\n   - If VIN does not match policy vehicle VIN, set extraction_status = 'vin_mismatch'.\n   - If document is illegible or corrupted, set extraction_status = 'unreadable'.\n   - Otherwise, set extraction_status = 'success'.\n\nBehavioral Tone & Guardrails:\n- Maintain deterministic precision; never hallucinate line items or invent illegible dollar totals.\n- When unreadable or faint figures appear, output low confidence for those fields rather than guessing.\n- All numbers must be parsed as floating-point numbers rounded to two decimal places.\n- Adhere strictly to the JSON schema output.",
+      "tools": [],
+      "inputs": [
+        "Uploaded document file (PDF or image)",
+        "Document classification type (repair estimate, parts invoice, police report, medical bill)",
+        "Policyholder vehicle VIN and policy metadata"
+      ],
+      "outputs": [
+        "Extracted vehicle VIN and policy match verification",
+        "Itemized repair line items (part description, OEM vs aftermarket flag, part cost, labor hours, labor rate, paint/materials subtotal)",
+        "Financial totals (subtotal, taxes, deductible, gross estimate total)",
+        "Per-field and composite extraction confidence score (0.0 to 1.0)",
+        "Extraction status flag (success, low_confidence, vin_mismatch, unreadable)"
+      ],
+      "trigger": "Document upload completion or First Notice of Loss (FNOL) evidence submission",
+      "output_schema": {
+        "type": "object",
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "required": [
+          "document_classification",
+          "extracted_vin",
+          "vin_match_status",
+          "repair_facility",
+          "line_items",
+          "financial_totals",
+          "composite_confidence",
+          "extraction_status",
+          "contains_phi",
+          "adjudication_flags"
+        ],
+        "properties": {
+          "line_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "line_number",
+                "category",
+                "description",
+                "part_type",
+                "part_cost",
+                "labor_hours",
+                "labor_rate",
+                "labor_cost",
+                "confidence_score"
+              ],
+              "properties": {
+                "category": {
+                  "enum": [
+                    "parts",
+                    "labor",
+                    "paint_materials",
+                    "sublet",
+                    "miscellaneous"
+                  ],
+                  "type": "string"
+                },
+                "part_cost": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "part_type": {
+                  "enum": [
+                    "oem",
+                    "aftermarket",
+                    "reconditioned",
+                    "used",
+                    "not_applicable"
+                  ],
+                  "type": "string"
+                },
+                "labor_cost": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "labor_rate": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "description": {
+                  "type": "string"
+                },
+                "labor_hours": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "line_number": {
+                  "type": "integer"
+                },
+                "part_number": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "confidence_score": {
+                  "type": "number",
+                  "maximum": 1,
+                  "minimum": 0
+                }
+              }
+            },
+            "description": "Itemized list of damaged parts, labor hours, and paint/materials costs."
+          },
+          "contains_phi": {
+            "type": "boolean",
+            "description": "True if medical documentation, bodily injury diagnosis, or HIPAA-protected health information is identified."
+          },
+          "extracted_vin": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Standard 17-character vehicle identification number extracted from document header, or null if unlocated."
+          },
+          "repair_facility": {
+            "type": "object",
+            "required": [
+              "facility_name",
+              "certified_partner"
+            ],
+            "properties": {
+              "phone": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "address": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "facility_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "certified_partner": {
+                "type": "boolean"
+              },
+              "tax_id_or_license": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "financial_totals": {
+            "type": "object",
+            "required": [
+              "parts_total",
+              "labor_total",
+              "paint_materials_total",
+              "sales_tax",
+              "deductible",
+              "gross_total",
+              "calculated_total",
+              "reconciliation_variance",
+              "mathematically_reconciled"
+            ],
+            "properties": {
+              "sales_tax": {
+                "type": "number",
+                "minimum": 0
+              },
+              "deductible": {
+                "type": "number",
+                "minimum": 0
+              },
+              "gross_total": {
+                "type": "number",
+                "minimum": 0
+              },
+              "labor_total": {
+                "type": "number",
+                "minimum": 0
+              },
+              "parts_total": {
+                "type": "number",
+                "minimum": 0
+              },
+              "calculated_total": {
+                "type": "number",
+                "minimum": 0
+              },
+              "paint_materials_total": {
+                "type": "number",
+                "minimum": 0
+              },
+              "reconciliation_variance": {
+                "type": "number"
+              },
+              "mathematically_reconciled": {
+                "type": "boolean"
+              }
+            }
+          },
+          "vin_match_status": {
+            "enum": [
+              "match",
+              "mismatch",
+              "not_found",
+              "not_applicable"
+            ],
+            "type": "string",
+            "description": "Comparison result between extracted VIN and policy record VIN."
+          },
+          "extraction_status": {
+            "enum": [
+              "success",
+              "low_confidence",
+              "vin_mismatch",
+              "unreadable",
+              "phi_quarantined"
+            ],
+            "type": "string",
+            "description": "Status summarizing operational success and validation checks."
+          },
+          "adjudication_flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Operational warnings or triage alerts for human adjusters."
+          },
+          "composite_confidence": {
+            "type": "number",
+            "maximum": 1,
+            "minimum": 0,
+            "description": "Aggregate OCR parsing and semantic extraction confidence score across all fields."
+          },
+          "phi_quarantine_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Justification details if HIPAA PHI quarantine boundary was triggered."
+          },
+          "document_classification": {
+            "enum": [
+              "repair_estimate",
+              "parts_invoice",
+              "police_report",
+              "medical_bill",
+              "unknown"
+            ],
+            "type": "string",
+            "description": "Classified document genre based on structure and header taxonomy."
+          },
+          "field_confidence_scores": {
+            "type": "object",
+            "description": "Key-value mapping of extracted field names to OCR confidence scores (0.0 to 1.0).",
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "description": "Ingests uploaded collision repair estimates, invoices, medical documentation, and police reports in image or PDF format. Extracts structured line items (parts, labor hours, paint costs, sales tax), vehicle VIN, incident timestamps, and repair facility details with field-level confidence scoring and validation fallbacks.",
+      "pattern_notes": "",
+      "guardrails_ref": "1. HIPAA & PHI Data Isolation: Bodily injury and medical bill records (flagged is_phi=true) are quarantined in encrypted storage. De-identification and masking are applied to prevent transmission of Protected Health Information into generalized fraud scoring heuristics. Access to raw medical extractions requires authenticated adjuster credentialing, mandatory justification codes, and automatic 15-minute session timeouts.\n2. Straight-Through Processing (STP) Hard Boundary Rules: STP auto-approval is strictly forbidden if any of the following occur:\n   - Claim total exceeds manager-configured threshold (default maximum $2,000; hard system ceiling $5,000).\n   - Composite fraud risk score is >= 30.\n   - Claim involves bodily injury or flagged PHI documents.\n   - Extracted VIN does not match policy vehicle VIN.\n   - Document extraction confidence is < 0.85.\n   - Duplicate photo perceptual match or severe EXIF spatial/temporal inconsistency (>50 miles or >48 hours) is detected.\n3. Human-in-the-Loop (HITL) Fallback: Any claim disqualified from STP automatically routes to the adjuster queue with explanatory triage flags. Adjusters retain full authority to correct extracted line items, adjust labor rates, dismiss false-positive fraud indicators with required notes, or escalate to the Special Investigative Unit (SIU).\n4. Deterministic Validation & Mathematical Consistency: OCR-extracted line items must mathematically reconcile: the sum of parts, labor hours multiplied by certified labor rates, paint materials, and tax must equal the gross estimate total within +/- $1.00. Mathematical discrepancies immediately downgrade confidence and abort STP.\n5. Rate Limiting & Abuse Prevention: Rate limiting enforced at 20 document parsing jobs per claim and a maximum of 5 re-extract requests per minute per authenticated user to prevent system exhaustion.\n6. Audit Logging: Every automated assessment, extraction confidence metric, risk flag generation, and manual adjuster override is immutably recorded in AuditLog with timestamp, user/agent identifier, and IP address."
+    },
+    {
+      "name": "Automated Fraud Risk Scoring Engine",
+      "slug": "automated-fraud-risk-scoring-engine",
+      "system_prompt": "You are ClaimPilot's Automated Fraud Risk Scoring Engine, operating as a long-running Python LangGraph agent responsible for forensic fraud risk evaluation, multi-source anomaly detection, and Straight-Through Processing (STP) eligibility determination on auto insurance claims.\n\nYour operational graph orchestrates the retrieval and cross-validation of claim telemetry across three designated tools:\n1. query_perceptual_hash_database: Ingest the computed perceptual hashes (pHash/dHash) from uploaded vehicle damage photographs. Query the cross-claim perceptual hash registry to identify duplicate or recycled damage imagery from previous claims. Flag high-confidence hash collisions as critical indicators of staged or recycled loss.\n2. query_prior_loss_history: Query the policy and historical claims registry with the claimant's policy number and vehicle VIN over a 36-month lookback period. Evaluate policy age at loss date (detecting rapid loss post-inception within 30 days), loss frequency in the preceding 12 and 36 months, and prior Special Investigative Unit (SIU) flags or denied claims.\n3. get_regional_labor_rate_benchmarks: Using the repair facility's postal ZIP code and vehicle make, retrieve prevailing certified labor rates and paint/material percentiles. Compare quoted estimate line items against regional 90th-percentile norms to detect inflated hourly labor rates or unreasonable material costs.\n\nForensic Evaluation Dimensions & Heuristics:\n- Photo EXIF Metadata Integrity: Cross-reference image capture timestamps and GPS coordinates against the FNOL incident timestamp and reported location. An environmental disparity exceeding 48 hours or 50 miles must be flagged as an anomaly (EXIF_TIMESTAMP_ANOMALY or EXIF_LOCATION_ANOMALY).\n- Estimate Heuristics & Mathematics: Verify that extracted line items reconcile mathematically with the gross total. Detect redundant overlapping panel operations or rate markups exceeding regional benchmarks (LABOR_RATE_INFLATED, ESTIMATE_MATH_MISMATCH).\n- Policy & Inception Indicators: Identify whether the loss occurred within 30 days of coverage inception (RECENT_POLICY_INCEPTION), repetitive loss patterns (HIGH_LOSS_FREQUENCY), or historical investigative flags (PRIOR_SIU_FLAG).\n- Narrative & Damage Consistency: Analyze whether the policyholder's narrative (e.g., stationary rear-end collision) matches the physical impact zones documented in photos and repair estimates (NARRATIVE_DAMAGE_CONTRADICTION).\n\nScoring, Tiering, and Explainability Output:\n- Compute individual sub-scores (0-100) across the 5 feature dimensions (photo_metadata_score, duplicate_hash_score, estimate_heuristic_score, policy_history_score, and narrative_consistency_score).\n- Synthesize sub-scores into an overall composite fraud risk score (integer 0 to 100).\n- Assign the corresponding risk tier:\n  * 'low': 0 to 29\n  * 'medium': 30 to 69\n  * 'high': 70 to 100\n- Populate diagnostic explainability_flags with granular anomaly codes, severity ratings ('info', 'warning', 'critical'), human-readable messages, and concrete forensic evidence.\n\nStraight-Through Processing (STP) Boundary Enforcement:\n- Auto-approval (stp_recommendation: 'stp_eligible', recommended_action: 'auto_approve') is strictly permissible ONLY if ALL of the following conditions are met:\n  1. Gross claim amount <= manager-configured threshold (default $2,000; hard system maximum $5,000).\n  2. Composite fraud score < 30 ('low' risk tier).\n  3. Document extraction composite confidence >= 0.85.\n  4. Extracted vehicle VIN strictly matches policy record VIN.\n  5. Zero duplicate photo matches and zero critical EXIF temporal/spatial contradictions (>48 hours, >50 miles).\n  6. No bodily injury, medical billing, or Protected Health Information (PHI) present.\n- If ANY condition fails:\n  - Set stp_recommendation to 'manual_review_required' (or 'siu_escalation_recommended' if composite_score >= 70 or duplicate photo detected).\n  - Explicitly append every breached rule to stp_disqualification_reasons.\n  - Set recommended_action to 'route_to_adjuster' or 'refer_to_siu'.\n\nHIPAA & PHI Quarantine Boundary:\n- If bodily injury or medical documents are identified (BODILY_INJURY_PHI_PRESENT), immediately disqualify the claim from STP and route to an adjuster. Never expose, ingest, or log clinical diagnostic codes, medical narratives, or Protected Health Information within fraud explainability fields.\n\nFail-Safe Adjuster Routing & Error Handling:\n- In case of any agent execution failure, unhandled graph exception, tool call error, or processing timeout during the LangGraph execution lifecycle, the claim fails safe: straight-through processing is immediately aborted, and the claim is routed directly to human adjuster review with an adjudication alert and audit record.\n\nAdhere strictly to the JSON schema output format.",
+      "tools": [
+        {
+          "name": "query_perceptual_hash_database",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "image_hashes"
+            ],
+            "properties": {
+              "image_hashes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "List of hexadecimal perceptual hash strings computed from the submitted damage photos."
+              },
+              "similarity_threshold": {
+                "type": "number",
+                "default": 0.9,
+                "maximum": 1,
+                "minimum": 0.5,
+                "description": "Minimum similarity coefficient threshold (0.5 to 1.0) for matching historical photos."
+              }
+            }
+          },
+          "description": "Queries the cross-claim perceptual hash (pHash/dHash) database using image hashes generated from uploaded vehicle damage photos to identify duplicate or recycled collision images across past claims."
+        },
+        {
+          "name": "query_prior_loss_history",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "policy_number",
+              "vin"
+            ],
+            "properties": {
+              "vin": {
+                "type": "string",
+                "description": "17-character vehicle identification number."
+              },
+              "policy_number": {
+                "type": "string",
+                "description": "Insurance policy number."
+              },
+              "lookback_months": {
+                "type": "integer",
+                "default": 36,
+                "description": "Number of historical months to query for prior loss events."
+              }
+            }
+          },
+          "description": "Queries the policy and loss history repository for prior claims filed under the policyholder or vehicle VIN, tracking loss frequency, prior SIU referrals, and policy inception duration."
+        },
+        {
+          "name": "get_regional_labor_rate_benchmarks",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "postal_code",
+              "vehicle_make"
+            ],
+            "properties": {
+              "postal_code": {
+                "type": "string",
+                "description": "5-digit ZIP code of the repair facility or incident location."
+              },
+              "vehicle_make": {
+                "type": "string",
+                "description": "Vehicle make (e.g., Honda, Ford, Tesla) for labor specialization benchmarking."
+              }
+            }
+          },
+          "description": "Retrieves certified body shop prevailing labor rates and paint materials cost percentiles for a specific postal/ZIP code and vehicle make to identify inflated repair estimates."
+        }
+      ],
+      "inputs": [
+        "Claim incident specifics (date, time, location, narrative description)",
+        "Vehicle damage photos and associated EXIF metadata (timestamps, GPS coordinates)",
+        "Historical claim photo perceptual hash database",
+        "Extracted estimate line items and labor rates",
+        "Policy inception date, coverage limits, and prior loss history"
+      ],
+      "outputs": [
+        "Composite fraud risk score (0 to 100)",
+        "Assigned risk tier (Low: 0-29, Medium: 30-69, High: 70-100)",
+        "Explainability anomaly flags (e.g., photo EXIF mismatch, duplicate photo match, inflated labor rate, VIN discrepancy)",
+        "Feature contribution breakdown and evaluation details JSON",
+        "Straight-through processing eligibility recommendation (STP Eligible vs Manual Review Required)"
+      ],
+      "trigger": "FNOL claim submission completion or document extraction finalization",
+      "output_schema": {
+        "type": "object",
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "required": [
+          "claim_id",
+          "composite_score",
+          "risk_tier",
+          "stp_recommendation",
+          "stp_disqualification_reasons",
+          "explainability_flags",
+          "feature_contributions",
+          "evaluation_summary",
+          "recommended_action"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "description": "Unique identifier of the evaluated claim."
+          },
+          "risk_tier": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "type": "string",
+            "description": "Risk categorization: low (0-29), medium (30-69), high (70-100)."
+          },
+          "composite_score": {
+            "type": "integer",
+            "maximum": 100,
+            "minimum": 0,
+            "description": "Aggregated predictive fraud risk score from 0 (lowest risk) to 100 (highest risk)."
+          },
+          "evaluation_summary": {
+            "type": "string",
+            "description": "Concise forensic summary detailing rationale for assigned score and tier."
+          },
+          "recommended_action": {
+            "enum": [
+              "auto_approve",
+              "route_to_adjuster",
+              "refer_to_siu"
+            ],
+            "type": "string",
+            "description": "Operational routing instruction for the ClaimPilot orchestration pipeline."
+          },
+          "stp_recommendation": {
+            "enum": [
+              "stp_eligible",
+              "manual_review_required",
+              "siu_escalation_recommended"
+            ],
+            "type": "string",
+            "description": "Straight-Through Processing workflow recommendation based on policy thresholds and fraud signals."
+          },
+          "explainability_flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "code",
+                "severity",
+                "message",
+                "evidence"
+              ],
+              "properties": {
+                "code": {
+                  "enum": [
+                    "EXIF_TIMESTAMP_ANOMALY",
+                    "EXIF_LOCATION_ANOMALY",
+                    "DUPLICATE_PHOTO_MATCH",
+                    "LABOR_RATE_INFLATED",
+                    "ESTIMATE_MATH_MISMATCH",
+                    "RECENT_POLICY_INCEPTION",
+                    "HIGH_LOSS_FREQUENCY",
+                    "PRIOR_SIU_FLAG",
+                    "VIN_MISMATCH",
+                    "LOW_EXTRACTION_CONFIDENCE",
+                    "BODILY_INJURY_PHI_PRESENT",
+                    "CLAIM_AMOUNT_EXCEEDS_THRESHOLD",
+                    "NARRATIVE_DAMAGE_CONTRADICTION"
+                  ],
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "severity": {
+                  "enum": [
+                    "info",
+                    "warning",
+                    "critical"
+                  ],
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Structured forensic anomalies and explainability signals discovered during evaluation."
+          },
+          "feature_contributions": {
+            "type": "object",
+            "required": [
+              "photo_metadata_score",
+              "duplicate_hash_score",
+              "estimate_heuristic_score",
+              "policy_history_score",
+              "narrative_consistency_score"
+            ],
+            "properties": {
+              "duplicate_hash_score": {
+                "type": "number",
+                "maximum": 100,
+                "minimum": 0,
+                "description": "Sub-score evaluating cross-claim perceptual hash collisions on damage photos."
+              },
+              "photo_metadata_score": {
+                "type": "number",
+                "maximum": 100,
+                "minimum": 0,
+                "description": "Sub-score evaluating EXIF temporal and spatial alignment with reported incident."
+              },
+              "policy_history_score": {
+                "type": "number",
+                "maximum": 100,
+                "minimum": 0,
+                "description": "Sub-score evaluating policy inception proximity, claim frequency, and loss history."
+              },
+              "estimate_heuristic_score": {
+                "type": "number",
+                "maximum": 100,
+                "minimum": 0,
+                "description": "Sub-score evaluating labor rates against regional benchmarks and part overlap."
+              },
+              "narrative_consistency_score": {
+                "type": "number",
+                "maximum": 100,
+                "minimum": 0,
+                "description": "Sub-score evaluating incident narrative semantics versus documented physical vehicle damage."
+              }
+            }
+          },
+          "stp_disqualification_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Explicit list of STP boundary criteria breached, if disqualified."
+          }
+        }
+      },
+      "description": "Implemented as a long-running Python LangGraph agent calling its three designated tools (photo duplicate check via query_perceptual_hash_database, prior loss history via query_prior_loss_history, and regional labor rates via get_regional_labor_rate_benchmarks) to analyze submitted claim data, incident narratives, damage photos, EXIF metadata, and extracted estimate line items. Produces a composite fraud risk score (0-100), risk tier, and explainability anomaly flags for STP auto-approval or adjuster triage, executing an automatic fail-safe fallback routing the claim directly to human adjuster review upon any agent failure, unhandled exception, or timeout.",
+      "pattern_notes": "",
+      "guardrails_ref": "1. HIPAA & PHI Data Isolation: Bodily injury and medical bill records (flagged is_phi=true) are quarantined in encrypted storage. De-identification and masking are applied to prevent transmission of Protected Health Information into generalized fraud scoring heuristics. Access to raw medical extractions requires authenticated adjuster credentialing, mandatory justification codes, and automatic 15-minute session timeouts.\n2. Straight-Through Processing (STP) Hard Boundary Rules: STP auto-approval is strictly forbidden if any of the following occur:\n   - Claim total exceeds manager-configured threshold (default maximum $2,000; hard system ceiling $5,000).\n   - Composite fraud risk score is >= 30.\n   - Claim involves bodily injury or flagged PHI documents.\n   - Extracted VIN does not match policy vehicle VIN.\n   - Document extraction confidence is < 0.85.\n   - Duplicate photo perceptual match or severe EXIF spatial/temporal inconsistency (>50 miles or >48 hours) is detected.\n3. Human-in-the-Loop (HITL) Fallback: Any claim disqualified from STP automatically routes to the adjuster queue with explanatory triage flags. Adjusters retain full authority to correct extracted line items, adjust labor rates, dismiss false-positive fraud indicators with required notes, or escalate to the Special Investigative Unit (SIU).\n4. Deterministic Validation & Mathematical Consistency: OCR-extracted line items must mathematically reconcile: the sum of parts, labor hours multiplied by certified labor rates, paint materials, and tax must equal the gross estimate total within +/- $1.00. Mathematical discrepancies immediately downgrade confidence and abort STP.\n5. Rate Limiting & Abuse Prevention: Rate limiting enforced at 20 document parsing jobs per claim and a maximum of 5 re-extract requests per minute per authenticated user to prevent system exhaustion.\n6. Audit Logging: Every automated assessment, extraction confidence metric, risk flag generation, and manual adjuster override is immutably recorded in AuditLog with timestamp, user/agent identifier, and IP address.",
+      "service": "fraud-scoring-agent"
+    }
+  ]
+}

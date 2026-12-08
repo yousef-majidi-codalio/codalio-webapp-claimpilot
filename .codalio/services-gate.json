@@ -1,0 +1,39 @@
+{
+  "backend_stack": "rhino-rails",
+  "checks": [
+    "fraud-scoring-agent:build",
+    "fraud-scoring-agent:tests",
+    "fraud-scoring-agent:pinned",
+    "fraud-scoring-agent:quality",
+    "claims-worker:build",
+    "claims-worker:tests",
+    "claims-worker:pinned",
+    "claims-worker:quality"
+  ],
+  "client_stack": "rhino-react",
+  "command": [
+    "fraud-scoring-agent:build: pip install -r requirements.txt",
+    "fraud-scoring-agent:tests: python -m pytest -q",
+    "fraud-scoring-agent:pinned: python -m pip freeze --exclude-editable",
+    "fraud-scoring-agent:quality: ruff check .",
+    "claims-worker:build: pip install -r requirements.txt",
+    "claims-worker:tests: python -m pytest -q",
+    "claims-worker:pinned: python -m pip freeze --exclude-editable",
+    "claims-worker:quality: ruff check ."
+  ],
+  "executed_at": "2026-12-07T23:17:02.208526+00:00",
+  "execution_id": "b8d29f39-3589-4495-8d53-b986552cb839",
+  "failures": [],
+  "gate": "services",
+  "result": {
+    "checks": 8,
+    "failures": 0,
+    "returncode": 0
+  },
+  "rhino_runtime": "v4",
+  "schema": "codalio.generation-evidence",
+  "source_files": 56,
+  "source_sha256": "8d4c69f2d21423644edb74ca255a5e6a635f4f9b8731c97490962ccd956881dd",
+  "status": "passed",
+  "version": 1
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "1. Read inputs and sealed gate evidence",
+    "notes": "Read .codalio/acceptance-criteria.json, .rhino-plan.md, and sealed gate evidence (.codalio/backend-gate.json, .codalio/frontend-gate.json, .codalio/runtime-smoke.json)",
+    "status": "done"
+  },
+  {
+    "title": "2. Inventory the test suites",
+    "notes": "Discover backend test suites under server/test/ and frontend test suites under client/src/__tests__/",
+    "status": "done"
+  },
+  {
+    "title": "3. Run the backend suite",
+    "notes": "Execute bundle exec rails test and capture output to .codalio/review/backend.log",
+    "status": "done"
+  },
+  {
+    "title": "4. Compute coverage metrics",
+    "notes": "Read server/coverage/.last_run.json and per-file coverage metrics",
+    "status": "done"
+  },
+  {
+    "title": "5. Map results to acceptance criteria",
+    "notes": "Verify test mapping for all 136 criteria in .codalio/acceptance-criteria.json and update status/timestamps",
+    "status": "done"
+  },
+  {
+    "title": "6. Save the review report",
+    "notes": "Write comprehensive review report to .rhino-review.md",
+    "status": "done"
+  }
+]

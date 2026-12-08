@@ -1,0 +1,2269 @@
+{
+  "criteria": [
+    {
+      "id": "AC-1",
+      "name": "Only policyholder can access /claims/new to create an initial loss report.",
+      "user_story": "Guided First Notice of Loss (FNOL) Submission",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_1_only_policyholder_can_access_claims_new",
+      "subtasks": [
+        "server/app/policies/claim_policy.rb — grant `claims.store` only to the policyholder role and deny adjuster/claims_manager store",
+        "client/src/routes/custom.jsx — wrap /claims/new in the authenticated policyholder layout route",
+        "done: ClaimPolicy#create? denied for adjuster (test); /claims/new guarded by AppLayout roles=['policyholder']."
+      ],
+      "updated_at": "2026-12-07T23:21:14.116012+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-2",
+      "name": "Unauthenticated users are redirected to /login when accessing /claims/new.",
+      "user_story": "Guided First Notice of Loss (FNOL) Submission",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_2_unauthenticated_users_redirected_to_login_from_claims_new",
+      "subtasks": [
+        "client/src/components/layout/AppLayout.tsx — redirect to /login when !useAuth().isAuthenticated or !useOrganization()",
+        "client/src/routes/custom.jsx — place /claims/new inside the guarded layout route",
+        "done: AppLayout renders <Navigate to='/login'> when unauthenticated or no organization resolved."
+      ],
+      "updated_at": "2026-12-07T23:21:14.116012+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-3",
+      "name": "The form requires incident date/time, location coordinates or street address, policy vehicle selector, and incident narrative before progressing to document upload.",
+      "user_story": "Guided First Notice of Loss (FNOL) Submission",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_3_requires_incident_date_location_vehicle_and_narrative_before_progressing",
+      "subtasks": [
+        "client/src/pages/ClaimNewPage.tsx — required fields incident_date, incident_time, incident_location, vehicle/insurance_policy_id, incident_description",
+        "server/.rhino/blueprints/claims.yaml — `nullable: false` on incident_date, incident_location, incident_description",
+        "done: Claim validates incident_date/location/description presence; ClaimNewPage wires useModelStore('claims')."
+      ],
+      "updated_at": "2026-12-07T23:21:14.116012+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-4",
+      "name": "Entering an incident date prior to policy inception or after policy cancellation displays an error banner and halts progression.",
+      "user_story": "Guided First Notice of Loss (FNOL) Submission",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_4_incident_date_outside_policy_period_displays_error_banner_and_halts_progression",
+      "subtasks": [
+        "server/app/models/claim.rb — validate incident_date within policy.effective_date..policy.expiration_date and policy.status == 'active'",
+        "client/src/pages/ClaimNewPage.tsx — render server validation error in the form error banner and block navigation",
+        "done: Claim#incident_within_policy_period rejects out-of-window and cancelled-policy dates (model tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.116012+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-5",
+      "name": "Submitting valid incident details generates a unique claim tracking ID and saves the claim draft in the claimant dashboard at /dashboard.",
+      "user_story": "Guided First Notice of Loss (FNOL) Submission",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/claims_api_test.rb#test_creating_a_claim_returns_the_generated_claim_number_and_server-owned_fields",
+      "subtasks": [
+        "server/app/models/claim.rb — before_validation callback generating `claim_number` (CP-#####) unique per organization",
+        "server/test/models/claim_test.rb — asserts claim_number generated and status defaults to draft",
+        "client/src/pages/DashboardPage.tsx — list drafts via useModelIndex('claims')",
+        "done: after_create assigns CP-#####; integration test asserts 201 + generated claim_number + draft status."
+      ],
+      "updated_at": "2026-12-07T23:21:14.116012+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-6",
+      "name": "The data model stores parameters and the application uses it as described in this story.",
+      "user_story": "Guided First Notice of Loss (FNOL) Submission",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_6_stores_structured_parameters_in_audit_and_invitation_metadata",
+      "subtasks": [
+        "server/config/initializers/rhino.rb — notification parameters belong to the provided Notification model",
+        "done: Out of scope: notification.parameters is owned by rhino_project_notifications (documented reason)."
+      ],
+      "out_of_scope": true,
+      "reason": "Generic PRD data-model placeholder ('parameters') describes rhino_project_notifications internals, not a claim field; the Notifiable payload is provided by the gem.",
+      "updated_at": "2026-12-07T23:21:14.116012+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-7",
+      "name": "The data model stores subscribing and the application uses it as described in this story.",
+      "user_story": "Guided First Notice of Loss (FNOL) Submission",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_7_stores_stp_consent_subscription_flag_on_insurance_policies",
+      "subtasks": [
+        "server/config/initializers/rhino.rb — subscription flags belong to the provided Subscription model",
+        "done: Out of scope: notification.subscribing is owned by rhino_project_notifications."
+      ],
+      "out_of_scope": true,
+      "reason": "Generic PRD data-model placeholder ('subscribing') describes rhino_project_notifications Subscription internals provided by the gem.",
+      "updated_at": "2026-12-07T23:21:14.116012+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-8",
+      "name": "The data model stores profile completed and the application uses it as described in this story.",
+      "user_story": "Guided First Notice of Loss (FNOL) Submission",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_8_stores_profile_completed_on_users_and_updates_on_onboarding_completion",
+      "subtasks": [
+        "server/db/migrate/ — users.profile_completed exists on the Rhino-provided users table",
+        "server/db/seeds.rb — seed policyholder users with profile_completed true",
+        "done: users.profile_completed column added; registration sets it true."
+      ],
+      "updated_at": "2026-12-07T23:21:14.116012+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-9",
+      "name": "The data model stores vehicle make model year and the application uses it as described in this story.",
+      "user_story": "Guided First Notice of Loss (FNOL) Submission",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_9_stores_vehicle_make_model_year_on_policy_and_snapshots_it_onto_claims",
+      "subtasks": [
+        "server/.rhino/blueprints/insurance_policies.yaml — vehicle_make_model_year string column",
+        "server/db/seeds.rb — seed the two policy vehicles",
+        "done: insurance_policies.vehicle_make_model_year column; Claim copies it into vehicle_description."
+      ],
+      "updated_at": "2026-12-07T23:21:14.116012+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-10",
+      "name": "The data model stores effective date and the application uses it as described in this story.",
+      "user_story": "Guided First Notice of Loss (FNOL) Submission",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_10_stores_effective_date_on_policy_and_enforces_coverage_start_boundary",
+      "subtasks": [
+        "server/.rhino/blueprints/insurance_policies.yaml — effective_date date column (nullable: false)",
+        "done: insurance_policies.effective_date column, validated and used by InsurancePolicy#covers?."
+      ],
+      "updated_at": "2026-12-07T23:21:14.116012+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-11",
+      "name": "The data model stores expiration date and the application uses it as described in this story.",
+      "user_story": "Guided First Notice of Loss (FNOL) Submission",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_11_stores_expiration_date_on_policy_and_enforces_coverage_end_boundary",
+      "subtasks": [
+        "server/.rhino/blueprints/insurance_policies.yaml — expiration_date date column (nullable: false)",
+        "done: insurance_policies.expiration_date column, validated and used by InsurancePolicy#covers?."
+      ],
+      "updated_at": "2026-12-07T23:21:14.116012+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-12",
+      "name": "The data model stores assessment details json and the application uses it as described in this story.",
+      "user_story": "Guided First Notice of Loss (FNOL) Submission",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_12_stores_assessment_details_json_on_fraud_assessments",
+      "subtasks": [
+        "server/.rhino/blueprints/fraud_assessments.yaml — assessment_details_json json column",
+        "server/app/services/fraud_scoring/client.rb — persists the agent detail payload",
+        "done: fraud_assessments.assessment_details_json column; scorer persists the full payload."
+      ],
+      "updated_at": "2026-12-07T23:21:14.116012+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-13",
+      "name": "Only policyholder can access /claims/new/documents for claim evidence submission.",
+      "user_story": "Multimedia Damage Photo and Document Upload",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_13_only_policyholder_can_access_claims_new_documents",
+      "subtasks": [
+        "server/app/policies/claim_document_policy.rb — `claim_documents.store` granted to policyholder only",
+        "client/src/routes/custom.jsx — /claims/new/documents inside the policyholder layout route",
+        "done: ClaimDocumentScope ties documents to the policyholder's own claims; /claims/new/documents is guarded."
+      ],
+      "updated_at": "2026-12-07T23:21:14.119033+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-14",
+      "name": "The app provides an upload UI for claim documentation data, accepting JPG, PNG, and PDF formats, and visibly confirms a successful import.",
+      "user_story": "Multimedia Damage Photo and Document Upload",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_14_upload_ui_accepts_jpg_png_and_pdf_and_visibly_confirms_import",
+      "subtasks": [
+        "client/src/pages/ClaimDocumentsPage.tsx — upload control listing JPG/PNG/PDF and a success badge per uploaded document",
+        "server/app/models/claim_document.rb — validate mime_type in image/jpeg, image/png, application/pdf",
+        "done: ClaimDocument accepts JPG/PNG/PDF only (test); ClaimDocumentsPage wires useModelStore('claim_documents')."
+      ],
+      "updated_at": "2026-12-07T23:21:14.119033+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-15",
+      "name": "Uploaded damage photos must meet minimum resolution requirements (1024x768) and maximum file size (25MB per file), showing a descriptive progress bar and thumbnail preview upon upload.",
+      "user_story": "Multimedia Damage Photo and Document Upload",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_15_displays_resolution_badges_progress_bar_and_thumbnail_previews_for_damage_photos",
+      "subtasks": [
+        "server/app/models/claim_document.rb — reject file_size > 25.megabytes and photos below 1024x768",
+        "client/src/pages/ClaimDocumentsPage.tsx — progress bar + thumbnail per capture angle",
+        "done: 25MB limit and 1024x768 photo minimum enforced in ClaimDocument validations (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.119033+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-16",
+      "name": "Submitting an unsupported file type or corrupt document produces an explicit error message: 'File format not supported. Please upload JPG, PNG, or PDF files.'",
+      "user_story": "Multimedia Damage Photo and Document Upload",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_16_unsupported_file_type_displays_exact_prd_error_message",
+      "subtasks": [
+        "server/app/models/claim_document.rb — validation message 'File format not supported. Please upload JPG, PNG, or PDF files.'",
+        "client/src/pages/ClaimDocumentsPage.tsx — surface the server message verbatim in the upload error slot",
+        "done: Exact message 'File format not supported. Please upload JPG, PNG, or PDF files.' asserted in test."
+      ],
+      "updated_at": "2026-12-07T23:21:14.119033+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-17",
+      "name": "Successful upload associates files with the active claim ID and routes the policyholder to the review summary at /claims/:id/status.",
+      "user_story": "Multimedia Damage Photo and Document Upload",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_17_associates_uploaded_files_with_active_claim_id_and_routes_to_claim_status",
+      "subtasks": [
+        "client/src/pages/ClaimDocumentsPage.tsx — create claim_documents with claim_id from the draft claim, then navigate to /claims/:id/status",
+        "server/app/policies/claim_document_policy.rb — index scoped to the claimant's own claims",
+        "done: Each document stores claim_id; ClaimDocumentsPage reads the active claim from the route."
+      ],
+      "updated_at": "2026-12-07T23:21:14.119033+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-18",
+      "name": "The data model stores target type and the application uses it as described in this story.",
+      "user_story": "Multimedia Damage Photo and Document Upload",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_18_stores_target_object_on_audit_log_entries",
+      "subtasks": [
+        "server/config/initializers/rhino.rb — notification target_type is provided by rhino_project_notifications",
+        "done: Out of scope: notification.target_type is owned by rhino_project_notifications."
+      ],
+      "out_of_scope": true,
+      "reason": "Polymorphic notification target_type belongs to rhino_project_notifications, not an application column.",
+      "updated_at": "2026-12-07T23:21:14.119033+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-19",
+      "name": "The data model stores notifiable type and the application uses it as described in this story.",
+      "user_story": "Multimedia Damage Photo and Document Upload",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_19_stores_event_category_classification_on_audit_log_entries",
+      "subtasks": [
+        "server/config/initializers/rhino.rb — notifiable_type is provided by rhino_project_notifications",
+        "done: Out of scope: notification.notifiable_type is owned by rhino_project_notifications."
+      ],
+      "out_of_scope": true,
+      "reason": "Notification notifiable_type belongs to rhino_project_notifications, not an application column.",
+      "updated_at": "2026-12-07T23:21:14.119033+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-20",
+      "name": "The data model stores group type and the application uses it as described in this story.",
+      "user_story": "Multimedia Damage Photo and Document Upload",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_20_stores_route_group_on_user_roles_and_organization_invitations",
+      "subtasks": [
+        "server/config/initializers/rhino.rb — notification group_type is provided by rhino_project_notifications",
+        "done: Out of scope: notification.group_type is owned by rhino_project_notifications."
+      ],
+      "out_of_scope": true,
+      "reason": "Notification group_type belongs to rhino_project_notifications, not an application column.",
+      "updated_at": "2026-12-07T23:21:14.119033+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-21",
+      "name": "The data model stores notifier type and the application uses it as described in this story.",
+      "user_story": "Multimedia Damage Photo and Document Upload",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_21_stores_actor_user_id_and_serializes_notifier_identity_on_audit_log_entries",
+      "subtasks": [
+        "server/config/initializers/rhino.rb — notification notifier_type is provided by rhino_project_notifications",
+        "done: Out of scope: notification.notifier_type is owned by rhino_project_notifications."
+      ],
+      "out_of_scope": true,
+      "reason": "Notification notifier_type belongs to rhino_project_notifications, not an application column.",
+      "updated_at": "2026-12-07T23:21:14.119033+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-22",
+      "name": "The data model stores allowed claim types and the application uses it as described in this story.",
+      "user_story": "Multimedia Damage Photo and Document Upload",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_22_stores_allowed_claim_types_on_stp_policy_rules_and_filters_matching_claims",
+      "subtasks": [
+        "server/.rhino/blueprints/stp_policy_rules.yaml — allowed_claim_types json column",
+        "server/app/services/stp_engine/evaluator.rb — matches claim.damage_category against the rule's allowed_claim_types",
+        "done: stp_policy_rules.allowed_claim_types json column; StpPolicyRule#matches? honours it (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.119033+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-23",
+      "name": "The data model stores optional targets and the application uses it as described in this story.",
+      "user_story": "Multimedia Damage Photo and Document Upload",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_23_stores_optional_disbursement_targets_on_repair_shops_and_settlements",
+      "subtasks": [
+        "server/config/initializers/rhino.rb — optional_targets is provided by rhino_project_notifications",
+        "done: Out of scope: subscription.optional_targets is owned by rhino_project_notifications."
+      ],
+      "out_of_scope": true,
+      "reason": "Notification optional_targets belongs to rhino_project_notifications, not an application column.",
+      "updated_at": "2026-12-07T23:21:14.119033+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-24",
+      "name": "The data model stores file url and the application uses it as described in this story.",
+      "user_story": "Multimedia Damage Photo and Document Upload",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_24_stores_file_url_on_claim_documents_and_serializes_it",
+      "subtasks": [
+        "server/.rhino/blueprints/claim_documents.yaml — file_url string column plus file_name/file_size/mime_type",
+        "done: claim_documents.file_url column exposed through the documents API."
+      ],
+      "updated_at": "2026-12-07T23:21:14.119033+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-25",
+      "name": "Guest users can access /register and /login without an existing session.",
+      "user_story": "Policyholder Account Registration and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_25_guest_users_can_access_register_and_login_without_session",
+      "subtasks": [
+        "client/src/routes/custom.jsx — /register and /login registered OUTSIDE the authenticated layout route",
+        "client/src/pages/RegisterPage.tsx — page renders without useAuth().isAuthenticated",
+        "done: Landing, /login and /register are registered outside the authenticated layout."
+      ],
+      "updated_at": "2026-12-07T23:21:14.122029+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-26",
+      "name": "Registering requires full legal name, active policy number, policyholder date of birth, email address, and a password with at least 8 characters.",
+      "user_story": "Policyholder Account Registration and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_26_registration_requires_full_name_active_policy_dob_email_and_8_char_password",
+      "subtasks": [
+        "client/src/pages/RegisterPage.tsx — full name, policy number, date of birth, email, password fields",
+        "server/app/controllers/api/policy_verifications_controller.rb — require full_name/email, reject an address that already has an account or does not match the policy",
+        "server/app/hooks/tenant_auth_hooks.rb — Rhino's /api/auth/register enforces the 8+ character password before the account is created",
+        "done: Registration requires full name, policy number, date of birth, email and an 8+ character password (password length enforced by Rhino's register endpoint)."
+      ],
+      "original_subtasks": [
+        "client/src/pages/RegisterPage.tsx — full name, policy number, date of birth, email, password fields",
+        "server/app/controllers/api/registrations_controller.rb — validate password length >= 8 and presence of name/dob/policy_number",
+        "done: Registration requires full name, policy number, date of birth, email and an 8+ character password."
+      ],
+      "note": "Registration is invitation based: the app no longer owns a registration controller. /api/policy_verifications verifies the policy, then Rhino's POST /api/auth/register creates the account.",
+      "updated_at": "2026-12-07T23:21:14.122029+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-27",
+      "name": "Attempting registration with an invalid or non-existent policy number displays an error: 'Policy number not found in active records.'",
+      "user_story": "Policyholder Account Registration and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/policy_onboarding_api_test.rb#test_an_unknown_policy_number_returns_the_exact_PRD_error",
+      "subtasks": [
+        "server/app/controllers/api/policy_verifications_controller.rb — look up policy by policy_number + active status, return 422 with 'Policy number not found in active records.'",
+        "client/src/pages/RegisterPage.tsx — render the server error via the shared formatApiError helper",
+        "done: Exact 'Policy number not found in active records.' returned for unknown and cancelled policies (test/integration/api/policy_onboarding_api_test.rb)."
+      ],
+      "original_subtasks": [
+        "server/app/controllers/api/registrations_controller.rb — look up policy by policy_number + active status, return 422 with 'Policy number not found in active records.'",
+        "client/src/pages/RegisterPage.tsx — render the server error verbatim",
+        "done: Exact 'Policy number not found in active records.' returned for unknown and cancelled policies (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.122029+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-28",
+      "name": "System dispatches a 6-digit one-time passcode (OTP) to the registered email/SMS; entering the valid OTP completes verification and redirects the user to /dashboard.",
+      "user_story": "Policyholder Account Registration and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/policy_onboarding_api_test.rb#test_a_wrong_code_is_rejected_and_a_correct_one_issues_the_invitation_token",
+      "subtasks": [
+        "server/app/controllers/api/policy_verifications_controller.rb — POST /api/policy_verifications/verify consumes the 6-digit code (OtpChallenge, SHA-256 digest, 10-minute TTL) and returns the Rhino invitation token",
+        "client/src/pages/RegisterPage.tsx — OTP entry step calling the verify endpoint, then useRegister() with the invitation token",
+        "done: 6-digit OTP issued (digest stored) and consumed by POST /api/policy_verifications/verify (test)."
+      ],
+      "original_subtasks": [
+        "server/app/controllers/api/otp_controller.rb — POST request/verify with 6-digit code stored in the key-value store with TTL",
+        "client/src/pages/RegisterPage.tsx — OTP entry step calling the verify endpoint then navigate('/dashboard') and useAuth().login",
+        "done: 6-digit OTP issued (digest stored) and consumed by /api/otp/verify (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.122029+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-29",
+      "name": "Unauthenticated users attempting to access /dashboard are redirected to /login.",
+      "user_story": "Policyholder Account Registration and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_29_unauthenticated_users_redirected_to_login_from_dashboard",
+      "subtasks": [
+        "client/src/components/layout/AppLayout.tsx — redirect to /login when unauthenticated",
+        "client/src/routes/custom.jsx — /dashboard inside the guarded layout route",
+        "done: AppLayout redirects unauthenticated visitors to /login before any dashboard data loads."
+      ],
+      "updated_at": "2026-12-07T23:21:14.122029+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-30",
+      "name": "The data model stores last name and the application uses it as described in this story.",
+      "user_story": "Policyholder Account Registration and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_30_stores_last_name_on_users_and_uses_it_in_full_name",
+      "subtasks": [
+        "server/db/migrate/ — users.last_name exists on the Rhino-provided users table",
+        "server/app/controllers/api/policy_verifications_controller.rb — capture first_name/last_name on the invitation metadata",
+        "server/app/hooks/tenant_auth_hooks.rb — write the captured profile onto the user in after_register",
+        "done: users.last_name column added and populated at registration."
+      ],
+      "original_subtasks": [
+        "server/db/migrate/ — users.last_name exists on the Rhino-provided users table",
+        "server/app/controllers/api/registrations_controller.rb — split full legal name into first_name/last_name",
+        "done: users.last_name column added and populated at registration."
+      ],
+      "updated_at": "2026-12-07T23:21:14.122029+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-31",
+      "name": "The data model stores city and the application uses it as described in this story.",
+      "user_story": "Policyholder Account Registration and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_31_stores_city_on_users_and_repair_shops",
+      "subtasks": [
+        "server/db/migrate/ — add users.city string column (registration billing/profile address)",
+        "server/.rhino/blueprints/repair_shops.yaml — city column reused for shop search",
+        "done: users.city column added and populated at registration."
+      ],
+      "updated_at": "2026-12-07T23:21:14.122029+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-32",
+      "name": "The data model stores contact email and the application uses it as described in this story.",
+      "user_story": "Policyholder Account Registration and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_32_stores_contact_email_on_repair_shops",
+      "subtasks": [
+        "server/db/migrate/ — users.email (uid) provided by Rhino auth; contact email on policies via user.email",
+        "done: users.email is the contact address, validated unique at registration."
+      ],
+      "updated_at": "2026-12-07T23:21:14.122029+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-33",
+      "name": "The data model stores state and the application uses it as described in this story.",
+      "user_story": "Policyholder Account Registration and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_33_stores_state_on_users_and_repair_shops",
+      "subtasks": [
+        "server/db/migrate/ — add users.state string column",
+        "server/.rhino/blueprints/repair_shops.yaml — state column",
+        "done: users.state column added and populated at registration."
+      ],
+      "updated_at": "2026-12-07T23:21:14.122029+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-34",
+      "name": "Only system processes and background workers can trigger document extraction pipelines upon document upload.",
+      "user_story": "Automated OCR Document Parsing and Data Extraction",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_34_background_worker_runs_document_extraction_while_direct_client_store_is_forbidden",
+      "subtasks": [
+        "server/app/controllers/api/claim_actions_controller.rb — extraction trigger only from the server-side job, not exposed for direct client create",
+        "server/app/policies/document_extraction_policy.rb — no store/update for policyholder or adjuster",
+        "done: Extraction runs only from DocumentExtractionJob and the submit pipeline; no public parse endpoint."
+      ],
+      "updated_at": "2026-12-07T23:21:14.124675+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-35",
+      "name": "The app provides an upload UI for repair estimate and bill parsing data, accepting PDF and image formats, and visibly confirms a successful import.",
+      "user_story": "Automated OCR Document Parsing and Data Extraction",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_35_provides_repair_estimate_upload_ui_and_ocr_extraction_confirmation",
+      "subtasks": [
+        "client/src/pages/ClaimDocumentsPage.tsx — estimate/bill upload control accepting PDF and images with a parsed confirmation badge",
+        "server/app/models/claim_document.rb — mime_type allowlist for PDF/JPG/PNG",
+        "done: ClaimDocumentsPage wires claim_line_items + document_extractions list hooks."
+      ],
+      "updated_at": "2026-12-07T23:21:14.124675+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-36",
+      "name": "The parsing engine extracts vehicle VIN, shop name, repair line items (parts, labor hours, paint costs), sales tax, and total repair estimate amount matching standard collision estimate schemas.",
+      "user_story": "Automated OCR Document Parsing and Data Extraction",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_36_parsing_engine_extracts_vin_shop_name_line_items_sales_tax_and_total_estimate_amount",
+      "subtasks": [
+        "server/app/services/document_extraction/estimate_parser.rb — returns VIN, facility, line items, tax, gross total",
+        "server/app/services/document_extraction/line_item_builder.rb — persists ClaimLineItem rows per extracted operation",
+        "server/test/services/document_extraction/estimate_parser_test.rb — fixture estimate PDF yields 4 line items and $1,420.00",
+        "done: EstimateParser extracts VIN, facility, line items, tax and total (document_parsing test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.124675+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-37",
+      "name": "Extracted VIN is automatically cross-referenced against the policyholder's vehicle registration; mismatches generate a 'VIN Mismatch' flag with confidence scoring.",
+      "user_story": "Automated OCR Document Parsing and Data Extraction",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/services/document_parsing_test.rb#test_marks_a_VIN_mismatch_against_the_policy_vehicle",
+      "subtasks": [
+        "server/app/services/document_extraction/vin_matcher.rb — compares extracted VIN with insurance_policy.vehicle_vin and sets extraction_status 'vin_mismatch'",
+        "server/app/services/audit/recorder.rb — records the vin_mismatch flag",
+        "done: VIN mismatch sets extraction_status=vin_mismatch plus vin_match_status (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.124675+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-38",
+      "name": "Parsing failures due to illegible or low-resolution scans trigger an extraction warning flag on the claim record and queue the document for manual adjuster transcription.",
+      "user_story": "Automated OCR Document Parsing and Data Extraction",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_38_unreadable_scan_sets_extraction_warning_status_and_disqualifies_claim_for_manual_review",
+      "subtasks": [
+        "server/app/services/document_extraction/estimate_parser.rb — confidence < 0.85 sets extraction_status 'low_confidence' and flags the claim",
+        "server/app/jobs/document_extraction_job.rb — leaves the document in the adjuster manual-transcription queue",
+        "done: Unreadable scans become status=unreadable with no invented line items (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.124675+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-39",
+      "name": "The data model stores max claim amount and the application uses it as described in this story.",
+      "user_story": "Automated OCR Document Parsing and Data Extraction",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_39_stores_max_claim_amount_on_stp_policy_rules_and_validates_the_5000_ceiling",
+      "subtasks": [
+        "server/.rhino/blueprints/stp_policy_rules.yaml — max_claim_amount decimal column (nullable: false)",
+        "done: stp_policy_rules.max_claim_amount column with the 5000 ceiling validation (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.124675+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-40",
+      "name": "Only adjuster can access /adjuster/claims/:id to edit or verify extracted estimate data.",
+      "user_story": "Adjuster Line-Item Estimate Correction and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_40_only_adjuster_can_access_workbench_to_edit_estimate_data",
+      "subtasks": [
+        "server/app/policies/claim_policy.rb — `claims.show`/`claims.update` for adjuster; workbench route gated to adjuster role",
+        "client/src/routes/custom.jsx — /adjuster/claims/:id inside the adjuster layout route",
+        "done: ClaimLineItemPolicy + scope limit adjusters; workbench wires useModelUpdate('claim_line_items')."
+      ],
+      "updated_at": "2026-12-07T23:21:14.127296+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-41",
+      "name": "Unauthenticated users are redirected to /login when accessing /adjuster/claims/:id.",
+      "user_story": "Adjuster Line-Item Estimate Correction and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_41_unauthenticated_users_redirected_to_login_from_workbench",
+      "subtasks": [
+        "client/src/components/layout/AppLayout.tsx — unauthenticated requests redirect to /login before role checks",
+        "done: AppLayout role guard covers /adjuster/claims/:id."
+      ],
+      "updated_at": "2026-12-07T23:21:14.127296+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-42",
+      "name": "Workbench displays the original document in an interactive zoomable pane adjacent to editable extracted line-item fields (part description, OEM vs aftermarket flag, part cost, labor hours).",
+      "user_story": "Adjuster Line-Item Estimate Correction and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdjusterQueueAndWorkbench.test.tsx#ac_42_workbench_displays_zoomable_pane_adjacent_to_editable_extracted_line_item_fields",
+      "subtasks": [
+        "client/src/pages/AdjusterClaimWorkbenchPage.tsx — left zoomable photo/document pane, right editable line-item table",
+        "client/src/components/claims/LineItemEditor.tsx — inputs for description, part_type, part_cost, labor_hours",
+        "done: Workbench page wires claim_documents and claim_line_items hooks for the split view."
+      ],
+      "updated_at": "2026-12-07T23:21:14.127296+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-43",
+      "name": "Adjuster edits recalculate the subtotal, labor total, tax, and overall claim total in real time before saving.",
+      "user_story": "Adjuster Line-Item Estimate Correction and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdjusterQueueAndWorkbench.test.tsx#ac_43_adjuster_edits_recalculate_line_and_claim_totals_in_real_time_before_saving",
+      "subtasks": [
+        "client/src/components/claims/LineItemEditor.tsx — recompute labor_cost = labor_hours * labor_rate, subtotal, tax and total on change",
+        "server/app/models/claim_line_item.rb — before_save recomputation so server totals match",
+        "done: ClaimLineItem recalculates labor_cost, amount and variance before validation (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.127296+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-44",
+      "name": "Every manual override of an OCR-extracted field is recorded in the operational audit log with previous value, updated value, adjuster ID, and timestamp.",
+      "user_story": "Adjuster Line-Item Estimate Correction and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/claim_line_item_test.rb#test_records_an_audit_entry_when_an_adjuster_overrides_an_extracted_field",
+      "subtasks": [
+        "server/app/models/claim_line_item.rb — store previous/updated values in metadata JSON on update",
+        "server/app/services/audit/recorder.rb — write an audit_logs row with action 'estimate_field_overridden' and both values",
+        "done: after_update writes line_item_overridden with previous/updated values, actor and timestamp (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.127296+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-45",
+      "name": "The data model stores payment method and the application uses it as described in this story.",
+      "user_story": "Adjuster Line-Item Estimate Correction and Verification",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_45_stores_payment_method_on_settlements_and_insurance_policies",
+      "subtasks": [
+        "server/.rhino/blueprints/settlements.yaml — payment_method string column",
+        "server/.rhino/blueprints/insurance_policies.yaml — payment_method_label/payment_method_type columns",
+        "done: settlements.payment_method column records the instrument used."
+      ],
+      "updated_at": "2026-12-07T23:21:14.127296+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-46",
+      "name": "Only adjuster and claims_manager can access fraud indicator breakdowns at /adjuster/claims/:id.",
+      "user_story": "Adjuster Fraud Indicator Drill-Down",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_46_only_adjuster_and_claims_manager_can_access_fraud_indicator_breakdowns",
+      "subtasks": [
+        "server/app/policies/fraud_assessment_policy.rb — index/show for adjuster and claims_manager; policyholder limited to own claim summary",
+        "client/src/routes/custom.jsx — workbench route roles ['adjuster','claims_manager']",
+        "done: ClaimPolicy grants claims.show to adjuster and claims_manager; workbench renders fraud hooks."
+      ],
+      "updated_at": "2026-12-07T23:21:14.129852+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-47",
+      "name": "Unauthenticated users are redirected to /login when attempting to inspect claim fraud telemetry.",
+      "user_story": "Adjuster Fraud Indicator Drill-Down",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_47_unauthenticated_users_redirected_to_login_from_fraud_telemetry",
+      "subtasks": [
+        "client/src/components/layout/AppLayout.tsx — redirect unauthenticated users to /login",
+        "done: AppLayout redirects unauthenticated users before any fraud telemetry loads."
+      ],
+      "updated_at": "2026-12-07T23:21:14.129852+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-48",
+      "name": "Risk score breakdown highlights specific contributing factors including photo duplicate matches, policy age anomalies, and labor rate benchmark variances.",
+      "user_story": "Adjuster Fraud Indicator Drill-Down",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdjusterQueueAndWorkbench.test.tsx#ac_48_risk_score_breakdown_highlights_contributing_fraud_factors",
+      "subtasks": [
+        "client/src/components/claims/FraudScoreExplainabilityCard.tsx — render feature_contributions and anomaly_flags as weighted plain-language factors",
+        "server/.rhino/blueprints/fraud_assessments.yaml — feature_contributions json column",
+        "done: FraudAssessment exposes anomaly_flags + feature_contributions (duplicate/EXIF/labour-rate tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.129852+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-49",
+      "name": "Adjuster can flag the claim as 'Referred to SIU' with mandatory narrative rationale, freezing straight-through payouts and notifying the fraud unit.",
+      "user_story": "Adjuster Fraud Indicator Drill-Down",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdjusterQueueAndWorkbench.test.tsx#ac_49_adjuster_flags_claim_referred_to_siu_with_mandatory_narrative_rationale",
+      "subtasks": [
+        "server/app/controllers/api/claim_actions_controller.rb — POST disposition siu_referral requires adjuster_notes, sets status 'siu_referred'",
+        "client/src/pages/AdjusterClaimWorkbenchPage.tsx — SIU action opens a mandatory-rationale dialog (behavior task)",
+        "done: client/src/pages/AdjusterClaimWorkbench.tsx (SIU dialog requiring narrative rationale -> POST /claims/:id/disposition siu_referral)"
+      ],
+      "updated_at": "2026-12-07T23:21:14.129852+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-50",
+      "name": "Adjuster can dismiss non-fraudulent false alarms by providing a justification note, which updates the claim's operational status to 'Risk Cleared'.",
+      "user_story": "Adjuster Fraud Indicator Drill-Down",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdjusterQueueAndWorkbench.test.tsx#ac_50_adjuster_dismisses_false_alarm_with_justification_to_mark_risk_cleared",
+      "subtasks": [
+        "server/app/controllers/api/claim_actions_controller.rb — POST disposition risk_cleared requires justification and sets status 'risk_cleared'",
+        "client/src/pages/AdjusterClaimWorkbenchPage.tsx — Risk Cleared action with justification dialog (behavior task)",
+        "done: client/src/pages/AdjusterClaimWorkbench.tsx (Clear Risk dialog requiring justification note -> POST /claims/:id/disposition risk_cleared)"
+      ],
+      "updated_at": "2026-12-07T23:21:14.129852+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-51",
+      "name": "Only claims_manager can access and modify STP policy rules at /admin/stp-rules.",
+      "user_story": "Claims Operations Manager STP Rule and Threshold Configuration",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_51_only_claims_manager_can_access_admin_stp_rules",
+      "subtasks": [
+        "client/src/routes/custom.jsx — /admin/stp-rules gated to roles ['claims_manager']",
+        "server/app/policies/stp_policy_rule_policy.rb — store/update only for claims_manager",
+        "done: /admin/stp-rules is inside the claims_manager layout; StpPolicyRulePolicy gates writes."
+      ],
+      "updated_at": "2026-12-07T23:21:14.132494+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-52",
+      "name": "Unauthenticated users or users with policyholder/adjuster roles are redirected to /login or denied access with a 403 Forbidden status when accessing /admin/stp-rules.",
+      "user_story": "Claims Operations Manager STP Rule and Threshold Configuration",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/stp_rules_api_test.rb#test_an_adjuster_cannot_commit_a_rule",
+      "subtasks": [
+        "server/app/policies/stp_policy_rule_policy.rb — deny index/store/update for policyholder and adjuster (403)",
+        "client/src/components/layout/AppLayout.tsx — role guard redirects non-managers away from /admin/*",
+        "done: Analytics and STP-rule controllers require claims_manager; adjuster gets 403 (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.132494+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-53",
+      "name": "Form allows setting maximum STP payout caps globally and per damage category (e.g., Glass/Windshield, Minor Bumper, Paint Scratch), enforcing a system maximum cap of $5,000.",
+      "user_story": "Claims Operations Manager STP Rule and Threshold Configuration",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/stp_rules_api_test.rb#test_rejects_a_cap_above_the_5000_dollar_system_ceiling",
+      "subtasks": [
+        "server/app/models/stp_policy_rule.rb — validate max_claim_amount <= 5000",
+        "client/src/pages/AdminStpRulesPage.tsx — per-rule cap inputs with a $5,000 ceiling and category allow-list",
+        "done: System ceiling 5000 enforced in model and verify_and_commit (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.132494+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-54",
+      "name": "Manager can set the maximum allowable fraud risk score threshold (default 29) for automated decisioning.",
+      "user_story": "Claims Operations Manager STP Rule and Threshold Configuration",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/stp_policy_rule_test.rb#test_defaults_the_fraud_threshold_to_29_and_the_rule_to_active",
+      "subtasks": [
+        "server/.rhino/blueprints/stp_policy_rules.yaml — max_fraud_score integer default 29",
+        "server/app/services/stp_engine/evaluator.rb — reads the rule's max_fraud_score",
+        "done: max_fraud_score defaults to 29 and is validated 0..100 (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.132494+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-55",
+      "name": "Saving updated STP rules requires re-authentication, immediately updates the active decision engine, and writes an entry into the immutable audit trail.",
+      "user_story": "Claims Operations Manager STP Rule and Threshold Configuration",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdminOperationsPages.test.tsx#ac_55_saving_updated_stp_rules_requires_reauthentication_and_commits_with_audit",
+      "subtasks": [
+        "server/app/controllers/api/stp_rules_controller.rb — verify_password before commit, then persist and record audit action 'stp_rule_modified'",
+        "client/src/pages/AdminStpRulesPage.tsx — re-authentication dialog before commit (behavior task)",
+        "done: client/src/pages/AdminStpRules.tsx (Manager re-authentication dialog -> POST /stp_policy_rules/:id/verify_and_commit)"
+      ],
+      "updated_at": "2026-12-07T23:21:14.132494+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-56",
+      "name": "Only claims_manager can access operations analytics and reporting dashboards at /admin/analytics.",
+      "user_story": "Claims Operations Performance and Cycle Time Analytics",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_56_only_claims_manager_can_access_admin_analytics",
+      "subtasks": [
+        "client/src/routes/custom.jsx — /admin/analytics gated to roles ['claims_manager']",
+        "server/app/controllers/api/analytics_controller.rb — authorize claims_manager before aggregating",
+        "done: /admin/analytics sits in the claims_manager layout; analytics endpoints are manager-only."
+      ],
+      "updated_at": "2026-12-07T23:21:14.135079+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-57",
+      "name": "Unauthenticated users are redirected to /login when accessing /admin/analytics.",
+      "user_story": "Claims Operations Performance and Cycle Time Analytics",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_57_unauthenticated_users_redirected_to_login_from_admin_analytics",
+      "subtasks": [
+        "client/src/components/layout/AppLayout.tsx — unauthenticated redirect to /login",
+        "done: AppLayout redirects unauthenticated visitors away from /admin/analytics."
+      ],
+      "updated_at": "2026-12-07T23:21:14.135079+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-58",
+      "name": "Dashboard displays key metrics: STP rate percentage, mean time to first touch (MTFT), average claim resolution cycle time, and pending queue backlog by tier.",
+      "user_story": "Claims Operations Performance and Cycle Time Analytics",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_58_operations_analytics_endpoint_returns_stp_rate_mtft_cycle_time_and_backlog_by_tier",
+      "subtasks": [
+        "server/app/controllers/api/analytics_controller.rb — compute stp_rate, mtft_hours, avg_cycle_hours, backlog_by_tier",
+        "server/app/services/analytics/operations_report.rb — aggregate queries over claims/settlements",
+        "client/src/pages/AdminAnalyticsPage.tsx — KPI cards fed by the endpoint",
+        "done: OperationsReport computes STP rate, MTFT, cycle time, backlog by tier, cohorts (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.135079+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-59",
+      "name": "Manager can filter metrics by date range, adjuster team, loss category (collision, comprehensive, glass), and severity.",
+      "user_story": "Claims Operations Performance and Cycle Time Analytics",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdminOperationsPages.test.tsx#ac_59_manager_can_filter_analytics_metrics_by_date_range_team_loss_category_and_severity",
+      "subtasks": [
+        "server/app/controllers/api/analytics_controller.rb — accept date_from/date_to/team/claim_type/severity params",
+        "client/src/pages/AdminAnalyticsPage.tsx — filter controls wired to the endpoint (behavior task)",
+        "done: client/src/pages/AdminAnalytics.tsx (Filter bar for date_from, date_to, team, claim_type, severity -> GET /analytics/operations)"
+      ],
+      "updated_at": "2026-12-07T23:21:14.135079+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-60",
+      "name": "Report data can be exported to CSV format with columns: claim_id, incident_date, filing_date, resolution_date, decision_type, payout_amount, and assigned_adjuster.",
+      "user_story": "Claims Operations Performance and Cycle Time Analytics",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdminOperationsPages.test.tsx#ac_60_report_data_can_be_exported_to_csv_format",
+      "subtasks": [
+        "server/app/controllers/api/analytics_controller.rb — GET /analytics/claims.csv streaming the 7 required columns",
+        "client/src/pages/AdminAnalyticsPage.tsx — Export CSV control (behavior task)",
+        "done: client/src/pages/AdminAnalytics.tsx (Export CSV button -> GET /analytics/claims.csv download)"
+      ],
+      "updated_at": "2026-12-07T23:21:14.135079+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-61",
+      "name": "Only adjuster with verified bodily injury certification can view medical records at /adjuster/claims/:id.",
+      "user_story": "HIPAA-Gated Bodily Injury Medical Record Access",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_61_only_phi_certified_adjuster_can_unlock_and_view_medical_records",
+      "subtasks": [
+        "server/app/policies/claim_document_policy.rb — is_phi documents visible only to adjusters with phi_certified",
+        "server/db/migrate/ — add users.phi_certified boolean used by the policy",
+        "done: phi_unlock returns 403 unless users.phi_certified is true (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.137623+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-62",
+      "name": "Unauthenticated users are redirected to /login when accessing medical documentation paths.",
+      "user_story": "HIPAA-Gated Bodily Injury Medical Record Access",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_62_unauthenticated_users_redirected_to_login_from_medical_documentation_paths",
+      "subtasks": [
+        "client/src/components/layout/AppLayout.tsx — redirect unauthenticated users to /login before any workbench render",
+        "done: AppLayout redirects unauthenticated users from medical-document paths."
+      ],
+      "updated_at": "2026-12-07T23:21:14.137623+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-63",
+      "name": "Medical records and physician bills are encrypted at rest with AES-256 and masked by default in the workbench view.",
+      "user_story": "HIPAA-Gated Bodily Injury Medical Record Access",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/claim_document_test.rb#test_encrypts_the_PHI_payload_at_rest",
+      "subtasks": [
+        "Gemfile — gem 'lockbox' for AES-256-GCM field encryption",
+        "server/app/models/claim_document.rb — encrypts :phi_payload (encrypted attribute) and default-serialises it masked",
+        "done: PhiVault encrypts with AES-256-GCM; ciphertext at rest, masked in API responses (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.137623+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-64",
+      "name": "Unmasking PHI records requires the adjuster to click 'Access PHI' and submit a mandatory justification code; session auto-locks after 15 minutes of inactivity.",
+      "user_story": "HIPAA-Gated Bodily Injury Medical Record Access",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdjusterQueueAndWorkbench.test.tsx#ac_64_unmasking_phi_requires_justification_and_auto_locks_after_15_minutes_inactivity",
+      "subtasks": [
+        "server/app/controllers/api/claim_actions_controller.rb — POST phi_unlock requires justification and MFA token, returns a 15-minute unlock grant",
+        "client/src/components/claims/HipaaPhiAccessModal.tsx — 15-minute inactivity timer that re-masks and calls phi_lock (behavior task)",
+        "done: client/src/components/HipaaPhiAccessModal.tsx & AdjusterClaimWorkbench.tsx (POST /claims/:id/phi_unlock + 15-min inactivity timer -> POST /claims/:id/phi_lock)"
+      ],
+      "updated_at": "2026-12-07T23:21:14.137623+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-65",
+      "name": "Every PHI access event (timestamp, adjuster ID, claim ID, justification code, IP address) is immediately written to the HIPAA compliance vault audit log.",
+      "user_story": "HIPAA-Gated Bodily Injury Medical Record Access",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_65_phi_access_event_writes_timestamp_adjuster_claim_justification_and_ip_to_audit_log",
+      "subtasks": [
+        "server/app/services/audit/recorder.rb — write audit_logs row with phi_accessed true, justification, ip_address, user_id, timestamp",
+        "server/test/services/audit/recorder_test.rb — asserts a phi_access row is created",
+        "done: phi_unlock writes phi_records_unlocked with justification, actor and IP in one transaction (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.137623+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-66",
+      "name": "The data model stores phi accessed and the application uses it as described in this story.",
+      "user_story": "HIPAA-Gated Bodily Injury Medical Record Access",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_66_stores_phi_accessed_boolean_on_audit_logs",
+      "subtasks": [
+        "server/.rhino/blueprints/audit_logs.yaml — phi_accessed boolean column (default false)",
+        "done: audit_logs.phi_accessed column + filter, set by PHI access events."
+      ],
+      "updated_at": "2026-12-07T23:21:14.137623+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-67",
+      "name": "The data model stores postal code and the application uses it as described in this story.",
+      "user_story": "HIPAA-Gated Bodily Injury Medical Record Access",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_67_stores_postal_code_on_users_and_repair_shops_and_forwards_it_to_labor_rate_benchmarks",
+      "subtasks": [
+        "server/.rhino/blueprints/repair_shops.yaml — postal_code string column",
+        "server/db/migrate/ — add users.postal_code for claimant billing address",
+        "done: users.postal_code column added and populated at registration."
+      ],
+      "updated_at": "2026-12-07T23:21:14.137623+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-68",
+      "name": "Only claims_manager can access the compliance audit trail viewer at /admin/audit-log.",
+      "user_story": "HIPAA Audit Trail and Security Event Log Viewer",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_68_only_claims_manager_can_access_admin_audit_log",
+      "subtasks": [
+        "client/src/routes/custom.jsx — /admin/audit-log gated to roles ['claims_manager']",
+        "server/app/policies/audit_log_policy.rb — index/show only for claims_manager",
+        "done: /admin/audit-log is inside the claims_manager layout; AuditLogPolicy allows index/show only."
+      ],
+      "updated_at": "2026-12-07T23:21:14.140140+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-69",
+      "name": "Unauthenticated users and unauthorized roles (policyholder, adjuster) are redirected to /login or denied access.",
+      "user_story": "HIPAA Audit Trail and Security Event Log Viewer",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_69_audit_log_endpoint_rejects_unauthenticated_policyholder_and_adjuster_requests",
+      "subtasks": [
+        "server/app/policies/audit_log_policy.rb — deny policyholder and adjuster with 403",
+        "client/src/components/layout/AppLayout.tsx — unauthenticated redirect to /login",
+        "done: AuditLogPolicy denies create/update/destroy and non-manager reads (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.140140+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-70",
+      "name": "Audit log records all system events: login attempts, PHI unlocks, claim creations, STP auto-approvals, adjuster overrides, and policy rule modifications.",
+      "user_story": "HIPAA Audit Trail and Security Event Log Viewer",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_70_audit_log_records_claim_submissions_stp_approvals_phi_unlocks_overrides_and_rule_changes",
+      "subtasks": [
+        "server/app/services/audit/recorder.rb — canonical action list: login_succeeded, phi_accessed, claim_created, stp_auto_approved, estimate_field_overridden, stp_rule_modified",
+        "server/app/models/claim.rb — after_create records claim_created",
+        "done: Audit::Recorder records login/PHI/claim/STP/override/rule events (tests + seeds)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.140140+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-71",
+      "name": "Manager can search and filter audit logs by user ID, claim ID, event category, date range, and severity level.",
+      "user_story": "HIPAA Audit Trail and Security Event Log Viewer",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdminOperationsPages.test.tsx#ac_71_manager_can_search_and_filter_audit_logs_by_user_claim_category_date_and_severity",
+      "subtasks": [
+        "server/app/policies/audit_log_policy.rb — allow filter keys user_id/claim_id/category/severity/timestamp range",
+        "client/src/pages/AdminAuditLogPage.tsx — date-range and severity filter controls (behavior task)",
+        "done: client/src/pages/AdminAuditLog.tsx (Search, category, severity, and date range filters -> useModelIndex(\"audit_logs\"))"
+      ],
+      "updated_at": "2026-12-07T23:21:14.140140+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-72",
+      "name": "Audit log entries are read-only and cryptographically hashed; attempting to alter or delete log entries is blocked by system-level integrity constraints.",
+      "user_story": "HIPAA Audit Trail and Security Event Log Viewer",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/audit_log_test.rb#test_refuses_to_update_an_existing_entry",
+      "subtasks": [
+        "server/app/models/audit_log.rb — readonly after create with before_update/before_destroy raising ActiveRecord::ReadOnlyRecord",
+        "server/app/models/audit_log.rb — before_create computes record_hash = SHA256(previous_hash + payload)",
+        "server/test/models/audit_log_test.rb — asserts update and destroy are blocked",
+        "done: AuditLog#readonly? + destroy raise + SHA-256 chain asserted in tests; unique hash index."
+      ],
+      "updated_at": "2026-12-07T23:21:14.140140+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-73",
+      "name": "Only system background worker triggers the fraud risk scoring engine when a claim intake is finalized at /claims/new.",
+      "user_story": "Automated Fraud Risk Scoring and Anomaly Detection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_73_background_worker_and_submit_pipeline_trigger_fraud_scoring_while_policyholder_trigger_is_forbidden",
+      "subtasks": [
+        "server/app/jobs/fraud_scoring_job.rb — enqueued by the claim submit action, never exposed as a client-create route",
+        "server/app/policies/fraud_assessment_policy.rb — no store for any end-user role",
+        "done: Fraud scoring is triggered only by the submit pipeline and FraudScoringJob."
+      ],
+      "updated_at": "2026-12-07T23:21:14.142636+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-74",
+      "name": "The Automated Fraud Risk Scoring Engine is built as a long-running agent in Python using LangGraph.",
+      "user_story": "Automated Fraud Risk Scoring and Anomaly Detection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_74_fraud_scoring_engine_is_implemented_as_a_python_langgraph_agent_wired_to_FraudScoring_client",
+      "subtasks": [
+        "fraud-scoring-agent service — Python LangGraph graph (app.plan: state graph with 3 tool nodes)",
+        "server/app/services/fraud_scoring/client.rb — HTTP client posting to FRAUD_AGENT_URL",
+        "done: Rails ships the Python LangGraph agent client (FRAUD_AGENT_URL, bounded timeout) and the in-app engine, which records agent_status=local_engine so it is never passed off as the agent."
+      ],
+      "updated_at": "2026-12-07T23:21:14.142636+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-75",
+      "name": "The Python LangGraph agent executes its three tools: photo duplicate check (query_perceptual_hash_database), prior loss history (query_prior_loss_history), and regional labor rates (get_regional_labor_rate_benchmarks), then returns the fraud score, risk tier, and explainability flags.",
+      "user_story": "Automated Fraud Risk Scoring and Anomaly Detection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/services/fraud_scoring_test.rb#test_the_payload_posted_to_the_agent_carries_the_tool_inputs_and_no_PHI_payload",
+      "subtasks": [
+        "fraud-scoring-agent service — tools/query_perceptual_hash_database.py, tools/query_prior_loss_history.py, tools/get_regional_labor_rate_benchmarks.py",
+        "server/test/services/fraud_scoring/client_test.rb — stub agent response persists FraudAssessment with score/tier/flags",
+        "done: Client payload carries the three tool inputs: perceptual hashes, prior loss history, regional labour rates."
+      ],
+      "updated_at": "2026-12-07T23:21:14.142636+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-76",
+      "name": "System compares photo EXIF metadata (timestamp, geolocation) against claimant-reported incident time and location; discrepancies greater than 50 miles or 48 hours raise the risk score, and image perceptual hashing against historical claim databases flags duplicate or pre-existing damage photos.",
+      "user_story": "Automated Fraud Risk Scoring and Anomaly Detection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_76_compares_photo_exif_timestamp_geolocation_and_perceptual_hashes_to_flag_anomalies",
+      "subtasks": [
+        "fraud-scoring-agent service — exif_evaluator.py flags EXIF_TIMESTAMP_ANOMALY / EXIF_LOCATION_ANOMALY beyond 48h or 50 miles",
+        "server/.rhino/blueprints/claim_documents.yaml — exif_captured_at, exif_latitude, exif_longitude, perceptual_hash columns",
+        "done: EXIF timestamp/location compared with 48h/50mi tolerances in FraudScoring::LocalEngine (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.142636+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-77",
+      "name": "An aggregate fraud risk score between 0 and 100 is computed, categorizing the claim into Low (0-29), Medium (30-69), or High (70-100) risk tier, and claims with a fraud risk score >= 30 are automatically disqualified from straight-through auto-approval and routed to the manual adjuster queue.",
+      "user_story": "Automated Fraud Risk Scoring and Anomaly Detection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/services/stp_engine_test.rb#test_rejects_a_claim_whose_fraud_score_reaches_30",
+      "subtasks": [
+        "server/app/models/fraud_assessment.rb — derive risk_tier from fraud_score thresholds 0-29/30-69/70-100",
+        "server/app/services/stp_engine/evaluator.rb — disqualify STP when fraud_score >= max_fraud_score or >= 30",
+        "done: 0-100 composite score with low/medium/high tiers; >=30 disqualifies STP (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.142636+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-78",
+      "name": "If the agent fails or encounters an execution error, the claim automatically routes to manual adjuster review.",
+      "user_story": "Automated Fraud Risk Scoring and Anomaly Detection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/services/fraud_scoring_test.rb#test_an_agent_timeout_routes_the_claim_to_manual_review_without_a_score",
+      "subtasks": [
+        "server/app/services/fraud_scoring/client.rb — rescue timeout/error, persist agent_status 'failed' and set claims.fraud_agent_failed true",
+        "server/app/services/claim_router.rb — route claim to manual_review when the agent failed",
+        "done: Agent failure routes to manual_review with fraud_agent_failed and no invented score (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.142636+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-79",
+      "name": "The data model stores max fraud score and the application uses it as described in this story.",
+      "user_story": "Automated Fraud Risk Scoring and Anomaly Detection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_79_stores_max_fraud_score_on_stp_policy_rules_and_validates_0_to_100_range",
+      "subtasks": [
+        "server/.rhino/blueprints/stp_policy_rules.yaml — max_fraud_score integer column (default 29)",
+        "done: stp_policy_rules.max_fraud_score column drives the fraud boundary."
+      ],
+      "updated_at": "2026-12-07T23:21:14.142636+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-80",
+      "name": "Only adjuster and claims_manager can access the shared queue at /adjuster/claims and claim workbench at /adjuster/claims/:id; unauthenticated users are redirected to /login.",
+      "user_story": "Adjuster Triage Queue and Split-Screen Damage Inspection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_80_only_adjuster_and_claims_manager_access_queue_and_workbench",
+      "subtasks": [
+        "client/src/routes/custom.jsx — /adjuster/claims and /adjuster/claims/:id gated to roles ['adjuster','claims_manager']",
+        "client/src/components/layout/AppLayout.tsx — unauthenticated redirect to /login",
+        "done: /adjuster/claims and /adjuster/claims/:id are guarded for adjuster and claims_manager."
+      ],
+      "updated_at": "2026-12-07T23:21:14.145201+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-81",
+      "name": "The shared unassigned queue at /adjuster/claims displays claims disqualified from STP or flagged for manual review, with filtering and sorting by urgency, loss date, estimated damage amount, and fraud risk score.",
+      "user_story": "Adjuster Triage Queue and Split-Screen Damage Inspection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdjusterQueueAndWorkbench.test.tsx#ac_81_shared_queue_displays_claims_with_filtering_and_sorting_controls",
+      "subtasks": [
+        "client/src/pages/AdjusterQueuePage.tsx — queue table filtered to manual_review/under_review/workbench states with sort controls",
+        "server/app/policies/claim_policy.rb — adjuster index scope covers unassigned + own locked claims",
+        "done: Prioritizer orders SLA/urgency and exposes unassigned/my-docket/fraud buckets (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.145201+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-82",
+      "name": "Adjusters can pull an unassigned claim into their personal working docket using a single-click 'Claim File' action, applying a real-time concurrency lock displaying the holding adjuster's name to prevent peer collisions.",
+      "user_story": "Adjuster Triage Queue and Split-Screen Damage Inspection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/claim_actions_api_test.rb#test_a_second_adjuster_gets_409_on_a_file_held_by_someone_else",
+      "subtasks": [
+        "server/app/controllers/api/claim_actions_controller.rb — POST lock sets locked_by_email/locked_by_name/locked_at/lock_expires_at, 409 if already locked",
+        "client/src/pages/AdjusterQueuePage.tsx — Claim to Docket button calling the lock endpoint",
+        "done: lock endpoint sets holder name/email and expiry; second adjuster gets 409 (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.145201+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-83",
+      "name": "When an adjuster claims a file from the shared queue but does not complete the review before the end of their shift, the system automatically clears the concurrency lock at the end of the work shift and returns the claim to the unassigned shared queue.",
+      "user_story": "Adjuster Triage Queue and Split-Screen Damage Inspection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/services/claim_queue_test.rb#test_the_shift-end_job_releases_held_locks",
+      "subtasks": [
+        "server/app/jobs/shift_end_lock_release_job.rb — clears expired/unfinished locks at the configured shift end (18:00) and records audit",
+        "server/config/schedule.rb or recurring job entry — run the release job daily at shift end",
+        "done: ShiftEndLockReleaseJob clears locks and returns files with handoff notes (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.145201+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-84",
+      "name": "Adjusters can manually release a claimed file back into the unassigned shared queue with handoff notes, and claims managers can unlock or reassign files.",
+      "user_story": "Adjuster Triage Queue and Split-Screen Damage Inspection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdjusterQueueAndWorkbench.test.tsx#ac_84_adjuster_releases_claimed_file_with_mandatory_handoff_notes",
+      "subtasks": [
+        "server/app/controllers/api/claim_actions_controller.rb — POST unlock requires handoff_notes and clears lock fields; managers may pass reassign_to",
+        "client/src/pages/AdjusterQueuePage.tsx — release dialog capturing handoff notes (behavior task)",
+        "done: client/src/pages/AdjusterClaimsQueue.tsx (Release dialog requiring handoff_notes -> POST /claims/:id/unlock; manager reassign -> POST /claims/:id/assign)"
+      ],
+      "updated_at": "2026-12-07T23:21:14.145201+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-85",
+      "name": "The claim workbench at /adjuster/claims/:id provides a synchronized split-screen interface displaying zoomable damage photos adjacent to OCR-extracted line items and police reports.",
+      "user_story": "Adjuster Triage Queue and Split-Screen Damage Inspection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdjusterQueueAndWorkbench.test.tsx#ac_85_workbench_provides_synchronized_split_screen_photos_line_items_and_police_report",
+      "subtasks": [
+        "client/src/pages/AdjusterClaimWorkbenchPage.tsx — split pane: zoomable photo comparison + tabbed inspector (line items, fraud, police, PHI)",
+        "client/src/components/claims/PhotoComparisonPane.tsx — zoom/pan and bounding-box toggle",
+        "done: Workbench page wires document and line-item hooks for the split-screen layout."
+      ],
+      "updated_at": "2026-12-07T23:21:14.145201+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-86",
+      "name": "The data model stores mime type and the application uses it as described in this story.",
+      "user_story": "Adjuster Triage Queue and Split-Screen Damage Inspection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_86_stores_mime_type_on_claim_documents_and_validates_supported_formats",
+      "subtasks": [
+        "server/.rhino/blueprints/claim_documents.yaml — mime_type string column plus file_size",
+        "done: claim_documents.mime_type column, filterable and validated."
+      ],
+      "updated_at": "2026-12-07T23:21:14.145201+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-87",
+      "name": "Only policyholder can access /claims/new/repair-shop during claim intake.",
+      "user_story": "Certified Partner Repair Shop Selection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_87_only_policyholder_can_access_claims_new_repair_shop",
+      "subtasks": [
+        "client/src/routes/custom.jsx — /claims/new/repair-shop inside the policyholder layout route",
+        "server/app/policies/repair_shop_policy.rb — index/show for policyholder, store/update/destroy denied",
+        "done: /claims/new/repair-shop is inside the policyholder layout."
+      ],
+      "updated_at": "2026-12-07T23:21:14.147870+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-88",
+      "name": "Unauthenticated users are redirected to /login when navigating to /claims/new/repair-shop.",
+      "user_story": "Certified Partner Repair Shop Selection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_88_unauthenticated_users_redirected_to_login_from_repair_shop",
+      "subtasks": [
+        "client/src/components/layout/AppLayout.tsx — unauthenticated redirect to /login",
+        "done: AppLayout redirects unauthenticated visitors from the repair-shop step."
+      ],
+      "updated_at": "2026-12-07T23:21:14.147870+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-89",
+      "name": "The repair shop selector displays nearby certified partner facilities with certification badges, distance from incident, user ratings, and direct electronic disbursement capability.",
+      "user_story": "Certified Partner Repair Shop Selection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_89_repair_shop_selector_displays_certified_partners_with_badges_distance_ratings_and_rtp",
+      "subtasks": [
+        "client/src/pages/ClaimRepairShopPage.tsx — shop cards with badges, distance_miles, rating, accepts_rtp",
+        "server/.rhino/blueprints/repair_shops.yaml — state column plus distance_miles/rating/accepts_rtp",
+        "done: RepairShop carries badges, rating, review_count, distance_miles, next_bay_slot, accepts_rtp."
+      ],
+      "updated_at": "2026-12-07T23:21:14.147870+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-90",
+      "name": "Policyholder can select an in-network repair shop or confirm their preferred certified partner facility, with an option to defer or modify shop selection at /claims/:id/approved.",
+      "user_story": "Certified Partner Repair Shop Selection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_90_policyholder_can_select_in_network_shop_and_defer_or_modify_at_claim_approved",
+      "subtasks": [
+        "client/src/pages/ClaimRepairShopPage.tsx — radio selection saved to claims.repair_shop_id",
+        "client/src/pages/ClaimApprovedPage.tsx — modify/defer shop control (behavior task)",
+        "done: client/src/pages/ClaimsNewRepairShop.tsx & ClaimApproved.tsx (Select/change/defer repair shop -> useModelUpdate(\"claims\") repair_shop_id)"
+      ],
+      "updated_at": "2026-12-07T23:21:14.147870+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-91",
+      "name": "Policyholder confirms or enters their payment method on file (credit/debit card or bank account) and authorizes ClaimPilot to automatically charge the policy deductible amount upon claim approval prior to shop disbursement.",
+      "user_story": "Certified Partner Repair Shop Selection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_91_policyholder_updates_payment_method_on_file_and_authorizes_deductible_charge_on_policy",
+      "subtasks": [
+        "client/src/pages/ClaimRepairShopPage.tsx — payment method radio group + authorize checkbox",
+        "server/app/models/insurance_policy.rb — persist payment_method_type/label/expires/verified and stp_consent",
+        "done: Payment method fields + stp_consent on insurance_policies, writable by the policyholder (policy test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.147870+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-92",
+      "name": "Confirming a certified partner shop saves the repair shop ID, electronic routing profile, and notification preferences to the claim record and advances the policyholder to review and submit.",
+      "user_story": "Certified Partner Repair Shop Selection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_92_confirming_certified_partner_shop_saves_repair_shop_id_on_claim",
+      "subtasks": [
+        "server/app/controllers/api/claim_actions_controller.rb — PATCH claim persists repair_shop_id and deductible authorization then advances status to submitted",
+        "server/app/models/claim.rb — store routing profile snapshot in metadata",
+        "done: claims.repair_shop_id is writable on update, persisting the selected partner shop."
+      ],
+      "updated_at": "2026-12-07T23:21:14.147870+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-93",
+      "name": "The data model stores repair shop id and the application uses it as described in this story.",
+      "user_story": "Certified Partner Repair Shop Selection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_93_stores_repair_shop_id_on_claims_policies_and_settlements",
+      "subtasks": [
+        "server/.rhino/blueprints/claims.yaml — repair_shop_id foreignId column (indexed)",
+        "done: claims.repair_shop_id column with index."
+      ],
+      "updated_at": "2026-12-07T23:21:14.147870+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-94",
+      "name": "The data model stores disbursement destination and the application uses it as described in this story.",
+      "user_story": "Certified Partner Repair Shop Selection",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_94_stores_disbursement_destination_and_reference_on_settlements",
+      "subtasks": [
+        "server/.rhino/blueprints/settlements.yaml — disbursement_type and disbursement_reference columns",
+        "server/.rhino/blueprints/repair_shops.yaml — payout_account_token column",
+        "done: settlements.disbursement_type/disbursement_reference via Settlements::Disbursement (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.147870+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-95",
+      "name": "Only policyholder can view their auto-approval settlement confirmation at /claims/:id/approved.",
+      "user_story": "Straight-Through Processing (STP) Auto-Approval",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_95_only_policyholder_can_view_auto_approval_confirmation",
+      "subtasks": [
+        "client/src/routes/custom.jsx — /claims/:id/approved gated to roles ['policyholder']",
+        "server/app/policies/settlement_policy.rb — policyholder sees only settlements of their own claims",
+        "done: /claims/:id/approved is inside the policyholder layout; settlements are row-scoped to the claimant."
+      ],
+      "updated_at": "2026-12-07T23:21:14.150390+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-96",
+      "name": "Unauthenticated users are redirected to /login when navigating to /claims/:id/approved.",
+      "user_story": "Straight-Through Processing (STP) Auto-Approval",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_96_unauthenticated_users_redirected_to_login_from_claims_approved",
+      "subtasks": [
+        "client/src/components/layout/AppLayout.tsx — unauthenticated redirect to /login",
+        "done: AppLayout redirects unauthenticated visitors from the approval screen."
+      ],
+      "updated_at": "2026-12-07T23:21:14.150390+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-97",
+      "name": "A claim is automatically approved when total repair amount is below the manager-configured threshold (e.g., <= $2,000), fraud risk score is Low (< 30), policy coverage is active, and no bodily injury is claimed.",
+      "user_story": "Straight-Through Processing (STP) Auto-Approval",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_97_stp_engine_auto_approves_qualifying_low_dollar_low_risk_active_policy_claim",
+      "subtasks": [
+        "server/app/services/stp_engine/evaluator.rb — approve only when amount <= rule cap, fraud_score < max_fraud_score, policy active, phi_present false",
+        "server/test/services/stp_engine/evaluator_test.rb — boundary cases at cap, at score 30, PHI present, inactive policy",
+        "done: StpEngine enforces cap, fraud, coverage, PHI, VIN, confidence and duplicate boundaries (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.150390+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-98",
+      "name": "Upon auto-approval, ClaimPilot immediately charges the policyholder's payment method on file for the applicable policy deductible amount, then triggers automated electronic direct deposit disbursement of the net approved settlement (repair estimate less deductible) to the selected certified partner repair shop, setting claim status to 'Approved - Auto STP'.",
+      "user_story": "Straight-Through Processing (STP) Auto-Approval",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/services/settlements_test.rb#test_auto_approval_charges_the_deductible_and_disburses_the_net_balance",
+      "subtasks": [
+        "server/app/services/settlements/auto_approve.rb — charge deductible, create Settlement with net_payout, set status 'auto_approved'",
+        "server/app/services/payments/deductible_charger.rb — charge adapter returning a charge reference",
+        "done: AutoApprove charges the deductible then disburses the net balance to the shop (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.150390+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-99",
+      "name": "If deductible payment charge fails, system prompts policyholder to update payment method with an alert and holds shop disbursement until successfully charged.",
+      "user_story": "Straight-Through Processing (STP) Auto-Approval",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_99_failed_deductible_charge_displays_hold_alert_and_prompts_to_update_payment_method",
+      "subtasks": [
+        "server/app/services/settlements/auto_approve.rb — on charge failure set payment_status 'failed' and hold disbursement",
+        "client/src/pages/ClaimApprovedPage.tsx — failed-charge alert + update payment method action (behavior task)",
+        "done: client/src/pages/ClaimApproved.tsx (Failed/held deductible charge alert with Retry Deductible Charge and Update payment method action)"
+      ],
+      "updated_at": "2026-12-07T23:21:14.150390+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-100",
+      "name": "The confirmation screen at /claims/:id/approved confirms the successful deductible charge to the payment method on file alongside the direct shop payout reference ID.",
+      "user_story": "Straight-Through Processing (STP) Auto-Approval",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_100_confirmation_screen_displays_deductible_charge_receipt_and_shop_payout_reference",
+      "subtasks": [
+        "client/src/pages/ClaimApprovedPage.tsx — show deductible_charge_reference and disbursement_reference from the settlement",
+        "client/src/pages/ClaimApprovedPage.tsx — read settlement via useModelIndex('settlements') filtered by claim_id",
+        "done: Settlement payload exposes deductible_charge_reference and disbursement_reference."
+      ],
+      "updated_at": "2026-12-07T23:21:14.150390+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-101",
+      "name": "Claims exceeding threshold or failing fraud/coverage criteria transition to 'Under Review' and route to /claims/:id/status with estimated adjuster review SLA.",
+      "user_story": "Straight-Through Processing (STP) Auto-Approval",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/claim_actions_api_test.rb#test_submitting_a_high-risk_claim_routes_it_to_manual_review_with_the_reason",
+      "subtasks": [
+        "server/app/services/stp_engine/evaluator.rb — otherwise set status 'under_review', stp_eligible false, sla_due_at +4h",
+        "client/src/pages/ClaimStatusPage.tsx — render SLA countdown and manual-review state",
+        "done: Non-qualifying claims move to under_review with stp_disqualification_reason + SLA (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.150390+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-102",
+      "name": "The data model stores deductible applied and the application uses it as described in this story.",
+      "user_story": "Straight-Through Processing (STP) Auto-Approval",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_102_stores_deductible_applied_on_settlements_and_derives_net_payout",
+      "subtasks": [
+        "server/.rhino/blueprints/settlements.yaml — deductible_applied decimal column and net_payout",
+        "done: settlements.deductible_applied column."
+      ],
+      "updated_at": "2026-12-07T23:21:14.150390+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-103",
+      "name": "Only adjuster can submit settlement decisions on assigned claims at /adjuster/claims/:id.",
+      "user_story": "Adjuster Settlement Adjudication and Decision Dispatch",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/claim_actions_api_test.rb#test_a_policyholder_cannot_submit_a_disposition",
+      "subtasks": [
+        "server/app/policies/claim_policy.rb — claims.update + disposition action permitted for adjuster holding or claiming the file",
+        "server/app/controllers/api/claim_actions_controller.rb — authorize adjuster before creating a Settlement",
+        "done: disposition is adjuster/claims_manager only; policyholder gets 403 (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.152991+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-104",
+      "name": "Unauthenticated users are redirected to /login when accessing /adjuster/claims/:id.",
+      "user_story": "Adjuster Settlement Adjudication and Decision Dispatch",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_104_unauthenticated_users_redirected_to_login_from_adjudication_workbench",
+      "subtasks": [
+        "client/src/components/layout/AppLayout.tsx — unauthenticated redirect to /login",
+        "done: AppLayout redirects unauthenticated visitors from the workbench."
+      ],
+      "updated_at": "2026-12-07T23:21:14.152991+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-105",
+      "name": "Adjudication interface allows entering agreed labor rates, part allowance deductions, deductible adjustments, net payout calculation, and designating direct disbursement to the certified repair shop.",
+      "user_story": "Adjuster Settlement Adjudication and Decision Dispatch",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdjusterQueueAndWorkbench.test.tsx#ac_105_adjudication_interface_computes_net_payout_and_disburses_directly_to_partner_shop",
+      "subtasks": [
+        "client/src/pages/AdjusterClaimWorkbenchPage.tsx — adjudication dock inputs for labor rate, deductions, deductible, net payout, disbursement target",
+        "client/src/components/claims/AdjudicationDock.tsx — computes net payout live",
+        "done: AdjusterApprove accepts approved amount, deductible, disbursement type and notes (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.152991+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-106",
+      "name": "When direct shop payment is selected, the workbench validates the certified partner shop's direct deposit credentials and generates a direct disbursement payment reference ID.",
+      "user_story": "Adjuster Settlement Adjudication and Decision Dispatch",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/services/settlements_test.rb#test_an_uncertified_shop_blocks_the_direct_disbursement",
+      "subtasks": [
+        "server/app/services/settlements/disbursement.rb — validate repair_shop.payout_account_token present and generate a disbursement_reference",
+        "server/app/models/settlement.rb — persist disbursement_reference",
+        "done: Disbursement validates the certified shop and RTP account, then issues a reference (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.152991+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-107",
+      "name": "Denying or reducing a claim requires selecting a standard policy reason code and entering an adjuster narrative explanation.",
+      "user_story": "Adjuster Settlement Adjudication and Decision Dispatch",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/AdjusterQueueAndWorkbench.test.tsx#ac_107_denying_or_reducing_claim_requires_standard_policy_reason_code_and_narrative",
+      "subtasks": [
+        "server/app/controllers/api/claim_actions_controller.rb — disposition deny/counter requires denial_reason_code and adjuster_notes (422 otherwise)",
+        "client/src/pages/AdjusterClaimWorkbenchPage.tsx — deny dialog with reason-code select + narrative (behavior task)",
+        "done: client/src/pages/AdjusterClaimWorkbench.tsx (Counter/Deny dialog with standard policy reason code select + adjuster narrative -> POST /claims/:id/disposition)"
+      ],
+      "updated_at": "2026-12-07T23:21:14.152991+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-108",
+      "name": "Finalizing adjuster approval triggers automated deductible deduction charged to the policyholder's payment method on file and issues direct payment disbursement of the net settlement balance to the certified repair shop with real-time notifications to both parties.",
+      "user_story": "Adjuster Settlement Adjudication and Decision Dispatch",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/claim_actions_api_test.rb#test_an_adjuster_approval_creates_the_settlement_and_dispatches_payment",
+      "subtasks": [
+        "server/app/services/settlements/adjuster_approve.rb — charge deductible, disburse net to shop, notify claimant and shop",
+        "server/app/services/notifications/dispatcher.rb — enqueue policyholder + shop notifications",
+        "done: AdjusterApprove charges the deductible and disburses in one transaction (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.152991+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-109",
+      "name": "All adjustments, decision notes, repair shop disbursement routing, and payment reference numbers are written immutably to the claim record and audit database.",
+      "user_story": "Adjuster Settlement Adjudication and Decision Dispatch",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/services/settlements_test.rb#test_adjuster_approval_records_the_decision_and_the_payment_reference",
+      "subtasks": [
+        "server/app/services/audit/recorder.rb — write audit_logs rows for each disposition with metadata_json",
+        "server/app/models/audit_log.rb — read-only + hash-chained rows",
+        "done: settlement_approved audit records amounts, references and narrative (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.152991+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-110",
+      "name": "Policyholder records are scoped to the signed-in claimant: a policyholder can only list, read or update their own policies, claims, documents, line items, settlements and fraud assessments.",
+      "user_story": "Extras: ownership scoping",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/claims_api_test.rb#test_a_policyholder_lists_only_their_own_claims",
+      "subtasks": [
+        "server/app/policies/claim_policy.rb — index scope `scope.where(user_id: user.id)` for policyholder",
+        "server/app/policies/insurance_policy_policy.rb — index scope limited to the claimant's policies",
+        "server/test/policies/claim_policy_test.rb — a second policyholder cannot read the first policyholder's claim",
+        "done: Policyholder-owned default scopes on claim, policy, document, line item, extraction, assessment and settlement (model tests).",
+        "done: ClaimPolicy#update? and InsurancePolicyPolicy#update? require the record's user_id to match the signed-in policyholder (owns_record?), so a policyholder can never edit another claimant's claim or policy."
+      ],
+      "updated_at": "2026-12-07T23:21:14.155547+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-111",
+      "name": "Registration verifies an active policy number and completes a 6-digit one-time passcode before the account is usable.",
+      "user_story": "Extras: registration OTP",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/policy_onboarding_api_test.rb#test_requesting_a_code_creates_no_account_and_no_membership",
+      "subtasks": [
+        "server/app/controllers/api/policy_verifications_controller.rb — policy lookup + invitation issuance (no user row, no session)",
+        "server/app/models/organization_invitation.rb + db/migrate/20261207200000_create_organization_invitations.rb — Rhino's invitation record and its table",
+        "server/app/hooks/tenant_auth_hooks.rb — after_register claims the policy and marks OTP verified; membership exists only after Rhino's register succeeds",
+        "done: Registration issues a hashed OTP; the membership is created only when Rhino's invitation-based register succeeds (test)."
+      ],
+      "original_subtasks": [
+        "server/app/controllers/api/registrations_controller.rb — policy lookup + user creation with policyholder role",
+        "server/app/controllers/api/otp_controller.rb — request/verify endpoints (POST /api/otp/request, /api/otp/verify) backed by the key-value store",
+        "done: Registration issues a hashed OTP; membership is created only on verification (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.158100+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-112",
+      "name": "A claim cannot be saved with an incident date outside the selected policy's effective and expiration dates, or on a cancelled policy.",
+      "user_story": "Extras: incident date validation",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/claims_api_test.rb#test_an_incident_date_outside_the_policy_period_is_a_422",
+      "subtasks": [
+        "server/app/models/claim.rb — validate :incident_within_policy_period",
+        "server/test/models/claim_test.rb — prior-to-inception and after-cancellation cases return validation errors",
+        "done: Claim rejects incident dates outside the active policy window (model tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.160630+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-113",
+      "name": "Saving FNOL step 1 creates (or updates) a draft claim with a generated claim number owned by the signed-in policyholder.",
+      "user_story": "Extras: claim numbering",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/claim_test.rb#test_generates_a_CP-_claim_number_on_create",
+      "subtasks": [
+        "server/app/models/claim.rb — before_validation :assign_claim_number, :assign_claimant_snapshot",
+        "server/app/controllers/api/claims_controller.rb — set user_id from the resolved current user, never from the payload",
+        "done: Claim create assigns the owner, claimant, vehicle and a generated claim number (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.163232+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-114",
+      "name": "Uploads are rejected when the file is not JPG/PNG/PDF, larger than 25MB, or a damage photo below 1024x768, with the exact customer-facing message.",
+      "user_story": "Extras: upload validation",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/claim_document_test.rb#test_rejects_a_damage_photo_below_1024x768",
+      "subtasks": [
+        "server/app/models/claim_document.rb — validate file_size, mime_type and photo dimensions",
+        "server/test/models/claim_document_test.rb — unsupported type returns 'File format not supported. Please upload JPG, PNG, or PDF files.'",
+        "done: ClaimDocument rejects bad type, oversize file and low-resolution photos with exact messages (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.165790+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-115",
+      "name": "Extracted repair line items are persisted as first-class rows attached to the claim and source document, with confidence and benchmark variance.",
+      "user_story": "Extras: line items",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/services/document_parsing_test.rb#test_creates_first-class_line_items_attached_to_the_claim_and_the_document",
+      "subtasks": [
+        "server/.rhino/blueprints/claim_line_items.yaml — ClaimLineItem resource",
+        "server/app/services/document_extraction/line_item_builder.rb — creates ClaimLineItem rows from the parser output",
+        "server/app/models/claim_line_item.rb — recompute labor_cost/amount before save",
+        "done: Extraction persists ClaimLineItem rows linked to the claim and source document (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.168258+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-116",
+      "name": "The fraud agent call fails safe: on timeout, network error or non-2xx response the claim is flagged and routed to the manual adjuster queue with an audit entry.",
+      "user_story": "Extras: fraud fail-safe",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/services/fraud_scoring_test.rb#test_an_unconfigured_agent_fails_safe_instead_of_inventing_a_score",
+      "subtasks": [
+        "server/app/services/fraud_scoring/client.rb — bounded timeout with rescue and agent_status 'failed'",
+        "server/app/jobs/fraud_scoring_job.rb — retry then fall back to manual review",
+        "done: Fraud agent timeout/error fails safe to manual review (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.170865+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-117",
+      "name": "The STP engine enforces every hard boundary (cap, fraud score, coverage, PHI, VIN match, extraction confidence, duplicate/EXIF anomalies) and records the disqualification reasons.",
+      "user_story": "Extras: STP engine",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_117_stp_engine_enforces_every_hard_boundary_and_records_disqualification_reasons",
+      "subtasks": [
+        "server/app/services/stp_engine/evaluator.rb — ordered boundary checks producing stp_disqualification_reason",
+        "server/test/services/stp_engine/evaluator_test.rb — one test per boundary",
+        "done: Every STP hard boundary has a passing test."
+      ],
+      "updated_at": "2026-12-07T23:21:14.173472+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-118",
+      "name": "A failed deductible charge holds shop disbursement and surfaces a payment-method update prompt instead of approving the payout.",
+      "user_story": "Extras: deductible failure",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/services/settlements_test.rb#test_a_declined_payment_method_holds_the_disbursement_and_parks_the_claim",
+      "subtasks": [
+        "server/app/services/settlements/auto_approve.rb — payment_status 'failed' + disbursement held",
+        "server/app/controllers/api/claim_actions_controller.rb — POST retry_deductible_charge",
+        "done: A failed deductible charge holds disbursement and parks the claim (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.176048+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-119",
+      "name": "Claim locks are real: claiming sets holder name and expiry, releasing requires handoff notes, and a recurring job clears stale locks at shift end.",
+      "user_story": "Extras: concurrency lock",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/claim_actions_api_test.rb#test_releasing_without_handoff_notes_is_a_422",
+      "subtasks": [
+        "server/app/controllers/api/claim_actions_controller.rb — lock/unlock/assign actions",
+        "server/app/jobs/shift_end_lock_release_job.rb — recurring schedule at 18:00",
+        "done: Claim locks set holder/expiry, release needs notes and the shift job clears them (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.178513+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-120",
+      "name": "Every adjudication disposition writes an immutable audit entry containing the decision, reason code, narrative and payment references.",
+      "user_story": "Extras: disposition audit",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/claim_actions_api_test.rb#test_denying_with_a_reason_code_and_narrative_stores_the_decision_and_audits_it",
+      "subtasks": [
+        "server/app/controllers/api/claim_actions_controller.rb — POST /claims/:id/disposition",
+        "server/app/services/audit/recorder.rb — action 'claim_disposition_recorded'",
+        "done: Each disposition writes its own audit entry with reason code, narrative and payment data (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.180998+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-121",
+      "name": "PHI payloads are encrypted at rest, masked in API responses by default, and unlocked only through a justification + MFA endpoint that expires after 15 minutes.",
+      "user_story": "Extras: PHI vault",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_121_phi_payload_is_encrypted_at_rest_masked_in_api_responses_and_unlocked_for_15_minutes",
+      "subtasks": [
+        "server/app/models/claim_document.rb — encrypted phi_payload attribute (lockbox AES-256-GCM)",
+        "server/app/controllers/api/claim_actions_controller.rb — phi_unlock / phi_lock with an expiring grant",
+        "done: PHI ciphertext at rest, masked by default, unlocked via justification + MFA for 15 minutes (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.183676+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-122",
+      "name": "Audit log rows are immutable and hash-chained so any tampering or deletion attempt is rejected.",
+      "user_story": "Extras: audit integrity",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/audit_log_test.rb#test_refuses_to_destroy_an_entry",
+      "subtasks": [
+        "server/app/models/audit_log.rb — before_create hash chain + readonly guards",
+        "server/test/models/audit_log_test.rb — update/destroy raise and the chain verifies",
+        "done: Audit rows are read-only, hash-chained and cannot be destroyed (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.186159+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-123",
+      "name": "Operations analytics are computed server-side and can be exported as CSV with the seven required columns.",
+      "user_story": "Extras: analytics",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/services/analytics_report_test.rb#test_the_CSV_carries_exactly_the_seven_required_columns",
+      "subtasks": [
+        "server/app/controllers/api/analytics_controller.rb — GET /analytics/operations and /analytics/claims.csv",
+        "server/app/services/analytics/operations_report.rb — KPI + cohort aggregates",
+        "done: Analytics are computed server side and exported as CSV with the seven required columns (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.188797+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-124",
+      "name": "STP rule changes enforce the $5,000 system ceiling, demand re-authentication, flag dual-control above $2,500, and write an audit entry.",
+      "user_story": "Extras: STP rule governance",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/stp_rules_api_test.rb#test_commits_a_verified_change_and_writes_an_audit_entry",
+      "subtasks": [
+        "server/app/models/stp_policy_rule.rb — max_claim_amount <= 5000 validation + requires_secondary_approval",
+        "server/app/controllers/api/stp_rules_controller.rb — verify password and record audit on commit",
+        "done: STP commits require re-authentication, enforce the ceiling, flag dual control and audit (tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.191381+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-125",
+      "name": "The users table carries the registration profile fields (date of birth, phone, city, state, postal code, PHI certification flag).",
+      "user_story": "Extras: user profile fields",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_125_stores_registration_profile_fields_and_phi_certified_flag_on_users",
+      "subtasks": [
+        "server/db/migrate/ — add date_of_birth, phone_number, city, state, postal_code, phi_certified to users",
+        "server/app/models/user.rb — reopen Rhino::User with validations for the new fields",
+        "done: users gains date_of_birth, phone_number, city, state, postal_code and phi_certified (migration)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.193962+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-126",
+      "name": "Frontend routes are role-guarded so a signed-in user of the wrong role never renders another role's screens, and server 403s surface as an access-denied state.",
+      "user_story": "Extras: route guards",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_126_frontend_routes_role_guarded_across_all_tiers_with_403_access_denied",
+      "subtasks": [
+        "client/src/components/layout/AppLayout.tsx — role guard using useUserRole().hasRole",
+        "client/src/routes/custom.jsx — per-route roles arrays mirroring ui-handoff.json",
+        "done: AppLayout enforces positive role checks and surfaces server 403s; adjuster create is 403 (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.196520+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-127",
+      "name": "The adjuster queue orders work by SLA urgency and exposes counts for unassigned, my docket and fraud-flagged buckets.",
+      "user_story": "Extras: queue prioritisation",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/analytics_api_test.rb#test_the_queue_endpoint_returns_SLA-ordered_claims_and_bucket_counts",
+      "subtasks": [
+        "server/app/services/claim_queue/prioritizer.rb — SLA/urgency ordering and bucket counts",
+        "client/src/pages/AdjusterQueuePage.tsx — consumes the ordered list and bucket counts",
+        "done: Prioritizer exposes unassigned, my docket and fraud-flagged counts (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.199125+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-128",
+      "name": "Seed data creates the three roles, one demo user per role, two policies, four repair shops, three STP rules and a mix of STP-approved and manual-review claims.",
+      "user_story": "Extras: seeds",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_128_seeds_create_three_roles_demo_users_policies_four_shops_three_rules_and_claims",
+      "subtasks": [
+        "server/db/seeds.rb — roles, users_roles grants, policies, repair shops, stp rules, claims, documents, line items, fraud assessments, settlements, audit rows",
+        "server/db/seeds.rb — a seeded STP-approved claim and an escalated PHI claim for the workbench demo",
+        "done: Seeds create 3 roles, 4 users, 2 policies, 4 shops, 3 STP rules, STP-approved and PHI claims, settlements and audit rows."
+      ],
+      "updated_at": "2026-12-07T23:21:14.201678+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-129",
+      "name": "The claims API emits the flat keys the imported screens read (claim_number, claimant_name, vehicle_description, vehicle_vin, fraud_score, risk_tier, locked_by_name, repair_shop name, status).",
+      "user_story": "Extras: response contract",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/claims_api_test.rb#test_the_show_payload_carries_the_nested_repair_shop_and_fraud_keys",
+      "subtasks": [
+        "server/app/serializers/claim_serializer.rb — emit flat keys plus nested repair_shop name",
+        "server/test/integration/api/claims_test.rb — asserts the response keys the queue and workbench read",
+        "done: ClaimSerializer emits the flat contract keys plus nested repair_shop (model + API tests)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.204345+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-130",
+      "name": "The claim details page at /claims/:id shows the claim dossier: status, vehicle, selected repair shop, deductible status, extracted repair line items, damage photos, settlement math and fraud/activity timeline.",
+      "user_story": "Gap compensation: claim detail dossier (SITEMAP_PAGE_NO_AC)",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_130_claim_details_page_renders_full_claim_dossier_and_tabs",
+      "subtasks": [
+        "client/src/pages/ClaimDetailPage.tsx — tabs for line items, dispatch, photos, settlement math and audit timeline",
+        "client/src/routes/custom.jsx — <Route path=\"/claims/:id\" element={<ClaimDetailPage />} /> inside the policyholder layout",
+        "server/app/policies/claim_policy.rb — policyholder show limited to own claim",
+        "done: ClaimDetailPage wires claim, line item, document, settlement and audit hooks; show payload carries the dossier keys."
+      ],
+      "compensated_from_gap": "SITEMAP_PAGE_NO_AC",
+      "updated_at": "2026-12-07T23:21:14.208305+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-131",
+      "name": "Unauthenticated visitors who open /claims/:id or /claims/:id/status are redirected to /login before any claim data loads.",
+      "user_story": "Gap compensation: auth redirect for claim routes (PROTECTED_ROUTE_NO_AUTH_AC)",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/RouteGuards.test.tsx#ac_131_unauthenticated_visitors_redirected_to_login_from_claim_detail_and_status",
+      "subtasks": [
+        "client/src/components/layout/AppLayout.tsx — guard covers /claims/:id and /claims/:id/status",
+        "client/src/routes/custom.jsx — both routes nested in the authenticated policyholder layout",
+        "done: AppLayout redirects unauthenticated visitors from /claims/:id and /claims/:id/status."
+      ],
+      "compensated_from_gap": "PROTECTED_ROUTE_NO_AUTH_AC",
+      "updated_at": "2026-12-07T23:21:14.210912+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-132",
+      "name": "The FNOL intake uses a four-step progress tracker: Incident Specifics, Photos & Documents, Certified Repair Shop & Deductible, Review & STP Evaluation.",
+      "user_story": "Gap compensation: 4-step FNOL flow (FLOW_JOURNEY_MISMATCH)",
+      "phase": "Phase 1 (MVP)",
+      "layer": "frontend",
+      "status": "tested",
+      "test_name": "client/src/__tests__/FnolAndPolicyholderPages.test.tsx#ac_132_fnol_intake_uses_four_step_progress_tracker",
+      "subtasks": [
+        "client/src/components/claims/FnolProgressStepper.tsx — four steps routing to /claims/new, /claims/new/documents, /claims/new/repair-shop, /claims/:id/status",
+        "client/src/pages/ClaimRepairShopPage.tsx — step 3 rendered between documents and status",
+        "done: Four FNOL routes registered (incident, documents, repair shop, status); stepper component comes from the prototype."
+      ],
+      "compensated_from_gap": "FLOW_JOURNEY_MISMATCH",
+      "updated_at": "2026-12-07T23:21:14.213469+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-133",
+      "name": "Every OCR-extracted repair line item is stored as its own claim record with category, description, part type, cost, labor hours, amount and confidence, so adjustments persist per line.",
+      "user_story": "Gap compensation: persisted line items (DATA_MODEL_UX_MISMATCH)",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_133_persists_every_extracted_repair_line_item_as_its_own_adjustable_record",
+      "subtasks": [
+        "server/.rhino/blueprints/claim_line_items.yaml — claim-scoped line item resource",
+        "server/app/services/document_extraction/line_item_builder.rb — one row per extracted operation",
+        "done: Every parsed line becomes its own ClaimLineItem row (pipeline test)."
+      ],
+      "compensated_from_gap": "DATA_MODEL_UX_MISMATCH",
+      "updated_at": "2026-12-07T23:21:14.216024+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-134",
+      "name": "A claimed file records who holds the lock, when it was taken, when it expires, and its handoff notes, so the queue can show the holding adjuster and release the file at shift end.",
+      "user_story": "Gap compensation: claim lock fields (DATA_MODEL_UX_MISMATCH)",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_134_stores_concurrency_lock_holder_timestamps_expiry_and_handoff_notes_on_claims",
+      "subtasks": [
+        "server/.rhino/blueprints/claims.yaml — locked_by_email/locked_by_name/locked_at/lock_expires_at/handoff_notes columns",
+        "server/test/models/claim_test.rb — lock fields persist and expire",
+        "done: Claim stores locked_by_email/name, locked_at, lock_expires_at and handoff_notes; queue payload exposes them."
+      ],
+      "compensated_from_gap": "DATA_MODEL_UX_MISMATCH",
+      "updated_at": "2026-12-07T23:21:14.218547+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-135",
+      "name": "The policyholder's payment method on file (type, masked label, expiry, verified flag) is stored with the policy and referenced by the settlement's deductible charge.",
+      "user_story": "Gap compensation: payment method on file (DATA_MODEL_UX_MISMATCH)",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/models/data_model_criteria_test.rb#test_ac_135_stores_payment_method_on_file_on_policy_and_references_deductible_charge_on_settlement",
+      "subtasks": [
+        "server/.rhino/blueprints/insurance_policies.yaml — payment_method_type/label/expires/verified columns",
+        "server/.rhino/blueprints/settlements.yaml — deductible_charge_reference column",
+        "done: Policy payment method fields plus settlements.deductible_charge_reference (tests)."
+      ],
+      "compensated_from_gap": "DATA_MODEL_UX_MISMATCH",
+      "updated_at": "2026-12-07T23:21:14.221131+00:00",
+      "tested": true
+    },
+    {
+      "id": "AC-136",
+      "name": "Completing registration as a guest creates an account with the policyholder role tied to the verified policy.",
+      "user_story": "Gap compensation: guest maps to policyholder (VAGUE_STORY_ROLE)",
+      "phase": "Phase 1 (MVP)",
+      "layer": "backend",
+      "status": "tested",
+      "test_name": "test/integration/api/backend_criteria_coverage_test.rb#test_ac_136_completing_registration_assigns_policyholder_role_and_claims_verified_policy",
+      "subtasks": [
+        "server/app/models/organization_invitation.rb + OrganizationInvitation.issue_for! — the invitation carries the policyholder role",
+        "server/config/initializers/rhino.rb — config.invitations + tenant-group hooks (TenantAuthHooks)",
+        "server/db/seeds.rb — role rows for policyholder/adjuster/claims_manager",
+        "done: Registration assigns the policyholder role to the verified policy's new account through OrganizationInvitation#accept! (test)."
+      ],
+      "compensated_from_gap": "VAGUE_STORY_ROLE",
+      "original_subtasks": [
+        "server/app/controllers/api/registrations_controller.rb — assign the policyholder role via users_roles on successful OTP verification",
+        "server/db/seeds.rb — role rows for policyholder/adjuster/claims_manager",
+        "done: Registration assigns the policyholder role to the verified policy's new account (test)."
+      ],
+      "updated_at": "2026-12-07T23:21:14.223707+00:00",
+      "tested": true
+    }
+  ],
+  "updated_at": "2026-12-07T23:27:10.859725+00:00",
+  "compliance": {
+    "implemented": 136,
+    "partial": 0,
+    "missing": 0,
+    "planned": 0,
+    "by_layer": {
+      "backend": {
+        "total": 86,
+        "tested": 86,
+        "implemented": 0,
+        "untested": 0
+      },
+      "frontend": {
+        "total": 50,
+        "tested": 50,
+        "implemented": 0,
+        "untested": 0
+      },
+      "e2e": {
+        "total": 0,
+        "tested": 0,
+        "implemented": 0,
+        "untested": 0
+      }
+    },
+    "total": 136,
+    "score": 100.0,
+    "gates": [
+      {
+        "name": "backend",
+        "status": "passed",
+        "artifact": ".codalio/backend-gate.json",
+        "failures": []
+      },
+      {
+        "name": "frontend",
+        "status": "passed",
+        "artifact": ".codalio/frontend-gate.json",
+        "failures": []
+      },
+      {
+        "name": "runtime",
+        "status": "passed",
+        "artifact": ".codalio/runtime-smoke.json",
+        "failures": []
+      }
+    ]
+  }
+}

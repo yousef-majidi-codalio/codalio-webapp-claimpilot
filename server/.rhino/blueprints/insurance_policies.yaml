@@ -1,0 +1,164 @@
+model: InsurancePolicy
+slug: insurance_policies
+table: insurance_policies
+
+options:
+  belongs_to_organization: true
+  pagination: true
+  per_page: 25
+
+columns:
+  user_id:
+    type: foreignId
+    foreign_model: User
+    index: true
+    nullable: true
+  policy_number:
+    type: string
+    nullable: false
+    filterable: true
+    sortable: true
+    searchable: true
+  vehicle_vin:
+    type: string
+    nullable: true
+    searchable: true
+  vehicle_make_model_year:
+    type: string
+    nullable: true
+    searchable: true
+  coverage_limit:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  deductible:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  comprehensive_deductible:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  medpay_limit:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  rental_coverage:
+    type: string
+    nullable: true
+  status:
+    type: string
+    default: "active"
+    filterable: true
+    sortable: true
+  effective_date:
+    type: date
+    nullable: false
+  expiration_date:
+    type: date
+    nullable: false
+  payment_method_type:
+    type: string
+    nullable: true
+  payment_method_label:
+    type: string
+    nullable: true
+  payment_method_expires:
+    type: string
+    nullable: true
+  payment_method_verified:
+    type: boolean
+    default: false
+  stp_consent:
+    type: boolean
+    default: true
+  repair_shop_id:
+    type: foreignId
+    foreign_model: RepairShop
+    index: true
+    nullable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: User
+  - type: belongsTo
+    model: RepairShop
+  - type: hasMany
+    model: Claim
+
+permissions:
+  policyholder:
+    actions: [index, show, update]
+    show_fields: "*"
+    hidden_fields: []
+    create_fields: []
+    update_fields:
+      - payment_method_type
+      - payment_method_label
+      - payment_method_expires
+      - payment_method_verified
+      - stp_consent
+      - repair_shop_id
+  adjuster:
+    actions: [index, show]
+    show_fields:
+      - id
+      - policy_number
+      - vehicle_vin
+      - vehicle_make_model_year
+      - coverage_limit
+      - deductible
+      - comprehensive_deductible
+      - medpay_limit
+      - status
+      - effective_date
+      - expiration_date
+    create_fields: []
+    update_fields: []
+  claims_manager:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields:
+      - user_id
+      - policy_number
+      - vehicle_vin
+      - vehicle_make_model_year
+      - coverage_limit
+      - deductible
+      - comprehensive_deductible
+      - medpay_limit
+      - rental_coverage
+      - status
+      - effective_date
+      - expiration_date
+      - payment_method_type
+      - payment_method_label
+      - payment_method_expires
+      - payment_method_verified
+      - stp_consent
+      - repair_shop_id
+    update_fields:
+      - user_id
+      - policy_number
+      - vehicle_vin
+      - vehicle_make_model_year
+      - coverage_limit
+      - deductible
+      - comprehensive_deductible
+      - medpay_limit
+      - rental_coverage
+      - status
+      - effective_date
+      - expiration_date
+      - payment_method_type
+      - payment_method_label
+      - payment_method_expires
+      - payment_method_verified
+      - stp_consent
+      - repair_shop_id

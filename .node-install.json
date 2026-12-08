@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "stamp": "22.22.2-Linux-x86_64",
+  "installed_at": "2026-12-07T19:46:25.100465+00:00",
+  "log_path": "/workspace/projects/347/2203/logs/setup-npm.log",
+  "runtime": {
+    "version": "22.22.2",
+    "bin_dir": "/workspace/.toolchain/nvm/versions/node/v22.22.2/bin",
+    "source": "system"
+  }
+}

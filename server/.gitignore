@@ -1,0 +1,16 @@
+# Ignore coverage output from the test suite
+/coverage
+
+# Ignore local environment files and credentials
+/.env
+/.env.*
+/config/master.key
+
+# Ignore build/runtime artefacts
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/storage/*
+!/storage/.keep
+/public/assets

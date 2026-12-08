@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Inspect Brakeman Ruby2Shell failure and .ruby-version",
+    "notes": "Brakeman flagged .ruby-version 3.4.4 (CVE-2026-132825)",
+    "status": "done"
+  },
+  {
+    "title": "Install patched Ruby 3.4.13 and expose it on PATH",
+    "notes": "Installed Ruby 3.4.13 to /workspace/.gen-home/ruby-3.4.13, symlinked into GEM_HOME bin, rubygems defaults for shared gem paths",
+    "status": "done"
+  },
+  {
+    "title": "Bump .ruby-version, Dockerfile, deploy.yml to 3.4.13",
+    "notes": "Declares 3.4.13",
+    "status": "done"
+  },
+  {
+    "title": "Re-run brakeman -q --no-pager -w2 until exit 0",
+    "notes": "0 warnings, exit 0",
+    "status": "done"
+  },
+  {
+    "title": "Re-run rails test, rubocop, client lint/build under new Ruby",
+    "notes": "138 runs / 600 assertions green, rubocop clean, brakeman clean, client lint+build clean, coverage 82.77%",
+    "status": "done"
+  },
+  {
+    "title": "Fix blueprint YAML anchors blocking the host Phase C1 gate",
+    "notes": "YAML.load_file raised Psych::AliasesNotEnabled on the 5 anchored blueprints; expanded anchors into literal values, proved parsed data identical to HEAD, refreshed manifest hashes",
+    "status": "done"
+  },
+  {
+    "title": "Repair damage from the blueprint regeneration run",
+    "notes": "rhino:blueprint re-ran and overwrote 5 models/policies/scopes + created duplicate migrations and a spec/ tree; restored models and scopes from the agent event log replay, removed spec/ and duplicate migrations, re-added ownership update? overrides",
+    "status": "done"
+  },
+  {
+    "title": "Re-verify all stage gates after the repair",
+    "notes": "PHASE 0.5 OK, PHASE C1 OK (10 models), 138 tests green, rubocop clean, brakeman exit 0, 19 migrations up, 4/4 logins + API permission smoke verified",
+    "status": "done"
+  }
+]

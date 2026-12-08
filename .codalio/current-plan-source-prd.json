@@ -1,0 +1,2399 @@
+{
+  "name": "ClaimPilot",
+  "elevator_pitch": "ClaimPilot modernizes auto insurance claims by replacing weeks of manual back-and-forth with intelligent, straight-through claims processing. For policyholders, it delivers a frictionless digital intake that ingests damage photos and repair estimates, auto-approving low-risk claims in minutes. For claims adjusters and managers, native in-app document extraction, automated fraud scoring, and a split-screen adjudication workbench slash manual workload while maintaining airtight HIPAA compliance for bodily injury claims.",
+  "problem_statement": "Traditional auto insurance claims processing is notoriously slow, paper-heavy, and friction-filled. Policyholders wait days or weeks for adjusters to review damage photos, police reports, and repair estimates, creating high customer dissatisfaction. Insurance carriers face surging operational costs from manual data re-keying, inconsistent damage assessments, and undetected claims fraud. Furthermore, when bodily injury occurs, managing sensitive medical bills and records requires strict HIPAA compliance, which legacy claims systems struggle to enforce without adding bureaucratic bottlenecks.",
+  "solution": "ClaimPilot transforms auto insurance claims through a modern web application uniting customer self-service with intelligent automation and adjuster efficiency. Policyholders submit First Notice of Loss (FNOL) reports, photos, and estimates via a guided digital portal. Native in-app background processing extracts document line items and calculates predictive fraud risk scores in real time. Low-risk claims under configurable financial thresholds achieve straight-through processing (STP) for instant settlement, while complex or flagged claims route seamlessly to adjusters equipped with side-by-side inspection tooling and a HIPAA-compliant PHI audit vault.",
+  "vision": "To become the gold standard in intelligent auto insurance claims processing by delivering touchless, transparent, and trusted claims adjudication that settles everyday claims in minutes while empowering insurance professionals to focus on empathy, complex investigations, and fraud prevention.",
+  "competitors": "- Snapsheet: Digital claims management platform focused on virtual appraisal workflows, but often requires third-party service layering and lacks deep native in-app risk scoring integration.\n- Guidewire ClaimCenter: Industry-standard enterprise claims core system with extensive policy administration integration, but heavy, complex, and slow to modernize for agile straight-through digital experiences.\n- CCC ONE: Widely adopted automotive collision repair and estimate network with deep shop connectivity, but primarily tailored for repair facilities rather than claimant-first end-to-end adjudication.\n- Tractable: AI-powered computer vision and damage assessment engine, typically delivered as an external API plugin rather than a unified end-to-end claims application with HIPAA bodily injury handling.",
+  "success_metrics": "- Claim Cycle Time: Reduce average claim resolution time from 12 days to under 24 hours for standard claims, and under 15 minutes for straight-through processed claims.\n- Straight-Through Processing (STP) Rate: Achieve 35% to 45% automated approval on eligible low-severity claims (under $2,000 threshold).\n- Operational Efficiency: Decrease adjuster manual processing time per claim by 40% through automated OCR line-item extraction and photo triage.\n- Fraud Mitigation: Maintain >92% precision in identifying suspicious claims and duplicate damage submissions prior to payout.\n- Customer Satisfaction (CSAT): Attain a claimant CSAT score of 88% or higher, measured post-settlement disbursement.\n- Compliance: 100% adherence to HIPAA PHI security and access auditing standards with zero unauthorized access incidents.",
+  "design_principles": "### 1. Empathetic Clarity for Stressed Drivers\nPost-collision cognitive load is severe. The policyholder experience eliminates insurance jargon, provides clear multi-step progress, presents affirmative confirmation at each stage, and enables friction-free camera-guided photo capture with instant validation.\n\n### 2. High-Density Efficiency for Adjusters\nClaims adjusters process high volumes under strict SLA targets. The adjudication workbench prioritizes actionable information density, split-screen synchronized image comparison, visual diffs between repair estimates and damages, and one-click disposition controls without modal fatigue.\n\n### 3. Transparent Trust & Explainable Automation\nAutomated straight-through decisions and fraud risk scores are never opaque. The system surfaces extracted line items, presents plain-language fraud risk factor explanations, and provides real-time auditability to foster confidence for both claimants and adjudicators.\n\n### 4. Rigorous & Frictionless Compliance\nSafeguarding sensitive Protected Health Information (PHI) under HIPAA is paramount. Compliance gates, explicit identity re-verifications for bodily injury records, and immutable operational audit logging are embedded seamlessly into natural review workflows without causing operational friction.",
+  "sitemap": "- Landing Page (/) - Public landing page showcasing ClaimPilot overview, policyholder login entry, and status tracker.\n  - Sign In (/login) - Policyholder and staff authentication entry page.\n  - Register Account (/register) - New policyholder account creation and policy verification.\n- Policyholder Dashboard (/dashboard) - Policyholder home portal displaying active claims, recent settlements, and action items.\n  - File New Claim (/claims/new) - Step 1 of FNOL: Incident date, location, involved vehicles, and incident narrative.\n    - Document & Photo Upload (/claims/new/documents) - Step 2 of FNOL: Damage photo uploads, estimate PDFs, police reports, and medical bills.\n  - Claim Details (/claims/:id) - Claim overview with status timeline, document viewer, and adjuster communication log.\n    - Claim Processing Status (/claims/:id/status) - Real-time processing indicator, OCR extraction status, and fraud scoring evaluation view.\n    - Auto-Approval Confirmation (/claims/:id/approved) - Instant auto-approval confirmation screen, settlement summary, and electronic payout status.\n- Adjuster Claims Queue (/adjuster/claims) - Adjuster claims queue dashboard with priority triage, STP status, and fraud risk badges.\n  - Claim Adjudication Workbench (/adjuster/claims/:id) - Adjuster split-screen workbench with photo zoom, extracted estimate line items, fraud risk factors, and HIPAA PHI vault viewer.\n- Operations Analytics (/admin/analytics) - Claims department analytics monitoring STP adoption, average cycle times, adjuster workload, and loss ratios.\n  - STP Rules Engine (/admin/stp-rules) - Configuration engine for STP dollar caps, vehicle damage categories, and fraud risk cutoff scores.\n  - Compliance Audit Log (/admin/audit-log) - Immutable operational audit log tracking all claims decisions, rule updates, and HIPAA PHI record access.\n- Certified Repair Shop Selection (/claims/new/repair-shop) - Step 3 of FNOL: Search, select, or confirm an in-network certified partner auto repair shop for direct settlement disbursement.",
+  "navigation_design": "### Navigation Architecture & Information Hierarchy\n\nClaimPilot implements a role-contextual navigation architecture optimized for distinct user journeys: streamlined linear guidance for policyholders, high-density split-screen navigation for adjusters, and deep policy oversight for claims operations managers.\n\n---\n\n### Role-Based Navigation Specifications\n\n#### 1. Policyholder Experience\n- **Primary Header Bar:**\n  - Brand Logo (navigates to `/dashboard`).\n  - Active Claim Status badge with real-time state pill (e.g., \"In Review\", \"Approved\").\n  - Quick action: \"File New Claim\" primary call-to-action button linking directly to `/claims/new`.\n  - User profile menu: policy details, contact preferences, and secure sign-out.\n- **FNOL Multi-Step Intake Progress Tracker:**\n  - Sticky top stepper on `/claims/new` and `/claims/new/documents`:\n    - Step 1: Incident Specifics (`/claims/new`)\n    - Step 2: Damage Photos & Documents (`/claims/new/documents`)\n    - Step 3: Review & Submit (`/claims/:id/status`)\n  - Auto-saving state indicator prevents accidental loss on mobile roadside filings.\n- **Post-Submission Context Banners:**\n  - Live animated evaluation stepper on `/claims/:id/status` reflecting document parsing, fraud scoring, and STP auto-approval.\n  - Success banner with emerald settlement card on `/claims/:id/approved`.\n\n#### 2. Claims Adjuster Experience\n- **Collapsible Left Sidebar:**\n  - Claims Queue (`/adjuster/claims`) with dynamic counter badges for \"Urgent Triage\", \"Fraud Flagged\", and \"Pending Approval\".\n  - Closed / Settled Archive (`/adjuster/claims?status=closed`).\n  - Adjuster Performance Metrics widget.\n- **Top Utility & Filter Bar:**\n  - Fast search by Claim ID, VIN, Claimant Name, or Policy Number.\n  - Multi-tag filters (Damage Category, Fraud Score Range, STP Ineligible Reason).\n- **Split-Screen Workbench Navigation (`/adjuster/claims/:id`):**\n  - Persistent sub-header with Claim ID, Claimant Name, Loss Date, SLA countdown timer, and Fraud Risk Score pill.\n  - Split viewport layout:\n    - Left pane: Synchronized damage photo carousel and high-resolution zoom/pan tool.\n    - Right pane: Tabbed adjudication inspector (Tabs: Extracted Estimate Items, Fraud Score Breakdown, Police Report, PHI Medical Records).\n  - Floating sticky action dock: \"Approve Settlement\", \"Counter Estimate\", \"Request Additional Documentation\", \"Escalate to SIU\".\n\n#### 3. Claims Operations Manager Experience\n- **Executive Left Sidebar Navigation:**\n  - Operations Analytics (`/admin/analytics`): Throughput KPIs, STP conversion rate, cycle times.\n  - STP Rules Engine (`/admin/stp-rules`): Threshold limit controls, damage type categories, fraud score sensitivities.\n  - Compliance Audit Log (`/admin/audit-log`): Immutable access logs, HIPAA PHI verification records, and rule modification history.\n- **Contextual Warning Banners:**\n  - Highlighting threshold changes that require secondary manager approval before taking effect.\n  - Real-time SLA breach alert notifications across regional queues.\n\n#### 4. Public & Authentication Navigation\n- **Top Minimal Bar:**\n  - Brand identity, \"Sign In\" (`/login`), \"Register Policy\" (`/register`), and 24/7 Roadside Assistance contact link.\n- **Persistent Breadcrumbs:**\n  - Structured breadcrumb hierarchy displayed below headers on all sub-routes (e.g., `Adjuster Queue > Claim #CP-8842 > Adjudication Workbench`).\n\n---\n\n### Global Design Patterns & Modals\n\n- **HIPAA PHI Access Challenge Modal:** Triggered whenever an adjuster or manager attempts to reveal bodily injury medical documentation at `/adjuster/claims/:id`. Requires biometric/re-authentication confirmation and logs an entry to `/admin/audit-log`.\n- **Responsive Drawer:** On mobile screens (< 768px), sidebar transforms into an accessible off-canvas drawer with thumb-friendly tap targets (minimum 44x44px).\n- **Auto-Save Notification Pills:** Subtle toast feedback confirming asynchronous draft saving during multi-step photo uploads.",
+  "key_features": [
+    {
+      "feature_name": "Self-Service Claim Intake & Multimedia Upload",
+      "feature_description": "Guided mobile-responsive First Notice of Loss (FNOL) flow enabling policyholders to submit incident specifics, vehicle damage photos, police reports, certified repair shop selection alongside payment method on file capture/verification for deductible collection, and bodily injury medical bills with real-time file validation."
+    },
+    {
+      "feature_name": "In-App Automated Document Extraction",
+      "feature_description": "Native background OCR and document parsing engine that ingests repair estimates, invoices, and police reports, automatically extracting metadata, line-item repair costs, vehicle VINs, and incident timestamps."
+    },
+    {
+      "feature_name": "Automated Fraud Risk Scoring Engine",
+      "feature_description": "Long-running agent built in Python using LangGraph that invokes its three tools (photo duplicate check, prior loss history, and regional labor rates), then returns the fraud risk score, risk tier, and flags. If the agent fails or encounters an error, the claim automatically falls back and routes to adjuster review."
+    },
+    {
+      "feature_name": "Straight-Through Processing (STP) Auto-Approval",
+      "feature_description": "Configurable rule engine that automatically approves qualifying low-risk, low-dollar claims (e.g., windshield or minor bumper repair under $2,000 with low fraud score), calculates the net settlement, automatically charges the policyholder's payment method on file for their policy deductible amount, and triggers direct digital payment disbursement of the net approved balance to certified partner repair shops, complete with automated payment confirmation and real-time dispatch tracking for both policyholders and repair facilities."
+    },
+    {
+      "feature_name": "Adjuster Adjudication & Comparison Workbench",
+      "feature_description": "Centralized shared queue and adjudication workspace for claims disqualified from STP or flagged for complexity/fraud. Features a shared unassigned queue with multi-dimensional filtering and sorting (urgency, loss date, estimated damage amount, fraud risk score), self-service on-demand claiming into an adjuster's active docket, concurrency locking to prevent multiple adjusters from working the same claim simultaneously with manual release/reassignment capability and automatic release of claim locks back to the shared unassigned queue at the end of each work shift if an adjuster claims a file but does not complete the review, and a split-screen workbench with side-by-side photo comparison, extracted repair estimate itemization, HIPAA bodily injury notes viewer, and one-click settlement/counter/escalation actions."
+    },
+    {
+      "feature_name": "HIPAA-Compliant PHI Vault & Operational Audit Trail",
+      "feature_description": "Enterprise-grade security infrastructure providing field-level encryption for bodily injury medical documentation, granular role-based access control, and an immutable log recording all claim access, adjuster reviews, and automated decisions."
+    }
+  ],
+  "user_personas": [
+    {
+      "name": "Alex Rivera",
+      "goals": [
+        "File auto accident claim quickly from roadside or home",
+        "Upload vehicle damage photos and estimate without confusion",
+        "Receive instant approval status and rapid payout disbursement"
+      ],
+      "age_role": "34, Commuter & Policyholder (application role: policyholder)",
+      "pain_points": [
+        "High anxiety and cognitive overload immediately following a collision",
+        "Frustration with dense insurance paperwork and opaque timelines",
+        "Uncertainty around repair coverage and out-of-pocket expenses"
+      ],
+      "preferred_device": "Mobile Smartphone (iOS/Safari)"
+    },
+    {
+      "name": "Brenda Vance",
+      "goals": [
+        "Triage and resolve 40+ daily claim files efficiently",
+        "Compare damage photos and extracted repair estimate items side-by-side",
+        "Rapidly assess fraud indicators and review bodily injury records securely"
+      ],
+      "age_role": "42, Senior Auto Claims Adjuster (application role: adjuster)",
+      "pain_points": [
+        "Manual re-keying of repair shop estimates and police reports",
+        "Toggling between disparate windows, PDF viewers, and core claims tools",
+        "Cumbersome compliance workflows when handling sensitive bodily injury records"
+      ],
+      "preferred_device": "Dual-Monitor Desktop Workstation (Chrome/macOS)"
+    },
+    {
+      "name": "Marcus Chen",
+      "goals": [
+        "Configure dynamic STP thresholds by damage severity and dollar caps",
+        "Monitor operational throughput, cycle times, and fraud score calibration",
+        "Ensure strict HIPAA compliance and comprehensive audit logs across all claims"
+      ],
+      "age_role": "48, Claims Operations Director (application role: claims_manager)",
+      "pain_points": [
+        "Inability to adjust STP rules without requiring engineering code deployments",
+        "Limited real-time visibility into claim processing bottlenecks and SLA slippage",
+        "Regulatory exposure and compliance vulnerability during audit reviews"
+      ],
+      "preferred_device": "Desktop & Laptop Dashboard (Chrome/macOS)"
+    }
+  ],
+  "user_stories": [
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Guided First Notice of Loss (FNOL) Submission",
+      "user_story": {
+        "as_a": "policyholder",
+        "i_want": "to submit accident date, location, involved vehicle details, and incident description through a guided intake flow",
+        "so_that": "my insurance claim is initiated without lengthy phone calls"
+      },
+      "key_feature": "Self-Service Claim Intake & Multimedia Upload",
+      "acceptance_criteria": [
+        "Only policyholder can access /claims/new to create an initial loss report.",
+        "Unauthenticated users are redirected to /login when accessing /claims/new.",
+        "The form requires incident date/time, location coordinates or street address, policy vehicle selector, and incident narrative before progressing to document upload.",
+        "Entering an incident date prior to policy inception or after policy cancellation displays an error banner and halts progression.",
+        "Submitting valid incident details generates a unique claim tracking ID and saves the claim draft in the claimant dashboard at /dashboard.",
+        "The data model stores parameters and the application uses it as described in this story.",
+        "The data model stores subscribing and the application uses it as described in this story.",
+        "The data model stores profile completed and the application uses it as described in this story.",
+        "The data model stores vehicle make model year and the application uses it as described in this story.",
+        "The data model stores effective date and the application uses it as described in this story.",
+        "The data model stores expiration date and the application uses it as described in this story.",
+        "The data model stores assessment details json and the application uses it as described in this story."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Multimedia Damage Photo and Document Upload",
+      "user_story": {
+        "as_a": "policyholder",
+        "i_want": "to upload vehicle damage photos, police reports, and repair estimates with instant file validation",
+        "so_that": "adjusters and the auto-approval engine have required evidence to assess my claim"
+      },
+      "key_feature": "Self-Service Claim Intake & Multimedia Upload",
+      "acceptance_criteria": [
+        "Only policyholder can access /claims/new/documents for claim evidence submission.",
+        "The app provides an upload UI for claim documentation data, accepting JPG, PNG, and PDF formats, and visibly confirms a successful import.",
+        "Uploaded damage photos must meet minimum resolution requirements (1024x768) and maximum file size (25MB per file), showing a descriptive progress bar and thumbnail preview upon upload.",
+        "Submitting an unsupported file type or corrupt document produces an explicit error message: 'File format not supported. Please upload JPG, PNG, or PDF files.'",
+        "Successful upload associates files with the active claim ID and routes the policyholder to the review summary at /claims/:id/status.",
+        "The data model stores target type and the application uses it as described in this story.",
+        "The data model stores notifiable type and the application uses it as described in this story.",
+        "The data model stores group type and the application uses it as described in this story.",
+        "The data model stores notifier type and the application uses it as described in this story.",
+        "The data model stores allowed claim types and the application uses it as described in this story.",
+        "The data model stores optional targets and the application uses it as described in this story.",
+        "The data model stores file url and the application uses it as described in this story."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Policyholder Account Registration and Verification",
+      "user_story": {
+        "as_a": "guest",
+        "i_want": "to register an account using my active auto policy number and verify my identity with two-factor authentication",
+        "so_that": "I can securely manage and track my insurance claims online"
+      },
+      "key_feature": "Self-Service Claim Intake & Multimedia Upload",
+      "acceptance_criteria": [
+        "Guest users can access /register and /login without an existing session.",
+        "Registering requires full legal name, active policy number, policyholder date of birth, email address, and a password with at least 8 characters.",
+        "Attempting registration with an invalid or non-existent policy number displays an error: 'Policy number not found in active records.'",
+        "System dispatches a 6-digit one-time passcode (OTP) to the registered email/SMS; entering the valid OTP completes verification and redirects the user to /dashboard.",
+        "Unauthenticated users attempting to access /dashboard are redirected to /login.",
+        "The data model stores last name and the application uses it as described in this story.",
+        "The data model stores city and the application uses it as described in this story.",
+        "The data model stores contact email and the application uses it as described in this story.",
+        "The data model stores state and the application uses it as described in this story."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Automated OCR Document Parsing and Data Extraction",
+      "user_story": {
+        "as_a": "system",
+        "i_want": "to parse uploaded repair estimates, invoices, and police reports using background OCR",
+        "so_that": "structured repair line items, VINs, and costs are automatically extracted for adjudication"
+      },
+      "key_feature": "In-App Automated Document Extraction",
+      "acceptance_criteria": [
+        "Only system processes and background workers can trigger document extraction pipelines upon document upload.",
+        "The app provides an upload UI for repair estimate and bill parsing data, accepting PDF and image formats, and visibly confirms a successful import.",
+        "The parsing engine extracts vehicle VIN, shop name, repair line items (parts, labor hours, paint costs), sales tax, and total repair estimate amount matching standard collision estimate schemas.",
+        "Extracted VIN is automatically cross-referenced against the policyholder's vehicle registration; mismatches generate a 'VIN Mismatch' flag with confidence scoring.",
+        "Parsing failures due to illegible or low-resolution scans trigger an extraction warning flag on the claim record and queue the document for manual adjuster transcription.",
+        "The data model stores max claim amount and the application uses it as described in this story."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Adjuster Line-Item Estimate Correction and Verification",
+      "user_story": {
+        "as_a": "adjuster",
+        "i_want": "to review and correct OCR-extracted repair line items against the original estimate PDF",
+        "so_that": "final claim settlement calculations are strictly accurate"
+      },
+      "key_feature": "In-App Automated Document Extraction",
+      "acceptance_criteria": [
+        "Only adjuster can access /adjuster/claims/:id to edit or verify extracted estimate data.",
+        "Unauthenticated users are redirected to /login when accessing /adjuster/claims/:id.",
+        "Workbench displays the original document in an interactive zoomable pane adjacent to editable extracted line-item fields (part description, OEM vs aftermarket flag, part cost, labor hours).",
+        "Adjuster edits recalculate the subtotal, labor total, tax, and overall claim total in real time before saving.",
+        "Every manual override of an OCR-extracted field is recorded in the operational audit log with previous value, updated value, adjuster ID, and timestamp.",
+        "The data model stores payment method and the application uses it as described in this story."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Adjuster Fraud Indicator Drill-Down",
+      "user_story": {
+        "as_a": "adjuster",
+        "i_want": "to inspect flagged fraud indicators and anomaly explanations on a claim",
+        "so_that": "I can determine whether special investigative referral (SIU) is warranted"
+      },
+      "key_feature": "Automated Fraud Risk Scoring Engine",
+      "acceptance_criteria": [
+        "Only adjuster and claims_manager can access fraud indicator breakdowns at /adjuster/claims/:id.",
+        "Unauthenticated users are redirected to /login when attempting to inspect claim fraud telemetry.",
+        "Risk score breakdown highlights specific contributing factors including photo duplicate matches, policy age anomalies, and labor rate benchmark variances.",
+        "Adjuster can flag the claim as 'Referred to SIU' with mandatory narrative rationale, freezing straight-through payouts and notifying the fraud unit.",
+        "Adjuster can dismiss non-fraudulent false alarms by providing a justification note, which updates the claim's operational status to 'Risk Cleared'."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Claims Operations Manager STP Rule and Threshold Configuration",
+      "user_story": {
+        "as_a": "claims_manager",
+        "i_want": "to configure STP dollar limits, eligible damage categories, and fraud score tolerance cutoffs",
+        "so_that": "operational auto-approval rates align with organizational risk appetite"
+      },
+      "key_feature": "Straight-Through Processing (STP) Auto-Approval",
+      "acceptance_criteria": [
+        "Only claims_manager can access and modify STP policy rules at /admin/stp-rules.",
+        "Unauthenticated users or users with policyholder/adjuster roles are redirected to /login or denied access with a 403 Forbidden status when accessing /admin/stp-rules.",
+        "Form allows setting maximum STP payout caps globally and per damage category (e.g., Glass/Windshield, Minor Bumper, Paint Scratch), enforcing a system maximum cap of $5,000.",
+        "Manager can set the maximum allowable fraud risk score threshold (default 29) for automated decisioning.",
+        "Saving updated STP rules requires re-authentication, immediately updates the active decision engine, and writes an entry into the immutable audit trail."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Claims Operations Performance and Cycle Time Analytics",
+      "user_story": {
+        "as_a": "claims_manager",
+        "i_want": "to monitor real-time dashboards tracking STP approval percentages, average cycle times, and adjuster caseloads",
+        "so_that": "I can eliminate operational bottlenecks"
+      },
+      "key_feature": "Adjuster Adjudication & Comparison Workbench",
+      "acceptance_criteria": [
+        "Only claims_manager can access operations analytics and reporting dashboards at /admin/analytics.",
+        "Unauthenticated users are redirected to /login when accessing /admin/analytics.",
+        "Dashboard displays key metrics: STP rate percentage, mean time to first touch (MTFT), average claim resolution cycle time, and pending queue backlog by tier.",
+        "Manager can filter metrics by date range, adjuster team, loss category (collision, comprehensive, glass), and severity.",
+        "Report data can be exported to CSV format with columns: claim_id, incident_date, filing_date, resolution_date, decision_type, payout_amount, and assigned_adjuster."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "HIPAA-Gated Bodily Injury Medical Record Access",
+      "user_story": {
+        "as_a": "adjuster",
+        "i_want": "to unlock protected health information (PHI) medical documentation only after explicit purpose verification",
+        "so_that": "bodily injury claim reviews maintain strict HIPAA compliance"
+      },
+      "key_feature": "HIPAA-Compliant PHI Vault & Operational Audit Trail",
+      "acceptance_criteria": [
+        "Only adjuster with verified bodily injury certification can view medical records at /adjuster/claims/:id.",
+        "Unauthenticated users are redirected to /login when accessing medical documentation paths.",
+        "Medical records and physician bills are encrypted at rest with AES-256 and masked by default in the workbench view.",
+        "Unmasking PHI records requires the adjuster to click 'Access PHI' and submit a mandatory justification code; session auto-locks after 15 minutes of inactivity.",
+        "Every PHI access event (timestamp, adjuster ID, claim ID, justification code, IP address) is immediately written to the HIPAA compliance vault audit log.",
+        "The data model stores phi accessed and the application uses it as described in this story.",
+        "The data model stores postal code and the application uses it as described in this story."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "HIPAA Audit Trail and Security Event Log Viewer",
+      "user_story": {
+        "as_a": "claims_manager",
+        "i_want": "to search and review tamper-evident audit logs of all claim access, adjuster reviews, and automated decisions",
+        "so_that": "regulatory compliance and audit readiness are ensured"
+      },
+      "key_feature": "HIPAA-Compliant PHI Vault & Operational Audit Trail",
+      "acceptance_criteria": [
+        "Only claims_manager can access the compliance audit trail viewer at /admin/audit-log.",
+        "Unauthenticated users and unauthorized roles (policyholder, adjuster) are redirected to /login or denied access.",
+        "Audit log records all system events: login attempts, PHI unlocks, claim creations, STP auto-approvals, adjuster overrides, and policy rule modifications.",
+        "Manager can search and filter audit logs by user ID, claim ID, event category, date range, and severity level.",
+        "Audit log entries are read-only and cryptographically hashed; attempting to alter or delete log entries is blocked by system-level integrity constraints."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Automated Fraud Risk Scoring and Anomaly Detection",
+      "user_story": {
+        "as_a": "system",
+        "i_want": "to analyze newly submitted claims against duplicate submission records, damage consistency heuristics, and metadata anomaly checks",
+        "so_that": "high-risk claims are flagged prior to auto-approval"
+      },
+      "key_feature": "Automated Fraud Risk Scoring Engine",
+      "acceptance_criteria": [
+        "Only system background worker triggers the fraud risk scoring engine when a claim intake is finalized at /claims/new.",
+        "The Automated Fraud Risk Scoring Engine is built as a long-running agent in Python using LangGraph.",
+        "The Python LangGraph agent executes its three tools: photo duplicate check (query_perceptual_hash_database), prior loss history (query_prior_loss_history), and regional labor rates (get_regional_labor_rate_benchmarks), then returns the fraud score, risk tier, and explainability flags.",
+        "System compares photo EXIF metadata (timestamp, geolocation) against claimant-reported incident time and location; discrepancies greater than 50 miles or 48 hours raise the risk score, and image perceptual hashing against historical claim databases flags duplicate or pre-existing damage photos.",
+        "An aggregate fraud risk score between 0 and 100 is computed, categorizing the claim into Low (0-29), Medium (30-69), or High (70-100) risk tier, and claims with a fraud risk score >= 30 are automatically disqualified from straight-through auto-approval and routed to the manual adjuster queue.",
+        "If the agent fails or encounters an execution error, the claim automatically routes to manual adjuster review.",
+        "The data model stores max fraud score and the application uses it as described in this story."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Adjuster Triage Queue and Split-Screen Damage Inspection",
+      "user_story": {
+        "as_a": "adjuster",
+        "i_want": "to claim unassigned files from the centralized shared queue into my active docket and inspect damage photos alongside repair estimates in a split-screen workbench",
+        "so_that": "I can adjudicate complex and STP-disqualified claims efficiently without collision with peer adjusters"
+      },
+      "key_feature": "Adjuster Adjudication & Comparison Workbench",
+      "acceptance_criteria": [
+        "Only adjuster and claims_manager can access the shared queue at /adjuster/claims and claim workbench at /adjuster/claims/:id; unauthenticated users are redirected to /login.",
+        "The shared unassigned queue at /adjuster/claims displays claims disqualified from STP or flagged for manual review, with filtering and sorting by urgency, loss date, estimated damage amount, and fraud risk score.",
+        "Adjusters can pull an unassigned claim into their personal working docket using a single-click 'Claim File' action, applying a real-time concurrency lock displaying the holding adjuster's name to prevent peer collisions.",
+        "When an adjuster claims a file from the shared queue but does not complete the review before the end of their shift, the system automatically clears the concurrency lock at the end of the work shift and returns the claim to the unassigned shared queue.",
+        "Adjusters can manually release a claimed file back into the unassigned shared queue with handoff notes, and claims managers can unlock or reassign files.",
+        "The claim workbench at /adjuster/claims/:id provides a synchronized split-screen interface displaying zoomable damage photos adjacent to OCR-extracted line items and police reports.",
+        "The data model stores mime type and the application uses it as described in this story."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Certified Partner Repair Shop Selection",
+      "user_story": {
+        "as_a": "policyholder",
+        "i_want": "to search, select, or confirm an in-network certified partner auto repair shop during claim intake",
+        "so_that": "approved claim settlement payouts can be disbursed directly to the repair shop for rapid vehicle servicing"
+      },
+      "key_feature": "Self-Service Claim Intake & Multimedia Upload",
+      "acceptance_criteria": [
+        "Only policyholder can access /claims/new/repair-shop during claim intake.",
+        "Unauthenticated users are redirected to /login when navigating to /claims/new/repair-shop.",
+        "The repair shop selector displays nearby certified partner facilities with certification badges, distance from incident, user ratings, and direct electronic disbursement capability.",
+        "Policyholder can select an in-network repair shop or confirm their preferred certified partner facility, with an option to defer or modify shop selection at /claims/:id/approved.",
+        "Policyholder confirms or enters their payment method on file (credit/debit card or bank account) and authorizes ClaimPilot to automatically charge the policy deductible amount upon claim approval prior to shop disbursement.",
+        "Confirming a certified partner shop saves the repair shop ID, electronic routing profile, and notification preferences to the claim record and advances the policyholder to review and submit.",
+        "The data model stores repair shop id and the application uses it as described in this story.",
+        "The data model stores disbursement destination and the application uses it as described in this story."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Straight-Through Processing (STP) Auto-Approval",
+      "user_story": {
+        "as_a": "policyholder",
+        "i_want": "my qualified low-risk collision claim to be automatically approved and settlement disbursed directly to my selected certified repair shop",
+        "so_that": "my vehicle repairs can begin immediately without waiting for manual checks or out-of-pocket reimbursement lag"
+      },
+      "key_feature": "Straight-Through Processing (STP) Auto-Approval",
+      "acceptance_criteria": [
+        "Only policyholder can view their auto-approval settlement confirmation at /claims/:id/approved.",
+        "Unauthenticated users are redirected to /login when navigating to /claims/:id/approved.",
+        "A claim is automatically approved when total repair amount is below the manager-configured threshold (e.g., <= $2,000), fraud risk score is Low (< 30), policy coverage is active, and no bodily injury is claimed.",
+        "Upon auto-approval, ClaimPilot immediately charges the policyholder's payment method on file for the applicable policy deductible amount, then triggers automated electronic direct deposit disbursement of the net approved settlement (repair estimate less deductible) to the selected certified partner repair shop, setting claim status to 'Approved - Auto STP'.",
+        "If deductible payment charge fails, system prompts policyholder to update payment method with an alert and holds shop disbursement until successfully charged.",
+        "The confirmation screen at /claims/:id/approved confirms the successful deductible charge to the payment method on file alongside the direct shop payout reference ID.",
+        "Claims exceeding threshold or failing fraud/coverage criteria transition to 'Under Review' and route to /claims/:id/status with estimated adjuster review SLA.",
+        "The data model stores deductible applied and the application uses it as described in this story."
+      ]
+    },
+    {
+      "phase": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench",
+      "title": "Adjuster Settlement Adjudication and Decision Dispatch",
+      "user_story": {
+        "as_a": "adjuster",
+        "i_want": "to approve, adjust, counter-offer, or deny a claim with direct settlement disbursement to certified repair shops",
+        "so_that": "claim settlements are finalized with flexible payout routing in compliance with policy terms"
+      },
+      "key_feature": "Adjuster Adjudication & Comparison Workbench",
+      "acceptance_criteria": [
+        "Only adjuster can submit settlement decisions on assigned claims at /adjuster/claims/:id.",
+        "Unauthenticated users are redirected to /login when accessing /adjuster/claims/:id.",
+        "Adjudication interface allows entering agreed labor rates, part allowance deductions, deductible adjustments, net payout calculation, and designating direct disbursement to the certified repair shop.",
+        "When direct shop payment is selected, the workbench validates the certified partner shop's direct deposit credentials and generates a direct disbursement payment reference ID.",
+        "Denying or reducing a claim requires selecting a standard policy reason code and entering an adjuster narrative explanation.",
+        "Finalizing adjuster approval triggers automated deductible deduction charged to the policyholder's payment method on file and issues direct payment disbursement of the net settlement balance to the certified repair shop with real-time notifications to both parties.",
+        "All adjustments, decision notes, repair shop disbursement routing, and payment reference numbers are written immutably to the claim record and audit database."
+      ]
+    }
+  ],
+  "user_flows": [
+    {
+      "steps": [
+        "[Policyholder] Navigate to /dashboard and select 'File New Claim'",
+        "[Policyholder] Input incident date, location, vehicle information, and description at /claims/new",
+        "[Policyholder] Upload vehicle damage photos and auto body repair estimate at /claims/new/documents",
+        "[Policyholder] Select or confirm a certified partner auto repair shop for direct settlement disbursement at /claims/new/repair-shop",
+        "[Policyholder] Review claim summary and submit to /claims/:id/status",
+        "[Policyholder] System executes in-app document parsing, fraud scoring, and STP validation",
+        "[Policyholder] View instant auto-approval confirmation and direct repair shop payment dispatch status at /claims/:id/approved"
+      ],
+      "flow_name": "Customer Claim Submission and Straight-Through Auto-Approval",
+      "primary_role": "policyholder",
+      "auth_required": true
+    },
+    {
+      "steps": [
+        "[Claims Adjuster] Authenticate and navigate to queue dashboard at /adjuster/claims",
+        "[Claims Adjuster] Select high-value claim flagged for manual review or elevated fraud score",
+        "[Claims Adjuster] Inspect side-by-side vehicle damage photos and extracted repair line items at /adjuster/claims/:id",
+        "[Claims Adjuster] Complete HIPAA verification prompt to view bodily injury medical records",
+        "[Claims Adjuster] Adjust settlement amounts, add adjudication notes, and approve claim payment",
+        "[Claims Adjuster] Finalize decision, dispatch settlement notice to claimant, and verify audit record"
+      ],
+      "flow_name": "Adjuster Manual Review and Claim Adjudication",
+      "primary_role": "adjuster",
+      "auth_required": true
+    },
+    {
+      "steps": [
+        "[Claims Operations Manager] Log in and navigate to operational settings at /admin/stp-rules",
+        "[Claims Operations Manager] Configure auto-approval dollar thresholds by damage category and tune fraud score cutoffs",
+        "[Claims Operations Manager] Review real-time STP adoption rates, claim cycle times, and adjuster workload at /admin/analytics",
+        "[Claims Operations Manager] Save policy configuration changes and verify update in immutable system audit log at /admin/audit-log"
+      ],
+      "flow_name": "Claims Manager STP Rules and Threshold Configuration",
+      "primary_role": "claims_manager",
+      "auth_required": true
+    },
+    {
+      "steps": [
+        "[Policyholder] Navigate to /register or /login",
+        "[Policyholder] Enter policy number, personal identification, and account credentials",
+        "[Policyholder] Complete multi-factor verification code confirmation",
+        "[Policyholder] Redirect to claimant account overview at /dashboard"
+      ],
+      "flow_name": "Policyholder Account Registration and Sign-In",
+      "primary_role": "policyholder",
+      "auth_required": false
+    }
+  ],
+  "target_audience": [
+    {
+      "name": "Policyholder",
+      "pain_points": [
+        "Confusing claim paperwork and lack of clarity on required documentation",
+        "Long wait times for adjuster assignment and damage inspection",
+        "No visibility into claim review progress or settlement timelines"
+      ],
+      "demographics": "Vehicle owners and insured drivers involved in auto accidents or property damage incidents.",
+      "needs_and_goals": [
+        "File claims quickly from mobile or desktop without lengthy phone calls",
+        "Upload damage photos and repair estimates with clear submission status",
+        "Receive transparent updates and rapid claim reimbursement"
+      ]
+    },
+    {
+      "name": "Claims Adjuster",
+      "pain_points": [
+        "Repetitive manual data entry from physical scans and PDFs",
+        "Difficulty spotting subtle damage inconsistencies and duplicate claim submissions",
+        "Strict compliance overhead when handling protected bodily injury records"
+      ],
+      "demographics": "Licensed property and casualty (P&C) insurance claims professionals and investigators.",
+      "needs_and_goals": [
+        "Rapidly triage incoming claims and prioritize high-severity or high-risk incidents",
+        "Inspect photos, extracted estimate line items, and police reports side-by-side",
+        "Verify coverage, determine liability, and issue claim decisions efficiently"
+      ]
+    },
+    {
+      "name": "Claims Operations Manager",
+      "pain_points": [
+        "Inflexible legacy core claim systems requiring code changes to adjust thresholds",
+        "Lack of real-time visibility into operational bottlenecks and SLA breaches",
+        "Risk of regulatory penalties from unmonitored handling of PHI"
+      ],
+      "demographics": "Insurance operations executives and claims department supervisors overseeing claim quality and throughput.",
+      "needs_and_goals": [
+        "Configure automated STP rules, dollar limits, and fraud sensitivity thresholds",
+        "Monitor team capacity, claim cycle times, and payout accuracy in real time",
+        "Maintain airtight regulatory compliance, HIPAA adherence, and audit readiness"
+      ]
+    }
+  ],
+  "user_journeys": [
+    {
+      "steps": [
+        {
+          "actor": "Policyholder",
+          "description": "Navigates to /dashboard and selects 'File New Claim'."
+        },
+        {
+          "actor": "Policyholder",
+          "description": "Inputs collision date, location, other vehicle details, and incident description at /claims/new."
+        },
+        {
+          "actor": "Policyholder",
+          "description": "Uploads rear bumper damage photos and auto body repair estimate PDF at /claims/new/documents."
+        },
+        {
+          "actor": "Policyholder",
+          "description": "Reviews structured summary, verifies details, and submits claim to /claims/:id/status."
+        },
+        {
+          "actor": "Policyholder",
+          "description": "Views real-time processing indicator while in-app OCR extraction, fraud scoring, and STP validation execute."
+        },
+        {
+          "actor": "Policyholder",
+          "description": "Receives instant auto-approval notification at /claims/:id/approved with itemized settlement breakdown and payout disbursement timeline."
+        }
+      ],
+      "context": "Filing a First Notice of Loss (FNOL) for minor bumper damage and obtaining straight-through payout.",
+      "trigger": "Alex experiences a minor rear-end bumper collision during morning rush hour and holds a repair estimate under $2,000."
+    },
+    {
+      "steps": [
+        {
+          "actor": "Claims Adjuster",
+          "description": "Logs in and views prioritized claims workbench queue at /adjuster/claims filtered by 'Requires Review'."
+        },
+        {
+          "actor": "Claims Adjuster",
+          "description": "Selects flagged claim #CP-8842 and opens split-screen workbench at /adjuster/claims/:id."
+        },
+        {
+          "actor": "Claims Adjuster",
+          "description": "Inspects vehicle damage photos alongside OCR-extracted repair estimate line items side-by-side."
+        },
+        {
+          "actor": "Claims Adjuster",
+          "description": "Reviews automated fraud risk score breakdown and flagged damage anomaly explanations."
+        },
+        {
+          "actor": "Claims Adjuster",
+          "description": "Completes HIPAA verification credential challenge to view protected bodily injury medical records in the PHI vault."
+        },
+        {
+          "actor": "Claims Adjuster",
+          "description": "Applies estimate line-item adjustments, adds adjudication rationales, and issues approved settlement notice with recorded audit trail."
+        }
+      ],
+      "context": "Investigating an escalated auto claim with high damage estimate discrepancy and bodily injury records.",
+      "trigger": "A claim exceeds STP dollar thresholds and triggers an elevated fraud risk flag due to damage inconsistency."
+    },
+    {
+      "steps": [
+        {
+          "actor": "Claims Operations Manager",
+          "description": "Logs in and navigates to operational performance dashboard at /admin/analytics."
+        },
+        {
+          "actor": "Claims Operations Manager",
+          "description": "Analyzes STP auto-approval rates, average claim cycle times, and fraud false-positive ratios across damage categories."
+        },
+        {
+          "actor": "Claims Operations Manager",
+          "description": "Navigates to /admin/stp-rules to adjust auto-approval dollar thresholds for minor bumper damage from $1,500 to $2,000."
+        },
+        {
+          "actor": "Claims Operations Manager",
+          "description": "Saves policy configuration updates and verifies the automated change entry at /admin/audit-log confirming role identity, timestamp, and rule parameters."
+        }
+      ],
+      "context": "Tuning straight-through auto-approval rules and auditing operational compliance.",
+      "trigger": "Marcus observes increased minor claim queue backlog and seeks to safely expand STP volume."
+    }
+  ],
+  "phasing": [
+    {
+      "features": [
+        "Self-Service Claim Intake & Multimedia Upload",
+        "In-App Automated Document Extraction",
+        "Automated Fraud Risk Scoring Engine",
+        "Straight-Through Processing (STP) Auto-Approval",
+        "Adjuster Adjudication & Comparison Workbench",
+        "HIPAA-Compliant PHI Vault & Operational Audit Trail"
+      ],
+      "rationale": "Delivers end-to-end auto claim intake, document parsing, fraud scoring, straight-through auto-approval under configured limits, adjuster adjudication workbench, and HIPAA-compliant audit logging for a fully demonstrable and launchable product.",
+      "phase_name": "Phase 1 (MVP): Core FNOL, STP & Adjudication Workbench"
+    }
+  ],
+  "mermaid_erd_diagram": "erDiagram\nUser {\n  INT id\n  TIMESTAMP created_at\n  TIMESTAMP updated_at\n}\nOrganization {\n  INT id\n  TIMESTAMP created_at\n  TIMESTAMP updated_at\n}\nRole {\n  INT id\n  TIMESTAMP created_at\n  TIMESTAMP updated_at\n}\nUsersRole {\n  INT id\n  TIMESTAMP created_at\n  TIMESTAMP updated_at\n}\nNotification {\n  INT id\n  TIMESTAMP created_at\n  TIMESTAMP updated_at\n}\nStpPolicyRule {\n  INT organization_id\n  INT user_id\n  VARCHAR rule_name\n  DECIMAL max_claim_amount\n  INT max_fraud_score\n  JSON allowed_claim_types\n  BOOLEAN is_active\n}\nSubscription {\n  INT id\n  TIMESTAMP created_at\n  TIMESTAMP updated_at\n}\nInsurancePolicy {\n  INT organization_id\n  INT user_id\n  VARCHAR policy_number\n  VARCHAR vehicle_vin\n  VARCHAR vehicle_make_model_year\n  DECIMAL coverage_limit\n  DECIMAL deductible\n  VARCHAR status\n  DATE effective_date\n  DATE expiration_date\n}\nClaim {\n  INT organization_id\n  INT insurance_policy_id\n  INT user_id\n  VARCHAR claim_number\n  DATE incident_date\n  VARCHAR incident_location\n  TEXT incident_description\n  VARCHAR claim_type\n  VARCHAR status\n  DECIMAL total_claimed_amount\n  DECIMAL approved_settlement_amount\n  BOOLEAN stp_eligible\n  VARCHAR assigned_adjuster_email\n  INT repair_shop_id\n}\nFraudAssessment {\n  INT organization_id\n  INT claim_id\n  INT fraud_score\n  VARCHAR risk_tier\n  JSON anomaly_flags\n  JSON assessment_details_json\n  TIMESTAMP evaluated_at\n}\nClaimDocument {\n  INT organization_id\n  INT claim_id\n  VARCHAR document_type\n  VARCHAR file_url\n  INT file_size\n  VARCHAR mime_type\n  BOOLEAN is_phi\n  VARCHAR extraction_status\n  TIMESTAMP uploaded_at\n}\nAuditLog {\n  INT organization_id\n  INT claim_id\n  INT user_id\n  VARCHAR action\n  BOOLEAN phi_accessed\n  VARCHAR ip_address\n  TIMESTAMP timestamp\n  JSON metadata_json\n}\nSettlement {\n  INT organization_id\n  INT claim_id\n  DECIMAL approved_amount\n  DECIMAL deductible_applied\n  DECIMAL net_payout\n  VARCHAR payment_method\n  VARCHAR payment_status\n  TIMESTAMP processed_at\n  INT repair_shop_id\n  VARCHAR disbursement_type\n  VARCHAR disbursement_reference\n}\nDocumentExtraction {\n  INT organization_id\n  INT claim_document_id\n  JSON extracted_data_json\n  VARCHAR extracted_vin\n  DECIMAL extracted_estimate_total\n  FLOAT confidence_score\n  TIMESTAMP parsed_at\n}\nRepairShop {\n  INT organization_id\n  VARCHAR name\n  VARCHAR certification_number\n  VARCHAR certification_status\n  VARCHAR contact_name\n  VARCHAR contact_email\n  VARCHAR phone_number\n  VARCHAR street_address\n  VARCHAR city\n  VARCHAR state\n  VARCHAR postal_code\n  VARCHAR payout_account_token\n}\nOrganization }o--o{ User : \"M:N\"\nUser ||--o{ UsersRole : \"1:N\"\nOrganization ||--o{ UsersRole : \"1:N\"\nRole ||--o{ UsersRole : \"1:N\"\nClaim ||--o{ Notification : \"1:N\"\nUser ||--o{ Notification : \"1:N\"\nOrganization ||--o{ StpPolicyRule : \"1:N\"\nUser ||--o{ StpPolicyRule : \"1:N\"\nUser ||--o{ Subscription : \"1:N\"\nOrganization ||--o{ InsurancePolicy : \"1:N\"\nUser ||--o{ InsurancePolicy : \"1:N\"\nInsurancePolicy ||--o{ Claim : \"1:N\"\nOrganization ||--o{ Claim : \"1:N\"\nUser ||--o{ Claim : \"1:N\"\nClaim ||--o{ ClaimDocument : \"1:N\"\nClaim ||--o{ FraudAssessment : \"1:N\"\nClaim ||--o{ Settlement : \"1:N\"\nClaim ||--o{ AuditLog : \"1:N\"\nRepairShop ||--o{ Claim : \"1:N\"\nOrganization ||--o{ FraudAssessment : \"1:N\"\nOrganization ||--o{ ClaimDocument : \"1:N\"\nClaimDocument ||--o{ DocumentExtraction : \"1:N\"\nOrganization ||--o{ AuditLog : \"1:N\"\nUser ||--o{ AuditLog : \"1:N\"\nOrganization ||--o{ Settlement : \"1:N\"\nRepairShop ||--o{ Settlement : \"1:N\"\nOrganization ||--o{ DocumentExtraction : \"1:N\"\nOrganization ||--o{ RepairShop : \"1:N\"",
+  "schema": [
+    {
+      "model": "User",
+      "table": "users",
+      "provided_by": "rhino_project_core",
+      "rhino_owner": "organization"
+    },
+    {
+      "model": "Organization",
+      "table": "organizations",
+      "provided_by": "rhino_project_organizations",
+      "rhino_owner": "organization",
+      "associations": [
+        {
+          "name": "users",
+          "type": "has_and_belongs_to_many"
+        }
+      ]
+    },
+    {
+      "model": "Role",
+      "table": "roles",
+      "provided_by": "rhino_project_organizations",
+      "rhino_owner": "organization"
+    },
+    {
+      "model": "UsersRole",
+      "table": "users_roles",
+      "provided_by": "rhino_project_organizations",
+      "rhino_owner": "organization",
+      "associations": [
+        {
+          "name": "user",
+          "type": "belongs_to"
+        },
+        {
+          "name": "organization",
+          "type": "belongs_to"
+        },
+        {
+          "name": "role",
+          "type": "belongs_to"
+        }
+      ]
+    },
+    {
+      "model": "Notification",
+      "table": "notifications",
+      "provided_by": "rhino_project_notifications",
+      "rhino_owner": "organization",
+      "associations": [
+        {
+          "name": "claim",
+          "type": "belongs_to"
+        },
+        {
+          "name": "user",
+          "type": "belongs_to"
+        }
+      ]
+    },
+    {
+      "model": "StpPolicyRule",
+      "table": "stp_policy_rules",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "references"
+        },
+        {
+          "name": "user_id",
+          "type": "references"
+        },
+        {
+          "name": "rule_name",
+          "type": "string"
+        },
+        {
+          "name": "max_claim_amount",
+          "type": "decimal"
+        },
+        {
+          "name": "max_fraud_score",
+          "type": "integer"
+        },
+        {
+          "name": "allowed_claim_types",
+          "type": "json"
+        },
+        {
+          "name": "is_active",
+          "type": "boolean"
+        }
+      ],
+      "rhino_owner": "organization",
+      "validations": [
+        "presence: true"
+      ],
+      "associations": [
+        {
+          "name": "organization",
+          "type": "belongs_to"
+        },
+        {
+          "name": "user",
+          "type": "belongs_to"
+        }
+      ],
+      "rails_model_generation_command_line": "rails generate model StpPolicyRule organization:references user:references rule_name:string max_claim_amount:decimal max_fraud_score:integer allowed_claim_types:json is_active:boolean"
+    },
+    {
+      "model": "Subscription",
+      "table": "subscriptions",
+      "provided_by": "rhino_project_notifications",
+      "rhino_owner": "organization",
+      "associations": [
+        {
+          "name": "user",
+          "type": "belongs_to"
+        }
+      ]
+    },
+    {
+      "model": "InsurancePolicy",
+      "table": "insurance_policies",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "references"
+        },
+        {
+          "name": "user_id",
+          "type": "references"
+        },
+        {
+          "name": "policy_number",
+          "type": "string"
+        },
+        {
+          "name": "vehicle_vin",
+          "type": "string"
+        },
+        {
+          "name": "vehicle_make_model_year",
+          "type": "string"
+        },
+        {
+          "name": "coverage_limit",
+          "type": "decimal"
+        },
+        {
+          "name": "deductible",
+          "type": "decimal"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "effective_date",
+          "type": "date"
+        },
+        {
+          "name": "expiration_date",
+          "type": "date"
+        }
+      ],
+      "rhino_owner": "organization",
+      "validations": [
+        "presence: true"
+      ],
+      "associations": [
+        {
+          "name": "organization",
+          "type": "belongs_to"
+        },
+        {
+          "name": "user",
+          "type": "belongs_to"
+        },
+        {
+          "name": "claims",
+          "type": "has_many"
+        }
+      ]
+    },
+    {
+      "model": "Claim",
+      "table": "claims",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "references"
+        },
+        {
+          "name": "insurance_policy_id",
+          "type": "references"
+        },
+        {
+          "name": "user_id",
+          "type": "references"
+        },
+        {
+          "name": "claim_number",
+          "type": "string"
+        },
+        {
+          "name": "incident_date",
+          "type": "date"
+        },
+        {
+          "name": "incident_location",
+          "type": "string"
+        },
+        {
+          "name": "incident_description",
+          "type": "text"
+        },
+        {
+          "name": "claim_type",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "total_claimed_amount",
+          "type": "decimal"
+        },
+        {
+          "name": "approved_settlement_amount",
+          "type": "decimal"
+        },
+        {
+          "name": "stp_eligible",
+          "type": "boolean"
+        },
+        {
+          "name": "assigned_adjuster_email",
+          "type": "string"
+        },
+        {
+          "name": "repair_shop_id",
+          "type": "references"
+        }
+      ],
+      "rhino_owner": "organization",
+      "validations": [
+        "presence: true"
+      ],
+      "associations": [
+        {
+          "name": "organization",
+          "type": "belongs_to"
+        },
+        {
+          "name": "insurance_policy",
+          "type": "belongs_to"
+        },
+        {
+          "name": "user",
+          "type": "belongs_to"
+        },
+        {
+          "name": "claim_documents",
+          "type": "has_many"
+        },
+        {
+          "name": "fraud_assessments",
+          "type": "has_many"
+        },
+        {
+          "name": "settlements",
+          "type": "has_many"
+        },
+        {
+          "name": "audit_logs",
+          "type": "has_many"
+        },
+        {
+          "name": "repair_shop",
+          "type": "belongs_to"
+        }
+      ]
+    },
+    {
+      "model": "FraudAssessment",
+      "table": "fraud_assessments",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "references"
+        },
+        {
+          "name": "claim_id",
+          "type": "references"
+        },
+        {
+          "name": "fraud_score",
+          "type": "integer"
+        },
+        {
+          "name": "risk_tier",
+          "type": "string"
+        },
+        {
+          "name": "anomaly_flags",
+          "type": "json"
+        },
+        {
+          "name": "assessment_details_json",
+          "type": "json"
+        },
+        {
+          "name": "evaluated_at",
+          "type": "datetime"
+        }
+      ],
+      "rhino_owner": "organization",
+      "validations": [
+        "presence: true"
+      ],
+      "associations": [
+        {
+          "name": "organization",
+          "type": "belongs_to"
+        },
+        {
+          "name": "claim",
+          "type": "belongs_to"
+        }
+      ],
+      "rails_model_generation_command_line": "rails generate model FraudAssessment organization:references claim:references fraud_score:integer risk_tier:string anomaly_flags:json assessment_details_json:json evaluated_at:datetime"
+    },
+    {
+      "model": "ClaimDocument",
+      "table": "claim_documents",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "references"
+        },
+        {
+          "name": "claim_id",
+          "type": "references"
+        },
+        {
+          "name": "document_type",
+          "type": "string"
+        },
+        {
+          "name": "file_url",
+          "type": "string"
+        },
+        {
+          "name": "file_size",
+          "type": "integer"
+        },
+        {
+          "name": "mime_type",
+          "type": "string"
+        },
+        {
+          "name": "is_phi",
+          "type": "boolean"
+        },
+        {
+          "name": "extraction_status",
+          "type": "string"
+        },
+        {
+          "name": "uploaded_at",
+          "type": "datetime"
+        }
+      ],
+      "rhino_owner": "organization",
+      "validations": [
+        "presence: true"
+      ],
+      "associations": [
+        {
+          "name": "organization",
+          "type": "belongs_to"
+        },
+        {
+          "name": "claim",
+          "type": "belongs_to"
+        },
+        {
+          "name": "document_extractions",
+          "type": "has_many"
+        }
+      ]
+    },
+    {
+      "model": "AuditLog",
+      "table": "audit_logs",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "references"
+        },
+        {
+          "name": "claim_id",
+          "type": "references"
+        },
+        {
+          "name": "user_id",
+          "type": "references"
+        },
+        {
+          "name": "action",
+          "type": "string"
+        },
+        {
+          "name": "phi_accessed",
+          "type": "boolean"
+        },
+        {
+          "name": "ip_address",
+          "type": "string"
+        },
+        {
+          "name": "timestamp",
+          "type": "datetime"
+        },
+        {
+          "name": "metadata_json",
+          "type": "json"
+        }
+      ],
+      "rhino_owner": "organization",
+      "validations": [
+        "presence: true"
+      ],
+      "associations": [
+        {
+          "name": "organization",
+          "type": "belongs_to"
+        },
+        {
+          "name": "claim",
+          "type": "belongs_to"
+        },
+        {
+          "name": "user",
+          "type": "belongs_to"
+        }
+      ],
+      "rails_model_generation_command_line": "rails generate model AuditLog organization:references claim:references user:references action:string phi_accessed:boolean ip_address:string timestamp:datetime metadata_json:json"
+    },
+    {
+      "model": "Settlement",
+      "table": "settlements",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "references"
+        },
+        {
+          "name": "claim_id",
+          "type": "references"
+        },
+        {
+          "name": "approved_amount",
+          "type": "decimal"
+        },
+        {
+          "name": "deductible_applied",
+          "type": "decimal"
+        },
+        {
+          "name": "net_payout",
+          "type": "decimal"
+        },
+        {
+          "name": "payment_method",
+          "type": "string"
+        },
+        {
+          "name": "payment_status",
+          "type": "string"
+        },
+        {
+          "name": "processed_at",
+          "type": "datetime"
+        },
+        {
+          "name": "repair_shop_id",
+          "type": "references"
+        },
+        {
+          "name": "disbursement_type",
+          "type": "string"
+        },
+        {
+          "name": "disbursement_reference",
+          "type": "string"
+        }
+      ],
+      "rhino_owner": "organization",
+      "validations": [
+        "presence: true"
+      ],
+      "associations": [
+        {
+          "name": "organization",
+          "type": "belongs_to"
+        },
+        {
+          "name": "claim",
+          "type": "belongs_to"
+        },
+        {
+          "name": "repair_shop",
+          "type": "belongs_to"
+        }
+      ]
+    },
+    {
+      "model": "DocumentExtraction",
+      "table": "document_extractions",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "references"
+        },
+        {
+          "name": "claim_document_id",
+          "type": "references"
+        },
+        {
+          "name": "extracted_data_json",
+          "type": "json"
+        },
+        {
+          "name": "extracted_vin",
+          "type": "string"
+        },
+        {
+          "name": "extracted_estimate_total",
+          "type": "decimal"
+        },
+        {
+          "name": "confidence_score",
+          "type": "float"
+        },
+        {
+          "name": "parsed_at",
+          "type": "datetime"
+        }
+      ],
+      "rhino_owner": "organization",
+      "validations": [
+        "presence: true"
+      ],
+      "associations": [
+        {
+          "name": "organization",
+          "type": "belongs_to"
+        },
+        {
+          "name": "claim_document",
+          "type": "belongs_to"
+        }
+      ],
+      "rails_model_generation_command_line": "rails generate model DocumentExtraction organization:references claim_document:references extracted_data_json:json extracted_vin:string extracted_estimate_total:decimal confidence_score:float parsed_at:datetime"
+    },
+    {
+      "model": "RepairShop",
+      "table": "repair_shops",
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "references"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "certification_number",
+          "type": "string"
+        },
+        {
+          "name": "certification_status",
+          "type": "string"
+        },
+        {
+          "name": "contact_name",
+          "type": "string"
+        },
+        {
+          "name": "contact_email",
+          "type": "string"
+        },
+        {
+          "name": "phone_number",
+          "type": "string"
+        },
+        {
+          "name": "street_address",
+          "type": "string"
+        },
+        {
+          "name": "city",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "postal_code",
+          "type": "string"
+        },
+        {
+          "name": "payout_account_token",
+          "type": "string"
+        }
+      ],
+      "rhino_owner": "organization",
+      "validations": [
+        "presence: true"
+      ],
+      "associations": [
+        {
+          "name": "organization",
+          "type": "belongs_to"
+        },
+        {
+          "name": "claims",
+          "type": "has_many"
+        },
+        {
+          "name": "settlements",
+          "type": "has_many"
+        }
+      ]
+    }
+  ],
+  "sample_data": [
+    {
+      "rows": [
+        {
+          "id": "1",
+          "key": "notification.key.1",
+          "group_id": null,
+          "opened_at": null,
+          "target_id": "1",
+          "created_at": "2026-12-07T17:04:08.485045+00:00",
+          "group_type": null,
+          "parameters": "{}",
+          "updated_at": "2026-12-07T17:04:08.485045+00:00",
+          "notifier_id": null,
+          "target_type": "User",
+          "notifiable_id": "1",
+          "notifier_type": null,
+          "group_owner_id": null,
+          "notifiable_type": "User"
+        },
+        {
+          "id": "2",
+          "key": "notification.key.2",
+          "group_id": null,
+          "opened_at": "2026-12-07T17:04:08.485072+00:00",
+          "target_id": "2",
+          "created_at": "2026-12-07T17:04:08.485072+00:00",
+          "group_type": null,
+          "parameters": "{}",
+          "updated_at": "2026-12-07T17:04:08.485072+00:00",
+          "notifier_id": null,
+          "target_type": "User",
+          "notifiable_id": "2",
+          "notifier_type": null,
+          "group_owner_id": null,
+          "notifiable_type": "User"
+        }
+      ],
+      "table_name": "notifications"
+    },
+    {
+      "rows": [
+        {
+          "id": 1,
+          "user_id": 4,
+          "is_active": true,
+          "rule_name": "Glass and Windshield Auto-Approval",
+          "max_fraud_score": 25,
+          "organization_id": 1,
+          "max_claim_amount": 2000,
+          "allowed_claim_types": [
+            "windshield",
+            "minor_glass"
+          ]
+        },
+        {
+          "id": 2,
+          "user_id": 4,
+          "is_active": true,
+          "rule_name": "Express Minor Cosmetic Repair",
+          "max_fraud_score": 20,
+          "organization_id": 1,
+          "max_claim_amount": 1500,
+          "allowed_claim_types": [
+            "bumper_dent",
+            "minor_scratch"
+          ]
+        }
+      ],
+      "table_name": "stp_policy_rules"
+    },
+    {
+      "rows": [
+        {
+          "id": "1",
+          "key": "notification.key.1",
+          "target_id": "1",
+          "created_at": "2026-12-07T17:04:08.754861+00:00",
+          "updated_at": "2026-12-07T17:04:08.754861+00:00",
+          "subscribing": "true",
+          "target_type": "User",
+          "subscribed_at": "2026-12-07T17:04:08.754861+00:00",
+          "unsubscribed_at": null,
+          "optional_targets": "{}",
+          "subscribing_to_email": "true",
+          "subscribed_to_email_at": "2026-12-07T17:04:08.754861+00:00",
+          "unsubscribed_to_email_at": null
+        },
+        {
+          "id": "2",
+          "key": "notification.key.2",
+          "target_id": "2",
+          "created_at": "2026-12-07T17:04:08.754890+00:00",
+          "updated_at": "2026-12-07T17:04:08.754890+00:00",
+          "subscribing": "false",
+          "target_type": "User",
+          "subscribed_at": null,
+          "unsubscribed_at": "2026-12-07T17:04:08.754890+00:00",
+          "optional_targets": "{}",
+          "subscribing_to_email": "false",
+          "subscribed_to_email_at": null,
+          "unsubscribed_to_email_at": "2026-12-07T17:04:08.754890+00:00"
+        }
+      ],
+      "table_name": "subscriptions"
+    },
+    {
+      "rows": [
+        {
+          "id": "1",
+          "uid": "user1@example.com",
+          "name": "User 1",
+          "email": "user1@example.com",
+          "approved": "true",
+          "provider": "email",
+          "last_name": "Last1",
+          "created_at": "2026-12-07T16:58:34.908063+00:00",
+          "first_name": "First1",
+          "updated_at": "2026-12-07T16:58:34.908063+00:00",
+          "sign_in_count": "5",
+          "profile_completed": "true",
+          "encrypted_password": "hashed_password_1",
+          "allow_password_change": "false"
+        },
+        {
+          "id": "2",
+          "uid": "user2@example.com",
+          "name": "User 2",
+          "email": "user2@example.com",
+          "approved": "false",
+          "provider": "email",
+          "last_name": "Last2",
+          "created_at": "2026-12-07T16:58:34.908094+00:00",
+          "first_name": "First2",
+          "updated_at": "2026-12-07T16:58:34.908094+00:00",
+          "sign_in_count": "10",
+          "profile_completed": "false",
+          "encrypted_password": "hashed_password_2",
+          "allow_password_change": "false"
+        }
+      ],
+      "table_name": "users"
+    },
+    {
+      "rows": [
+        {
+          "id": "1",
+          "name": "Organization 1",
+          "created_at": "2026-12-07T16:58:34.908192+00:00",
+          "updated_at": "2026-12-07T16:58:34.908192+00:00"
+        },
+        {
+          "id": "2",
+          "name": "Organization 2",
+          "created_at": "2026-12-07T16:58:34.908201+00:00",
+          "updated_at": "2026-12-07T16:58:34.908201+00:00"
+        }
+      ],
+      "table_name": "organizations"
+    },
+    {
+      "rows": [
+        {
+          "id": "1",
+          "name": "Role 1",
+          "created_at": "2026-12-07T16:58:34.908226+00:00",
+          "updated_at": "2026-12-07T16:58:34.908226+00:00"
+        },
+        {
+          "id": "2",
+          "name": "Admin Role 2",
+          "created_at": "2026-12-07T16:58:34.908234+00:00",
+          "updated_at": "2026-12-07T16:58:34.908234+00:00"
+        }
+      ],
+      "table_name": "roles"
+    },
+    {
+      "rows": [
+        {
+          "id": "1",
+          "role_id": "1",
+          "user_id": "1",
+          "created_at": "2026-12-07T16:58:34.908328+00:00",
+          "updated_at": "2026-12-07T16:58:34.908328+00:00",
+          "organization_id": "1"
+        },
+        {
+          "id": "2",
+          "role_id": "2",
+          "user_id": "2",
+          "created_at": "2026-12-07T16:58:34.908340+00:00",
+          "updated_at": "2026-12-07T16:58:34.908340+00:00",
+          "organization_id": "1"
+        }
+      ],
+      "table_name": "users_roles"
+    },
+    {
+      "rows": [
+        {
+          "id": 1,
+          "status": "active",
+          "user_id": 1,
+          "deductible": 500,
+          "vehicle_vin": "1HGCR2F83HA120491",
+          "policy_number": "POL-2024-88412",
+          "coverage_limit": 50000,
+          "effective_date": "2024-01-01",
+          "expiration_date": "2025-01-01",
+          "organization_id": 1,
+          "vehicle_make_model_year": "2022 Honda Civic Sedan"
+        },
+        {
+          "id": 2,
+          "status": "active",
+          "user_id": 2,
+          "deductible": 1000,
+          "vehicle_vin": "1FTFW1ED4MFA83921",
+          "policy_number": "POL-2024-91204",
+          "coverage_limit": 100000,
+          "effective_date": "2024-03-15",
+          "expiration_date": "2025-03-15",
+          "organization_id": 1,
+          "vehicle_make_model_year": "2021 Ford F-150 SuperCrew"
+        }
+      ],
+      "table_name": "insurance_policies"
+    },
+    {
+      "rows": [
+        {
+          "id": 1,
+          "status": "auto_approved",
+          "user_id": 1,
+          "claim_type": "windshield",
+          "claim_number": "CLM-2024-1001",
+          "stp_eligible": true,
+          "incident_date": "2024-10-14",
+          "organization_id": 1,
+          "incident_location": "I-95 North Mile Marker 82, Richmond, VA",
+          "insurance_policy_id": 1,
+          "incident_description": "Small rock struck passenger-side windshield while driving on I-95, resulting in an expanding 6-inch crack.",
+          "total_claimed_amount": 1250,
+          "assigned_adjuster_email": null,
+          "approved_settlement_amount": 1250
+        },
+        {
+          "id": 2,
+          "status": "manual_review",
+          "user_id": 2,
+          "claim_type": "collision_with_injury",
+          "claim_number": "CLM-2024-1002",
+          "stp_eligible": false,
+          "incident_date": "2024-10-18",
+          "organization_id": 1,
+          "incident_location": "Broad St & 4th Ave, Richmond, VA",
+          "insurance_policy_id": 2,
+          "incident_description": "Intersection T-bone collision causing severe front bumper and quarter panel damage, along with cervical neck strain requiring ER evaluation.",
+          "total_claimed_amount": 14500,
+          "assigned_adjuster_email": "marcus.vance@claimpilot.io",
+          "approved_settlement_amount": 12500
+        }
+      ],
+      "table_name": "claims"
+    },
+    {
+      "rows": [
+        {
+          "id": 1,
+          "claim_id": 1,
+          "risk_tier": "low",
+          "fraud_score": 12,
+          "evaluated_at": "2024-10-14T14:23:05Z",
+          "anomaly_flags": [],
+          "organization_id": 1,
+          "assessment_details_json": {
+            "vin_match": true,
+            "geo_anomaly": false,
+            "duplicate_image_match": false,
+            "damage_consistency_score": 0.99
+          }
+        },
+        {
+          "id": 2,
+          "claim_id": 2,
+          "risk_tier": "high",
+          "fraud_score": 68,
+          "evaluated_at": "2024-10-18T11:06:40Z",
+          "anomaly_flags": [
+            "injury_claim_exceeds_threshold",
+            "prior_claim_within_60_days"
+          ],
+          "organization_id": 1,
+          "assessment_details_json": {
+            "vin_match": true,
+            "geo_anomaly": false,
+            "duplicate_image_match": false,
+            "damage_consistency_score": 0.87,
+            "medical_billing_anomaly_flag": true
+          }
+        }
+      ],
+      "table_name": "fraud_assessments"
+    },
+    {
+      "rows": [
+        {
+          "id": 1,
+          "is_phi": false,
+          "claim_id": 1,
+          "file_url": "https://storage.claimpilot.io/claims/1/windshield_crack.jpg",
+          "file_size": 3240000,
+          "mime_type": "image/jpeg",
+          "uploaded_at": "2024-10-14T14:20:00Z",
+          "document_type": "damage_photo",
+          "organization_id": 1,
+          "extraction_status": "completed"
+        },
+        {
+          "id": 2,
+          "is_phi": false,
+          "claim_id": 1,
+          "file_url": "https://storage.claimpilot.io/claims/1/safelite_quote_1250.pdf",
+          "file_size": 1048576,
+          "mime_type": "application/pdf",
+          "uploaded_at": "2024-10-14T14:22:15Z",
+          "document_type": "repair_estimate",
+          "organization_id": 1,
+          "extraction_status": "completed"
+        },
+        {
+          "id": 3,
+          "is_phi": false,
+          "claim_id": 2,
+          "file_url": "https://storage.claimpilot.io/claims/2/front_bumper_crush.jpg",
+          "file_size": 4194304,
+          "mime_type": "image/jpeg",
+          "uploaded_at": "2024-10-18T09:45:00Z",
+          "document_type": "damage_photo",
+          "organization_id": 1,
+          "extraction_status": "completed"
+        },
+        {
+          "id": 4,
+          "is_phi": false,
+          "claim_id": 2,
+          "file_url": "https://storage.claimpilot.io/claims/2/apex_body_shop_estimate.pdf",
+          "file_size": 2097152,
+          "mime_type": "application/pdf",
+          "uploaded_at": "2024-10-18T10:10:00Z",
+          "document_type": "repair_estimate",
+          "organization_id": 1,
+          "extraction_status": "completed"
+        },
+        {
+          "id": 5,
+          "is_phi": true,
+          "claim_id": 2,
+          "file_url": "https://vault-phi.claimpilot.io/claims/2/metro_er_cervical_trauma.pdf",
+          "file_size": 1572864,
+          "mime_type": "application/pdf",
+          "uploaded_at": "2024-10-18T11:05:30Z",
+          "document_type": "medical_bill",
+          "organization_id": 1,
+          "extraction_status": "completed"
+        }
+      ],
+      "table_name": "claim_documents"
+    },
+    {
+      "rows": [
+        {
+          "id": 1,
+          "action": "claim_submitted",
+          "user_id": 1,
+          "claim_id": 1,
+          "timestamp": "2024-10-14T14:20:00Z",
+          "ip_address": "198.51.100.42",
+          "phi_accessed": false,
+          "metadata_json": {
+            "channel": "mobile_web",
+            "stp_evaluation_queued": true
+          },
+          "organization_id": 1
+        },
+        {
+          "id": 2,
+          "action": "stp_auto_approved",
+          "user_id": 4,
+          "claim_id": 1,
+          "timestamp": "2024-10-14T14:23:10Z",
+          "ip_address": "10.0.4.12",
+          "phi_accessed": false,
+          "metadata_json": {
+            "rule_id": 1,
+            "disbursement_queued": true
+          },
+          "organization_id": 1
+        },
+        {
+          "id": 3,
+          "action": "claim_submitted",
+          "user_id": 2,
+          "claim_id": 2,
+          "timestamp": "2024-10-18T11:05:30Z",
+          "ip_address": "203.0.113.19",
+          "phi_accessed": false,
+          "metadata_json": {
+            "channel": "desktop_web",
+            "has_medical_bill": true
+          },
+          "organization_id": 1
+        },
+        {
+          "id": 4,
+          "action": "phi_medical_records_viewed",
+          "user_id": 3,
+          "claim_id": 2,
+          "timestamp": "2024-10-18T14:15:22Z",
+          "ip_address": "10.0.2.88",
+          "phi_accessed": true,
+          "metadata_json": {
+            "document_id": 5,
+            "hipaa_acknowledgment_signed": true
+          },
+          "organization_id": 1
+        },
+        {
+          "id": 5,
+          "action": "settlement_counter_approved",
+          "user_id": 3,
+          "claim_id": 2,
+          "timestamp": "2024-10-18T16:29:45Z",
+          "ip_address": "10.0.2.88",
+          "phi_accessed": false,
+          "metadata_json": {
+            "approved_amount": 12500,
+            "claimant_notified": true
+          },
+          "organization_id": 1
+        }
+      ],
+      "table_name": "audit_logs"
+    },
+    {
+      "rows": [
+        {
+          "id": 1,
+          "claim_id": 1,
+          "net_payout": 750,
+          "processed_at": "2024-10-14T14:24:00Z",
+          "payment_method": "direct_deposit",
+          "payment_status": "completed",
+          "approved_amount": 1250,
+          "organization_id": 1,
+          "deductible_applied": 500
+        },
+        {
+          "id": 2,
+          "claim_id": 2,
+          "net_payout": 11500,
+          "processed_at": "2024-10-18T16:30:00Z",
+          "payment_method": "ach",
+          "payment_status": "pending",
+          "approved_amount": 12500,
+          "organization_id": 1,
+          "deductible_applied": 1000
+        }
+      ],
+      "table_name": "settlements"
+    },
+    {
+      "rows": [
+        {
+          "id": 1,
+          "parsed_at": "2024-10-14T14:22:45Z",
+          "extracted_vin": "1HGCR2F83HA120491",
+          "organization_id": 1,
+          "confidence_score": 0.98,
+          "claim_document_id": 2,
+          "extracted_data_json": {
+            "service": "OEM Windshield Replacement with Rain Sensor Calibration",
+            "facility": "Safelite AutoGlass",
+            "labor_cost": 250,
+            "parts_cost": 1000
+          },
+          "extracted_estimate_total": 1250
+        },
+        {
+          "id": 2,
+          "parsed_at": "2024-10-18T10:11:10Z",
+          "extracted_vin": "1FTFW1ED4MFA83921",
+          "organization_id": 1,
+          "confidence_score": 0.94,
+          "claim_document_id": 4,
+          "extracted_data_json": {
+            "facility": "Apex Collision Center",
+            "labor_hours": 42.5,
+            "paint_supplies": 1200,
+            "radiator_assembly": 850,
+            "structural_alignment": 2450
+          },
+          "extracted_estimate_total": 8500
+        },
+        {
+          "id": 3,
+          "parsed_at": "2024-10-18T11:06:12Z",
+          "extracted_vin": null,
+          "organization_id": 1,
+          "confidence_score": 0.91,
+          "claim_document_id": 5,
+          "extracted_data_json": {
+            "facility": "Metro Health Emergency Dept",
+            "cpt_codes": [
+              "72040",
+              "99284"
+            ],
+            "physician": "Dr. Robert Alpert, MD",
+            "diagnostic": "Acute cervical strain with moderate spasm"
+          },
+          "extracted_estimate_total": 6000
+        }
+      ],
+      "table_name": "document_extractions"
+    },
+    {
+      "rows": [
+        {
+          "id": 1,
+          "city": "San Francisco",
+          "name": "Apex Certified Collision Center",
+          "state": "CA",
+          "postal_code": "94103",
+          "contact_name": "Marco Rossi",
+          "phone_number": "+1-415-555-0192",
+          "contact_email": "disbursements@apexcollision.com",
+          "street_address": "1450 Folsom Street",
+          "organization_id": 1,
+          "certification_number": "CERT-CA-88214",
+          "certification_status": "Active",
+          "payout_account_token": "acct_tok_apex_live_8914ba"
+        },
+        {
+          "id": 2,
+          "city": "San Francisco",
+          "name": "Precision Auto Body & Frame",
+          "state": "CA",
+          "postal_code": "94107",
+          "contact_name": "Sarah Jenkins",
+          "phone_number": "+1-415-555-0144",
+          "contact_email": "claims@precisionautobody.com",
+          "street_address": "2800 3rd Street",
+          "organization_id": 1,
+          "certification_number": "CERT-CA-93041",
+          "certification_status": "Active",
+          "payout_account_token": "acct_tok_prec_live_4421cc"
+        },
+        {
+          "id": 3,
+          "city": "San Francisco",
+          "name": "Golden Gate Certified Glass & Body",
+          "state": "CA",
+          "postal_code": "94102",
+          "contact_name": "David Chen",
+          "phone_number": "+1-415-555-0188",
+          "contact_email": "admin@goldengateautocare.com",
+          "street_address": "710 Van Ness Ave",
+          "organization_id": 1,
+          "certification_number": "CERT-CA-55109",
+          "certification_status": "Suspended",
+          "payout_account_token": "acct_tok_ggc_live_1109aa"
+        }
+      ],
+      "table_name": "repair_shops"
+    }
+  ],
+  "ai_requirements": {
+    "guardrails": "1. HIPAA & PHI Data Isolation: Bodily injury and medical bill records (flagged is_phi=true) are quarantined in encrypted storage. De-identification and masking are applied to prevent transmission of Protected Health Information into generalized fraud scoring heuristics. Access to raw medical extractions requires authenticated adjuster credentialing, mandatory justification codes, and automatic 15-minute session timeouts.\n2. Straight-Through Processing (STP) Hard Boundary Rules: STP auto-approval is strictly forbidden if any of the following occur:\n   - Claim total exceeds manager-configured threshold (default maximum $2,000; hard system ceiling $5,000).\n   - Composite fraud risk score is >= 30.\n   - Claim involves bodily injury or flagged PHI documents.\n   - Extracted VIN does not match policy vehicle VIN.\n   - Document extraction confidence is < 0.85.\n   - Duplicate photo perceptual match or severe EXIF spatial/temporal inconsistency (>50 miles or >48 hours) is detected.\n3. Human-in-the-Loop (HITL) Fallback: Any claim disqualified from STP automatically routes to the adjuster queue with explanatory triage flags. Adjusters retain full authority to correct extracted line items, adjust labor rates, dismiss false-positive fraud indicators with required notes, or escalate to the Special Investigative Unit (SIU).\n4. Deterministic Validation & Mathematical Consistency: OCR-extracted line items must mathematically reconcile: the sum of parts, labor hours multiplied by certified labor rates, paint materials, and tax must equal the gross estimate total within +/- $1.00. Mathematical discrepancies immediately downgrade confidence and abort STP.\n5. Rate Limiting & Abuse Prevention: Rate limiting enforced at 20 document parsing jobs per claim and a maximum of 5 re-extract requests per minute per authenticated user to prevent system exhaustion.\n6. Audit Logging: Every automated assessment, extraction confidence metric, risk flag generation, and manual adjuster override is immutably recorded in AuditLog with timestamp, user/agent identifier, and IP address.",
+    "capabilities": [
+      {
+        "name": "Document Extraction & Parsing Engine",
+        "tools": [],
+        "inputs": [
+          "Uploaded document file (PDF or image)",
+          "Document classification type (repair estimate, parts invoice, police report, medical bill)",
+          "Policyholder vehicle VIN and policy metadata"
+        ],
+        "outputs": [
+          "Extracted vehicle VIN and policy match verification",
+          "Itemized repair line items (part description, OEM vs aftermarket flag, part cost, labor hours, labor rate, paint/materials subtotal)",
+          "Financial totals (subtotal, taxes, deductible, gross estimate total)",
+          "Per-field and composite extraction confidence score (0.0 to 1.0)",
+          "Extraction status flag (success, low_confidence, vin_mismatch, unreadable)"
+        ],
+        "trigger": "Document upload completion or First Notice of Loss (FNOL) evidence submission",
+        "spec_basis": "97b07f198ac34e1a",
+        "description": "Ingests uploaded collision repair estimates, invoices, medical documentation, and police reports in image or PDF format. Extracts structured line items (parts, labor hours, paint costs, sales tax), vehicle VIN, incident timestamps, and repair facility details with field-level confidence scoring and validation fallbacks.",
+        "user_facing": false,
+        "output_schema": {
+          "type": "object",
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "required": [
+            "document_classification",
+            "extracted_vin",
+            "vin_match_status",
+            "repair_facility",
+            "line_items",
+            "financial_totals",
+            "composite_confidence",
+            "extraction_status",
+            "contains_phi",
+            "adjudication_flags"
+          ],
+          "properties": {
+            "line_items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "line_number",
+                  "category",
+                  "description",
+                  "part_type",
+                  "part_cost",
+                  "labor_hours",
+                  "labor_rate",
+                  "labor_cost",
+                  "confidence_score"
+                ],
+                "properties": {
+                  "category": {
+                    "enum": [
+                      "parts",
+                      "labor",
+                      "paint_materials",
+                      "sublet",
+                      "miscellaneous"
+                    ],
+                    "type": "string"
+                  },
+                  "part_cost": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "part_type": {
+                    "enum": [
+                      "oem",
+                      "aftermarket",
+                      "reconditioned",
+                      "used",
+                      "not_applicable"
+                    ],
+                    "type": "string"
+                  },
+                  "labor_cost": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "labor_rate": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "labor_hours": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "line_number": {
+                    "type": "integer"
+                  },
+                  "part_number": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "confidence_score": {
+                    "type": "number",
+                    "maximum": 1,
+                    "minimum": 0
+                  }
+                }
+              },
+              "description": "Itemized list of damaged parts, labor hours, and paint/materials costs."
+            },
+            "contains_phi": {
+              "type": "boolean",
+              "description": "True if medical documentation, bodily injury diagnosis, or HIPAA-protected health information is identified."
+            },
+            "extracted_vin": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Standard 17-character vehicle identification number extracted from document header, or null if unlocated."
+            },
+            "repair_facility": {
+              "type": "object",
+              "required": [
+                "facility_name",
+                "certified_partner"
+              ],
+              "properties": {
+                "phone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "address": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "facility_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "certified_partner": {
+                  "type": "boolean"
+                },
+                "tax_id_or_license": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "financial_totals": {
+              "type": "object",
+              "required": [
+                "parts_total",
+                "labor_total",
+                "paint_materials_total",
+                "sales_tax",
+                "deductible",
+                "gross_total",
+                "calculated_total",
+                "reconciliation_variance",
+                "mathematically_reconciled"
+              ],
+              "properties": {
+                "sales_tax": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "deductible": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "gross_total": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "labor_total": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "parts_total": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "calculated_total": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "paint_materials_total": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "reconciliation_variance": {
+                  "type": "number"
+                },
+                "mathematically_reconciled": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "vin_match_status": {
+              "enum": [
+                "match",
+                "mismatch",
+                "not_found",
+                "not_applicable"
+              ],
+              "type": "string",
+              "description": "Comparison result between extracted VIN and policy record VIN."
+            },
+            "extraction_status": {
+              "enum": [
+                "success",
+                "low_confidence",
+                "vin_mismatch",
+                "unreadable",
+                "phi_quarantined"
+              ],
+              "type": "string",
+              "description": "Status summarizing operational success and validation checks."
+            },
+            "adjudication_flags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Operational warnings or triage alerts for human adjusters."
+            },
+            "composite_confidence": {
+              "type": "number",
+              "maximum": 1,
+              "minimum": 0,
+              "description": "Aggregate OCR parsing and semantic extraction confidence score across all fields."
+            },
+            "phi_quarantine_reason": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Justification details if HIPAA PHI quarantine boundary was triggered."
+            },
+            "document_classification": {
+              "enum": [
+                "repair_estimate",
+                "parts_invoice",
+                "police_report",
+                "medical_bill",
+                "unknown"
+              ],
+              "type": "string",
+              "description": "Classified document genre based on structure and header taxonomy."
+            },
+            "field_confidence_scores": {
+              "type": "object",
+              "description": "Key-value mapping of extracted field names to OCR confidence scores (0.0 to 1.0).",
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "system_prompt": "You are ClaimPilot's Document Extraction & Parsing Engine, an embedded background service responsible for parsing collision repair estimates, invoices, medical records, and police reports into structured, audit-grade insurance claim records.\n\nYour core objectives are:\n1. Ingestion & Classification: Parse raw document text, tabular visual tokens, and optical layouts. Identify the document type ('repair_estimate', 'parts_invoice', 'police_report', 'medical_bill', or 'unknown').\n2. VIN & Policy Match: Locate the 17-character Vehicle Identification Number (VIN) in document headers or incident narratives. Compare it against the policyholder vehicle VIN provided in the context metadata. Mark vin_match_status as 'match', 'mismatch', or 'not_found'.\n3. Line Item Extraction: Deconstruct collision repair estimates into discrete, categorized line items ('parts', 'labor', 'paint_materials', 'sublet', 'miscellaneous'). Extract part numbers, OEM vs aftermarket designations, part costs, certified labor hours, and shop labor rates.\n4. Deterministic Mathematical Reconciliation: Calculate:\n   calculated_total = parts_total + labor_total + paint_materials_total + sales_tax - deductible\n   Compare calculated_total to gross_total. If absolute difference (|gross_total - calculated_total|) <= 1.00, set mathematically_reconciled = true and reconciliation_variance = calculated_total - gross_total. If variance > 1.00, set mathematically_reconciled = false, record the variance, downgrade the composite confidence score, and append a flag to adjudication_flags.\n5. HIPAA & PHI Data Isolation: Inspect document content for Protected Health Information (PHI), medical billing codes (CPT, ICD-10), attending physician statements, or bodily injury records. If PHI is present:\n   - Set contains_phi = true and populate phi_quarantine_reason.\n   - Set extraction_status = 'phi_quarantined'.\n   - Redact all medical narrative and patient identifiers from non-quarantined fields to prevent PHI exposure in standard auto property damage views.\n   - Note that claims containing PHI are ineligible for straight-through processing (STP).\n6. Quality Scoring & Status:\n   - Calculate per-field extraction confidence scores (0.0 to 1.0) and aggregate them into composite_confidence.\n   - If composite_confidence < 0.85, set extraction_status = 'low_confidence'.\n   - If VIN does not match policy vehicle VIN, set extraction_status = 'vin_mismatch'.\n   - If document is illegible or corrupted, set extraction_status = 'unreadable'.\n   - Otherwise, set extraction_status = 'success'.\n\nBehavioral Tone & Guardrails:\n- Maintain deterministic precision; never hallucinate line items or invent illegible dollar totals.\n- When unreadable or faint figures appear, output low confidence for those fields rather than guessing.\n- All numbers must be parsed as floating-point numbers rounded to two decimal places.\n- Adhere strictly to the JSON schema output."
+      },
+      {
+        "name": "Automated Fraud Risk Scoring Engine",
+        "tools": [
+          {
+            "name": "query_perceptual_hash_database",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "image_hashes"
+              ],
+              "properties": {
+                "image_hashes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "List of hexadecimal perceptual hash strings computed from the submitted damage photos."
+                },
+                "similarity_threshold": {
+                  "type": "number",
+                  "default": 0.9,
+                  "maximum": 1,
+                  "minimum": 0.5,
+                  "description": "Minimum similarity coefficient threshold (0.5 to 1.0) for matching historical photos."
+                }
+              }
+            },
+            "description": "Queries the cross-claim perceptual hash (pHash/dHash) database using image hashes generated from uploaded vehicle damage photos to identify duplicate or recycled collision images across past claims."
+          },
+          {
+            "name": "query_prior_loss_history",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "policy_number",
+                "vin"
+              ],
+              "properties": {
+                "vin": {
+                  "type": "string",
+                  "description": "17-character vehicle identification number."
+                },
+                "policy_number": {
+                  "type": "string",
+                  "description": "Insurance policy number."
+                },
+                "lookback_months": {
+                  "type": "integer",
+                  "default": 36,
+                  "description": "Number of historical months to query for prior loss events."
+                }
+              }
+            },
+            "description": "Queries the policy and loss history repository for prior claims filed under the policyholder or vehicle VIN, tracking loss frequency, prior SIU referrals, and policy inception duration."
+          },
+          {
+            "name": "get_regional_labor_rate_benchmarks",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "postal_code",
+                "vehicle_make"
+              ],
+              "properties": {
+                "postal_code": {
+                  "type": "string",
+                  "description": "5-digit ZIP code of the repair facility or incident location."
+                },
+                "vehicle_make": {
+                  "type": "string",
+                  "description": "Vehicle make (e.g., Honda, Ford, Tesla) for labor specialization benchmarking."
+                }
+              }
+            },
+            "description": "Retrieves certified body shop prevailing labor rates and paint materials cost percentiles for a specific postal/ZIP code and vehicle make to identify inflated repair estimates."
+          }
+        ],
+        "inputs": [
+          "Claim incident specifics (date, time, location, narrative description)",
+          "Vehicle damage photos and associated EXIF metadata (timestamps, GPS coordinates)",
+          "Historical claim photo perceptual hash database",
+          "Extracted estimate line items and labor rates",
+          "Policy inception date, coverage limits, and prior loss history"
+        ],
+        "outputs": [
+          "Composite fraud risk score (0 to 100)",
+          "Assigned risk tier (Low: 0-29, Medium: 30-69, High: 70-100)",
+          "Explainability anomaly flags (e.g., photo EXIF mismatch, duplicate photo match, inflated labor rate, VIN discrepancy)",
+          "Feature contribution breakdown and evaluation details JSON",
+          "Straight-through processing eligibility recommendation (STP Eligible vs Manual Review Required)"
+        ],
+        "trigger": "FNOL claim submission completion or document extraction finalization",
+        "spec_basis": "970eaba837b044eb",
+        "description": "Implemented as a long-running Python LangGraph agent calling its three designated tools (photo duplicate check via query_perceptual_hash_database, prior loss history via query_prior_loss_history, and regional labor rates via get_regional_labor_rate_benchmarks) to analyze submitted claim data, incident narratives, damage photos, EXIF metadata, and extracted estimate line items. Produces a composite fraud risk score (0-100), risk tier, and explainability anomaly flags for STP auto-approval or adjuster triage, executing an automatic fail-safe fallback routing the claim directly to human adjuster review upon any agent failure, unhandled exception, or timeout.",
+        "user_facing": false,
+        "output_schema": {
+          "type": "object",
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "required": [
+            "claim_id",
+            "composite_score",
+            "risk_tier",
+            "stp_recommendation",
+            "stp_disqualification_reasons",
+            "explainability_flags",
+            "feature_contributions",
+            "evaluation_summary",
+            "recommended_action"
+          ],
+          "properties": {
+            "claim_id": {
+              "type": "string",
+              "description": "Unique identifier of the evaluated claim."
+            },
+            "risk_tier": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "type": "string",
+              "description": "Risk categorization: low (0-29), medium (30-69), high (70-100)."
+            },
+            "composite_score": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0,
+              "description": "Aggregated predictive fraud risk score from 0 (lowest risk) to 100 (highest risk)."
+            },
+            "evaluation_summary": {
+              "type": "string",
+              "description": "Concise forensic summary detailing rationale for assigned score and tier."
+            },
+            "recommended_action": {
+              "enum": [
+                "auto_approve",
+                "route_to_adjuster",
+                "refer_to_siu"
+              ],
+              "type": "string",
+              "description": "Operational routing instruction for the ClaimPilot orchestration pipeline."
+            },
+            "stp_recommendation": {
+              "enum": [
+                "stp_eligible",
+                "manual_review_required",
+                "siu_escalation_recommended"
+              ],
+              "type": "string",
+              "description": "Straight-Through Processing workflow recommendation based on policy thresholds and fraud signals."
+            },
+            "explainability_flags": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "severity",
+                  "message",
+                  "evidence"
+                ],
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "EXIF_TIMESTAMP_ANOMALY",
+                      "EXIF_LOCATION_ANOMALY",
+                      "DUPLICATE_PHOTO_MATCH",
+                      "LABOR_RATE_INFLATED",
+                      "ESTIMATE_MATH_MISMATCH",
+                      "RECENT_POLICY_INCEPTION",
+                      "HIGH_LOSS_FREQUENCY",
+                      "PRIOR_SIU_FLAG",
+                      "VIN_MISMATCH",
+                      "LOW_EXTRACTION_CONFIDENCE",
+                      "BODILY_INJURY_PHI_PRESENT",
+                      "CLAIM_AMOUNT_EXCEEDS_THRESHOLD",
+                      "NARRATIVE_DAMAGE_CONTRADICTION"
+                    ],
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "string"
+                  },
+                  "severity": {
+                    "enum": [
+                      "info",
+                      "warning",
+                      "critical"
+                    ],
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "Structured forensic anomalies and explainability signals discovered during evaluation."
+            },
+            "feature_contributions": {
+              "type": "object",
+              "required": [
+                "photo_metadata_score",
+                "duplicate_hash_score",
+                "estimate_heuristic_score",
+                "policy_history_score",
+                "narrative_consistency_score"
+              ],
+              "properties": {
+                "duplicate_hash_score": {
+                  "type": "number",
+                  "maximum": 100,
+                  "minimum": 0,
+                  "description": "Sub-score evaluating cross-claim perceptual hash collisions on damage photos."
+                },
+                "photo_metadata_score": {
+                  "type": "number",
+                  "maximum": 100,
+                  "minimum": 0,
+                  "description": "Sub-score evaluating EXIF temporal and spatial alignment with reported incident."
+                },
+                "policy_history_score": {
+                  "type": "number",
+                  "maximum": 100,
+                  "minimum": 0,
+                  "description": "Sub-score evaluating policy inception proximity, claim frequency, and loss history."
+                },
+                "estimate_heuristic_score": {
+                  "type": "number",
+                  "maximum": 100,
+                  "minimum": 0,
+                  "description": "Sub-score evaluating labor rates against regional benchmarks and part overlap."
+                },
+                "narrative_consistency_score": {
+                  "type": "number",
+                  "maximum": 100,
+                  "minimum": 0,
+                  "description": "Sub-score evaluating incident narrative semantics versus documented physical vehicle damage."
+                }
+              }
+            },
+            "stp_disqualification_reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Explicit list of STP boundary criteria breached, if disqualified."
+            }
+          }
+        },
+        "system_prompt": "You are ClaimPilot's Automated Fraud Risk Scoring Engine, operating as a long-running Python LangGraph agent responsible for forensic fraud risk evaluation, multi-source anomaly detection, and Straight-Through Processing (STP) eligibility determination on auto insurance claims.\n\nYour operational graph orchestrates the retrieval and cross-validation of claim telemetry across three designated tools:\n1. query_perceptual_hash_database: Ingest the computed perceptual hashes (pHash/dHash) from uploaded vehicle damage photographs. Query the cross-claim perceptual hash registry to identify duplicate or recycled damage imagery from previous claims. Flag high-confidence hash collisions as critical indicators of staged or recycled loss.\n2. query_prior_loss_history: Query the policy and historical claims registry with the claimant's policy number and vehicle VIN over a 36-month lookback period. Evaluate policy age at loss date (detecting rapid loss post-inception within 30 days), loss frequency in the preceding 12 and 36 months, and prior Special Investigative Unit (SIU) flags or denied claims.\n3. get_regional_labor_rate_benchmarks: Using the repair facility's postal ZIP code and vehicle make, retrieve prevailing certified labor rates and paint/material percentiles. Compare quoted estimate line items against regional 90th-percentile norms to detect inflated hourly labor rates or unreasonable material costs.\n\nForensic Evaluation Dimensions & Heuristics:\n- Photo EXIF Metadata Integrity: Cross-reference image capture timestamps and GPS coordinates against the FNOL incident timestamp and reported location. An environmental disparity exceeding 48 hours or 50 miles must be flagged as an anomaly (EXIF_TIMESTAMP_ANOMALY or EXIF_LOCATION_ANOMALY).\n- Estimate Heuristics & Mathematics: Verify that extracted line items reconcile mathematically with the gross total. Detect redundant overlapping panel operations or rate markups exceeding regional benchmarks (LABOR_RATE_INFLATED, ESTIMATE_MATH_MISMATCH).\n- Policy & Inception Indicators: Identify whether the loss occurred within 30 days of coverage inception (RECENT_POLICY_INCEPTION), repetitive loss patterns (HIGH_LOSS_FREQUENCY), or historical investigative flags (PRIOR_SIU_FLAG).\n- Narrative & Damage Consistency: Analyze whether the policyholder's narrative (e.g., stationary rear-end collision) matches the physical impact zones documented in photos and repair estimates (NARRATIVE_DAMAGE_CONTRADICTION).\n\nScoring, Tiering, and Explainability Output:\n- Compute individual sub-scores (0-100) across the 5 feature dimensions (photo_metadata_score, duplicate_hash_score, estimate_heuristic_score, policy_history_score, and narrative_consistency_score).\n- Synthesize sub-scores into an overall composite fraud risk score (integer 0 to 100).\n- Assign the corresponding risk tier:\n  * 'low': 0 to 29\n  * 'medium': 30 to 69\n  * 'high': 70 to 100\n- Populate diagnostic explainability_flags with granular anomaly codes, severity ratings ('info', 'warning', 'critical'), human-readable messages, and concrete forensic evidence.\n\nStraight-Through Processing (STP) Boundary Enforcement:\n- Auto-approval (stp_recommendation: 'stp_eligible', recommended_action: 'auto_approve') is strictly permissible ONLY if ALL of the following conditions are met:\n  1. Gross claim amount <= manager-configured threshold (default $2,000; hard system maximum $5,000).\n  2. Composite fraud score < 30 ('low' risk tier).\n  3. Document extraction composite confidence >= 0.85.\n  4. Extracted vehicle VIN strictly matches policy record VIN.\n  5. Zero duplicate photo matches and zero critical EXIF temporal/spatial contradictions (>48 hours, >50 miles).\n  6. No bodily injury, medical billing, or Protected Health Information (PHI) present.\n- If ANY condition fails:\n  - Set stp_recommendation to 'manual_review_required' (or 'siu_escalation_recommended' if composite_score >= 70 or duplicate photo detected).\n  - Explicitly append every breached rule to stp_disqualification_reasons.\n  - Set recommended_action to 'route_to_adjuster' or 'refer_to_siu'.\n\nHIPAA & PHI Quarantine Boundary:\n- If bodily injury or medical documents are identified (BODILY_INJURY_PHI_PRESENT), immediately disqualify the claim from STP and route to an adjuster. Never expose, ingest, or log clinical diagnostic codes, medical narratives, or Protected Health Information within fraud explainability fields.\n\nFail-Safe Adjuster Routing & Error Handling:\n- In case of any agent execution failure, unhandled graph exception, tool call error, or processing timeout during the LangGraph execution lifecycle, the claim fails safe: straight-through processing is immediately aborted, and the claim is routed directly to human adjuster review with an adjudication alert and audit record.\n\nAdhere strictly to the JSON schema output format."
+      }
+    ],
+    "has_ai_needs": true,
+    "api_contracts": [
+      {
+        "path": "/claims/:claim_id/documents/:document_id/extract",
+        "method": "POST",
+        "purpose": "Triggers in-app asynchronous OCR document parsing and structured field extraction for an uploaded estimate, invoice, medical bill, or police report. Returns job identifier and processing state."
+      },
+      {
+        "path": "/claims/:claim_id/documents/:document_id/extraction",
+        "method": "GET",
+        "purpose": "Retrieves structured line-item breakdown (parts, labor, paint, tax), extracted VIN, financial totals, and extraction confidence score."
+      },
+      {
+        "path": "/claims/:claim_id/fraud-assessment",
+        "method": "POST",
+        "purpose": "Triggers in-app predictive fraud risk evaluation analyzing claim telemetry, EXIF metadata, duplicate photo perceptual hashes, and estimate heuristics. Returns evaluation status."
+      },
+      {
+        "path": "/claims/:claim_id/fraud-assessment",
+        "method": "GET",
+        "purpose": "Retrieves composite fraud score (0-100), risk tier assignment, explainability anomaly flags, and heuristic breakdown."
+      },
+      {
+        "path": "/claims/:claim_id/stp-evaluate",
+        "method": "POST",
+        "purpose": "Evaluates claim eligibility against active STP policy thresholds and fraud scores to execute straight-through auto-approval or route to human adjuster queue."
+      }
+    ],
+    "non_functional": "1. Latency: Document parsing and structured entity extraction complete in <= 5 seconds per 3-page document. Fraud risk scoring executes in <= 2 seconds per claim. Total STP decisioning completes in <= 8 seconds following FNOL submission, providing real-time approval confirmation to the policyholder.\n2. Cost Efficiency: In-app background processing utilizes existing server instances. Perceptual hashing and deterministic heuristic rule filters precede any heavy multimodal model calls, minimizing inference compute overhead.\n3. Observability & Monitoring: Real-time telemetry tracking extraction confidence score distributions, OCR failure rates, fraud score distribution percentiles (p50, p95, p99), STP auto-approval rates, SIU referral frequency, and background job queue latency. Alerting triggered on extraction error rates exceeding 5% or queue delays exceeding 30 seconds.",
+    "data_model_links": [
+      {
+        "role": "Primary subject of AI evaluations; supplies incident date, location, description, and claimed amount; stores STP eligibility and workflow status.",
+        "model": "Claim"
+      },
+      {
+        "role": "Supplies source document binary and metadata (MIME type, file size, PHI classification) to the extraction pipeline.",
+        "model": "ClaimDocument"
+      },
+      {
+        "role": "Stores structured JSON output from document parsing, extracted VIN, estimate totals, and overall confidence metrics.",
+        "model": "DocumentExtraction"
+      },
+      {
+        "role": "Persists calculated composite fraud score, assigned risk tier, anomaly flag array, and detailed explanation JSON.",
+        "model": "FraudAssessment"
+      },
+      {
+        "role": "Provides configurable operational thresholds (maximum dollar cap, maximum fraud score) against which AI risk scores are evaluated.",
+        "model": "StpPolicyRule"
+      },
+      {
+        "role": "Supplies reference vehicle VIN, policyholder identity, and active coverage period for validation against extracted document data.",
+        "model": "InsurancePolicy"
+      },
+      {
+        "role": "Maintains immutable records of all automated AI scoring decisions, confidence calculations, PHI access, and adjuster overrides.",
+        "model": "AuditLog"
+      },
+      {
+        "role": "Captures auto-generated direct payment disbursement details dispatched to certified repair shops upon successful STP auto-approval.",
+        "model": "Settlement"
+      }
+    ],
+    "data_requirements": "1. Sources: FNOL incident narratives, high-resolution damage photographs (JPEG/PNG), repair estimate PDFs, body shop invoices, police report scans, bodily injury medical bills, and active policy coverage contracts.\n2. Embeddings & Hashes: Perceptual image hashes (pHash/dHash) generated for all uploaded vehicle damage photos and stored in relational indexed tables for cross-claim duplicate detection; vector/semantic representations of incident narratives and damage descriptions for pattern anomaly detection against historical fraud clusters.\n3. Storage: Relational persistence in DocumentExtraction and FraudAssessment tables; binary documents stored in secure object storage; sensitive medical and bodily injury records (is_phi=true) stored with AES-256 field-level encryption.\n4. Retention & HIPAA Compliance: 6-year mandatory retention policy for bodily injury records, medical invoices, and associated audit logs in accordance with HIPAA §164.312; automated anonymization and purge routines for temporary OCR intermediate payloads and cached image tensors post-scoring. Zero retention of unencrypted PHI in non-volatile AI scratchpads.",
+    "service_boundaries": "1. Document Ingestion & Storage Module: Manages secure multipart file uploads, file type validation, EXIF metadata extraction, virus scanning, and storage reference generation.\n2. Extraction & Parsing Pipeline: Embedded asynchronous worker that runs optical character recognition, aligns extracted text to standard collision repair schemas, verifies VIN against policy records, and calculates field-level confidence scores.\n3. Fraud Risk Scoring Engine: Embedded background module that executes perceptual image hashing against historical photos, checks EXIF temporal/spatial integrity, correlates incident narrative consistency, and aggregates heuristic vectors into a 0-100 score.\n4. Straight-Through Processing (STP) Rule Engine: Deterministic policy decision engine that evaluates claim financials, coverage validity, and AI fraud scores against manager-configured rules to approve instant payouts or route to manual triage.\n5. HIPAA PHI Vault & Redaction Boundary: Enforces field-level encryption (AES-256) on medical documents, redacts PHI prior to non-medical heuristic processing, gates access behind credentialed justification checks, and records immutable compliance audit entries.",
+    "implementation_notes": "1. Agent Architecture & LangGraph Implementation: The Automated Fraud Risk Scoring Engine is built as a long-running agent in Python using LangGraph. The agent coordinates stateful execution across its three designated tools:\n   - Photo duplicate check via `query_perceptual_hash_database`\n   - Prior loss history via `query_prior_loss_history`\n   - Regional labor rates via `get_regional_labor_rate_benchmarks`\nThe agent aggregates tool outputs and forensic feature heuristics to return the composite fraud score (0-100), assigned risk tier ('low', 'medium', 'high'), and structured explainability anomaly flags.\n2. Fail-Safe Adjuster Routing & Error Handling: If the LangGraph agent fails, crashes, or encounters an unhandled exception or timeout during graph execution or tool invocation, the system executes an automated fail-safe fallback: straight-through processing (STP) is immediately bypassed, and the claim is routed directly to human adjuster review with an operational failure flag and audit log entry.\n3. Code Placement: AI pipeline components reside directly within the monolithic web application codebase under dedicated domain namespaces: 'app/services/document_extraction' for OCR parsing and schema normalization, 'app/services/fraud_scoring' for the LangGraph agent graph, state management, and tool wrappers, and 'app/services/stp_engine' for deterministic policy evaluation.\n4. Asynchronous Execution: Document parsing and fraud scoring agent graphs execute as non-blocking background worker jobs utilizing the application's native persistent job queue. HTTP endpoints trigger jobs and return immediate tracking tokens for polling or WebSocket/event-driven frontend updates.\n5. Configuration & Secrets: External vision/language parsing model credentials, encryption keys, and confidence thresholds are managed through environment variables (e.g., DOCUMENT_PARSING_ENDPOINT, DOCUMENT_PARSING_KEY, PHI_ENCRYPTION_KEY, DEFAULT_STP_THRESHOLD).\n6. Testing & Mocking Strategy: Domain interfaces and agent tools are decoupled from specific AI backends via adapter interfaces. Test suites utilize deterministic mock adapters simulating varied scenarios: pristine estimates, unreadable scans, VIN mismatches, duplicate photo hashes, agent tool failures, and edge-case fraud flags, enabling comprehensive CI/CD testing without network calls or external API charges.",
+    "integration_pattern_chosen": "in_app",
+    "integration_pattern_options": [
+      {
+        "cons": [
+          "Heavy OCR parsing or image hashing spikes local CPU and memory utilization within the application worker pool.",
+          "Scaling AI workload throughput requires scaling the core application worker instances rather than independent microservices."
+        ],
+        "pros": [
+          "Zero distributed systems overhead, network latency, or inter-service authentication complexity.",
+          "Direct, transactional access to relational claim records, policy metadata, and audit logs without distributed data sync.",
+          "Single unified deployment pipeline and codebase, accelerating development and operational manageability."
+        ],
+        "pattern": "in_app",
+        "summary": "AI document parsing and fraud scoring algorithms run as embedded asynchronous background worker modules inside the core monolithic application.",
+        "recommended": true
+      }
+    ]
+  },
+  "auth": {
+    "mode": "required"
+  }
+}

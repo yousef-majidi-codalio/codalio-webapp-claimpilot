@@ -1,0 +1,30 @@
+
+> client@0.0.0 test
+> vitest run --run
+
+
+ RUN  v2.1.9 /workspace/projects/347/2203/workspace/client
+
+ ✓ src/__tests__/FnolAndPolicyholderPages.test.tsx (13 tests) 1985ms
+   ✓ FnolAndPolicyholderPages > ac_3_requires_incident_date_location_vehicle_and_narrative_before_progressing 868ms
+   ✓ FnolAndPolicyholderPages > ac_4_incident_date_outside_policy_period_displays_error_banner_and_halts_progression 377ms
+ ✓ src/__tests__/RouteGuards.test.tsx (22 tests) 1231ms
+   ✓ RouteGuards > ac_1_only_policyholder_can_access_claims_new 308ms
+stderr | src/__tests__/AdminOperationsPages.test.tsx > AdminOperationsPages > ac_60_report_data_can_be_exported_to_csv_format
+Not implemented: navigation to another Document
+
+ ✓ src/__tests__/AdminOperationsPages.test.tsx (4 tests) 802ms
+   ✓ AdminOperationsPages > ac_55_saving_updated_stp_rules_requires_reauthentication_and_commits_with_audit 382ms
+ ✓ src/__tests__/AdjusterQueueAndWorkbench.test.tsx (11 tests) 4099ms
+   ✓ AdjusterQueueAndWorkbench > ac_42_workbench_displays_zoomable_pane_adjacent_to_editable_extracted_line_item_fields 446ms
+   ✓ AdjusterQueueAndWorkbench > ac_43_adjuster_edits_recalculate_line_and_claim_totals_in_real_time_before_saving 415ms
+   ✓ AdjusterQueueAndWorkbench > ac_49_adjuster_flags_claim_referred_to_siu_with_mandatory_narrative_rationale 664ms
+   ✓ AdjusterQueueAndWorkbench > ac_50_adjuster_dismisses_false_alarm_with_justification_to_mark_risk_cleared 829ms
+   ✓ AdjusterQueueAndWorkbench > ac_84_adjuster_releases_claimed_file_with_mandatory_handoff_notes 619ms
+   ✓ AdjusterQueueAndWorkbench > ac_107_denying_or_reducing_claim_requires_standard_policy_reason_code_and_narrative 733ms
+
+ Test Files  4 passed (4)
+      Tests  50 passed (50)
+   Start at  23:19:09
+   Duration  6.01s (transform 1.70s, setup 708ms, collect 3.47s, tests 8.12s, environment 2.65s, prepare 333ms)
+

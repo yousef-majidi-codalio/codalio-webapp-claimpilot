@@ -1,0 +1,247 @@
+{
+  "type": "object",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "required": [
+    "document_classification",
+    "extracted_vin",
+    "vin_match_status",
+    "repair_facility",
+    "line_items",
+    "financial_totals",
+    "composite_confidence",
+    "extraction_status",
+    "contains_phi",
+    "adjudication_flags"
+  ],
+  "properties": {
+    "line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "line_number",
+          "category",
+          "description",
+          "part_type",
+          "part_cost",
+          "labor_hours",
+          "labor_rate",
+          "labor_cost",
+          "confidence_score"
+        ],
+        "properties": {
+          "category": {
+            "enum": [
+              "parts",
+              "labor",
+              "paint_materials",
+              "sublet",
+              "miscellaneous"
+            ],
+            "type": "string"
+          },
+          "part_cost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "part_type": {
+            "enum": [
+              "oem",
+              "aftermarket",
+              "reconditioned",
+              "used",
+              "not_applicable"
+            ],
+            "type": "string"
+          },
+          "labor_cost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "labor_rate": {
+            "type": "number",
+            "minimum": 0
+          },
+          "description": {
+            "type": "string"
+          },
+          "labor_hours": {
+            "type": "number",
+            "minimum": 0
+          },
+          "line_number": {
+            "type": "integer"
+          },
+          "part_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence_score": {
+            "type": "number",
+            "maximum": 1,
+            "minimum": 0
+          }
+        }
+      },
+      "description": "Itemized list of damaged parts, labor hours, and paint/materials costs."
+    },
+    "contains_phi": {
+      "type": "boolean",
+      "description": "True if medical documentation, bodily injury diagnosis, or HIPAA-protected health information is identified."
+    },
+    "extracted_vin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Standard 17-character vehicle identification number extracted from document header, or null if unlocated."
+    },
+    "repair_facility": {
+      "type": "object",
+      "required": [
+        "facility_name",
+        "certified_partner"
+      ],
+      "properties": {
+        "phone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "facility_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "certified_partner": {
+          "type": "boolean"
+        },
+        "tax_id_or_license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "financial_totals": {
+      "type": "object",
+      "required": [
+        "parts_total",
+        "labor_total",
+        "paint_materials_total",
+        "sales_tax",
+        "deductible",
+        "gross_total",
+        "calculated_total",
+        "reconciliation_variance",
+        "mathematically_reconciled"
+      ],
+      "properties": {
+        "sales_tax": {
+          "type": "number",
+          "minimum": 0
+        },
+        "deductible": {
+          "type": "number",
+          "minimum": 0
+        },
+        "gross_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "labor_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "parts_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "calculated_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "paint_materials_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "reconciliation_variance": {
+          "type": "number"
+        },
+        "mathematically_reconciled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "vin_match_status": {
+      "enum": [
+        "match",
+        "mismatch",
+        "not_found",
+        "not_applicable"
+      ],
+      "type": "string",
+      "description": "Comparison result between extracted VIN and policy record VIN."
+    },
+    "extraction_status": {
+      "enum": [
+        "success",
+        "low_confidence",
+        "vin_mismatch",
+        "unreadable",
+        "phi_quarantined"
+      ],
+      "type": "string",
+      "description": "Status summarizing operational success and validation checks."
+    },
+    "adjudication_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Operational warnings or triage alerts for human adjusters."
+    },
+    "composite_confidence": {
+      "type": "number",
+      "maximum": 1,
+      "minimum": 0,
+      "description": "Aggregate OCR parsing and semantic extraction confidence score across all fields."
+    },
+    "phi_quarantine_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Justification details if HIPAA PHI quarantine boundary was triggered."
+    },
+    "document_classification": {
+      "enum": [
+        "repair_estimate",
+        "parts_invoice",
+        "police_report",
+        "medical_bill",
+        "unknown"
+      ],
+      "type": "string",
+      "description": "Classified document genre based on structure and header taxonomy."
+    },
+    "field_confidence_scores": {
+      "type": "object",
+      "description": "Key-value mapping of extracted field names to OCR confidence scores (0.0 to 1.0).",
+      "additionalProperties": {
+        "type": "number"
+      }
+    }
+  }
+}

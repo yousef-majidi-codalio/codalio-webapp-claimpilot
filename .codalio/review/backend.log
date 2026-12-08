@@ -1,0 +1,12 @@
+
+Run options: --seed 16833
+
+# Running:
+
+...................................................................Seeded 3 organizations, 5 users, 6 claims, 0 line items, 3 settlements, 19 audit entries.
+.................................................................................................................................................................................
+
+Finished in 13.574575s, 17.9748 runs/s, 89.4319 assertions/s.
+244 runs, 1214 assertions, 0 failures, 0 errors, 0 skips
+Coverage report generated for Minitest, Minitest-0, Minitest-1, Minitest-2, Minitest-3 to /workspace/projects/347/2203/workspace/server/coverage.
+Line Coverage: 85.99% (1804 / 2098)

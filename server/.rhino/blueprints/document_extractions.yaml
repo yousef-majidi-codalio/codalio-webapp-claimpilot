@@ -1,0 +1,77 @@
+model: DocumentExtraction
+slug: document_extractions
+table: document_extractions
+
+options:
+  belongs_to_organization: true
+  pagination: true
+  per_page: 50
+
+columns:
+  claim_document_id:
+    type: foreignId
+    foreign_model: ClaimDocument
+    index: true
+    nullable: false
+  extracted_data_json:
+    type: json
+    nullable: true
+  extracted_vin:
+    type: string
+    nullable: true
+    searchable: true
+  extracted_estimate_total:
+    type: decimal
+    precision: 12
+    scale: 2
+    nullable: true
+  confidence_score:
+    type: float
+    nullable: true
+  extraction_status:
+    type: string
+    default: "pending"
+    filterable: true
+  line_item_count:
+    type: integer
+    nullable: true
+  parsed_at:
+    type: datetime
+    nullable: true
+
+relationships:
+  - type: belongsTo
+    model: Organization
+  - type: belongsTo
+    model: ClaimDocument
+
+permissions:
+  policyholder:
+    actions: [index, show]
+    show_fields:
+      - id
+      - claim_document_id
+      - extracted_vin
+      - extracted_estimate_total
+      - confidence_score
+      - extraction_status
+      - line_item_count
+      - parsed_at
+    create_fields: []
+    update_fields: []
+  adjuster:
+    actions: [index, show, update]
+    show_fields: "*"
+    update_fields:
+      - extracted_data_json
+      - extracted_vin
+      - extracted_estimate_total
+      - confidence_score
+      - extraction_status
+      - line_item_count
+      - parsed_at
+  claims_manager:
+    actions: [index, show, store, update, destroy]
+    show_fields: "*"
+    create_fields: "*"
+    update_fields: "*"
