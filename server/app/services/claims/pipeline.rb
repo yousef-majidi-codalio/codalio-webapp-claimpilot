@@ -42,7 +42,9 @@ module Claims
 
     def decide(stp)
       if stp.approved?
-        Settlements::AutoApprove.call(@claim, user: @user)
+        result = Settlements::AutoApprove.call(@claim, user: @user)
+        enqueue_worker_review
+        result
       else
         route_to_review(stp)
         nil
@@ -71,9 +73,8 @@ module Claims
       enqueue_worker_review
     end
 
-    # Off the 8-second budget: when the claims-worker service is configured, the
-    # escalated claim is queued there too so the adjuster also has the worker's
-    # independent parse and fraud verdict. A no-op without the service.
+    # When the claims-worker service is configured, submit the claim job to the
+    # worker service too so both services participate in claim processing.
     def enqueue_worker_review
       return unless ClaimsWorker::Client.configured?
 

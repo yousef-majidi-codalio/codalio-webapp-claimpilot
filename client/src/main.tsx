@@ -1,13 +1,11 @@
 import { Component, StrictMode, type ErrorInfo, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 // Must be the first import: configureApi() has to run before any hook renders.
-import './lib/api'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { queryClient } from './lib/api'
+import { QueryClientProvider } from '@tanstack/react-query'
 import { AuthProvider } from '@rhino-dev/rhino-react'
 import './index.css'
 import App from './App.tsx'
-
-const queryClient = new QueryClient()
 
 class BootstrapErrorBoundary extends Component<
   { children: ReactNode },

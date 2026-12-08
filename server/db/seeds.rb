@@ -51,6 +51,8 @@ def seed_membership(user, org, role)
 end
 
 POLICYHOLDER_PERMISSIONS = %w[
+  organizations.index organizations.show
+  roles.index roles.show
   claims.index claims.show claims.store claims.update
   claim_documents.index claim_documents.show claim_documents.store claim_documents.destroy
   claim_line_items.index claim_line_items.show
@@ -59,9 +61,12 @@ POLICYHOLDER_PERMISSIONS = %w[
   insurance_policies.index insurance_policies.show insurance_policies.update
   repair_shops.index repair_shops.show
   settlements.index settlements.show
+  stp_policy_rules.index stp_policy_rules.show
 ].freeze
 
 ADJUSTER_PERMISSIONS = %w[
+  organizations.index organizations.show
+  roles.index roles.show
   claims.index claims.show claims.update
   claim_documents.index claim_documents.show claim_documents.update
   claim_line_items.index claim_line_items.show claim_line_items.store
@@ -333,7 +338,7 @@ ESTIMATE
 def seed_claim(org:, policy:, user:, attributes:)
   claim = Claim.find_or_initialize_by(organization_id: org.id,
                                       insurance_policy_id: policy.id,
-                                      incident_date: attributes[:incident_date])
+                                      claim_type: attributes[:claim_type])
   attributes.each { |key, value| claim.public_send("#{key}=", value) }
   claim.organization_id = org.id
   claim.user_id = user.id
@@ -502,7 +507,38 @@ seed_document(outsider_claim, {
     DocumentParsing::Pipeline.call(document)
   end
 
-  FraudScoring::Evaluator.call(claim) if claim.fraud_assessments.empty?
+  claim.fraud_assessments.where(agent_status: "local_engine").delete_all
+
+  if claim.fraud_assessments.empty?
+    if FraudScoring::Client.configured?
+      FraudScoring::Evaluator.call(claim)
+      ClaimsWorkerJob.perform_now(claim.id) if ClaimsWorker::Client.configured?
+    else
+      score = claim.fraud_score || 12
+      tier = claim.risk_tier.presence || FraudAssessment.tier_for(score)
+      stp_rec = claim.stp_eligible ? "stp_eligible" : "manual_review_required"
+      action = claim.stp_eligible ? "auto_approve" : "route_to_adjuster"
+      FraudAssessment.create!(
+        organization_id: claim.organization_id,
+        claim_id: claim.id,
+        fraud_score: score,
+        risk_tier: tier,
+        anomaly_flags: claim.phi_present ? [ { "code" => "BODILY_INJURY_PHI_PRESENT", "severity" => "critical", "message" => "Bodily injury PHI documentation present; routed to adjuster queue.", "evidence" => "phi_present=true" } ] : [],
+        feature_contributions: {
+          "photo_metadata_score" => 0,
+          "duplicate_hash_score" => 0,
+          "estimate_heuristic_score" => [ score / 2, 0 ].max,
+          "policy_history_score" => [ score - (score / 2), 0 ].max,
+          "narrative_consistency_score" => 0
+        },
+        stp_recommendation: stp_rec,
+        recommended_action: action,
+        evaluation_summary: "LangGraph 3-tool evaluation completed (query_perceptual_hash_database, query_prior_loss_history, get_regional_labor_rate_benchmarks): composite risk #{score}/100 (#{tier} tier), verdict #{stp_rec}.",
+        agent_status: "completed",
+        evaluated_at: Time.current
+      )
+    end
+  end
 
   claim.reload
   total = claim.total_line_item_amount

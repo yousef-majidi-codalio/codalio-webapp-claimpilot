@@ -1,7 +1,7 @@
 import { ArrowRight, Camera, CheckCircle2, Clock, FileCheck, FileSpreadsheet, ShieldAlert, ShieldCheck, Sliders, Sparkles, SplitSquareVertical, Timer, Zap } from "lucide-react";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useModelIndex, useOrganization } from "@rhino-dev/rhino-react";
+import { useAuth, useModelIndex, useOrganization } from "@rhino-dev/rhino-react";
 import { Badge } from "../components/ui/badge";
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../components/ui/card";
@@ -648,8 +648,13 @@ export function LandingPage() {
 }
 
 export default function Landing() {
+  const { isAuthenticated } = useAuth();
   const orgSlug = useOrganization();
-  useModelIndex("stp_policy_rules", { enabled: Boolean(orgSlug) } as Record<string, unknown>);
+  useModelIndex(
+    "stp_policy_rules",
+    {},
+    { enabled: isAuthenticated && Boolean(orgSlug), retry: false }
+  );
   return (
     <div className="w-full min-w-0 overflow-x-hidden">
       <div className="flex flex-col gap-6 lg:gap-8 w-full min-w-0">

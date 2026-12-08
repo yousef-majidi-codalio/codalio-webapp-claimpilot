@@ -43,6 +43,14 @@ class ShiftEndLockReleaseJob < ApplicationJob
       released += 1
     end
 
+    if ClaimsWorker::Client.configured?
+      begin
+        ClaimsWorker::Client.new.release_stale_locks(force: force)
+      rescue ClaimsWorker::Client::Error => e
+        Rails.logger.warn("[ClaimPilot] claims-worker release_stale_locks failed: #{e.message}")
+      end
+    end
+
     released
   end
 

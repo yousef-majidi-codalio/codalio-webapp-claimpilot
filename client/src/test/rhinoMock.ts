@@ -389,6 +389,7 @@ export function resetMockRhinoState(overrides?: Partial<MockRhinoState>) {
 
 export function createRhinoReactMock() {
   return {
+    configureApi: vi.fn(),
     useAuth: () => ({
       isAuthenticated: mockRhinoState.isAuthenticated,
       login: mockLogin,

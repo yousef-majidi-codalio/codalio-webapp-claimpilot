@@ -2,6 +2,7 @@ import { ArrowRight, BarChart3, Briefcase, Lock, LogIn, ShieldCheck, UserCheck }
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@rhino-dev/rhino-react";
+import { queryClient } from "../lib/api";
 import { setSessionUser } from "../lib/session";
 import { Badge } from "../components/ui/badge";
 import { Button } from "../components/ui/button";
@@ -89,6 +90,7 @@ function LoginSection0() {
       }
     );
 
+    queryClient.clear();
     navigate(explicitRoute ?? "/post-login", { replace: true });
   };
   return (

@@ -17,7 +17,22 @@ class ClaimsWorkerJob < ApplicationJob
     claim = Claim.find_by(id: claim_id)
     return false if claim.nil?
 
-    ClaimsWorker::Client.submit(claim)
+    job = ClaimsWorker::Client.submit(claim)
+    if job.is_a?(Hash) && claim.organization
+      Audit::Recorder.call(
+        organization: claim.organization,
+        claim: claim,
+        action: "claims_worker_processed",
+        category: "stp",
+        target_object: "Claim##{claim.id}",
+        severity: "info",
+        metadata: {
+          "worker_job_id" => job["id"] || job["job_id"],
+          "worker_status" => job["status"],
+          "worker_outcome" => job.dig("result", "decision", "outcome") || job.dig("decision", "outcome")
+        }
+      )
+    end
     true
   rescue ClaimsWorker::Client::Error => e
     Rails.logger.warn("[ClaimPilot] claims-worker submit failed for claim #{claim_id}: #{e.message}")

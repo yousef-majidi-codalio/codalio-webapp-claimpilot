@@ -516,18 +516,36 @@ function AdjusterClaimWorkbenchSection1() {
                       Dismiss non-fraudulent flags with a mandatory justification note to mark claim status as Risk Cleared.
                     </p>
                   </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      setClearRiskError(null);
-                      setClearRiskNote("");
-                      setClearRiskOpen(true);
-                    }}
-                    className="text-xs shrink-0"
-                  >
-                    Clear Risk
-                  </Button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        if (!organizationSlug || !numericId) return;
+                        void api
+                          .post(`/${organizationSlug}/claims/${numericId}/fraud-assessment`)
+                          .then(() => {
+                            refetchClaim();
+                            void assessmentsQuery.refetch();
+                          });
+                      }}
+                      className="text-xs shrink-0"
+                    >
+                      Re-Run LangGraph Agent
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setClearRiskError(null);
+                        setClearRiskNote("");
+                        setClearRiskOpen(true);
+                      }}
+                      className="text-xs shrink-0"
+                    >
+                      Clear Risk
+                    </Button>
+                  </div>
                 </div>
               </div>
             </TabsContent>

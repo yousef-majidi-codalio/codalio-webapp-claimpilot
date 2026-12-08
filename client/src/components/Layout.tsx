@@ -19,6 +19,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { useAuth, useOrganization, useUserRole, storage } from "@rhino-dev/rhino-react";
+import { queryClient } from "../lib/api";
 import { useCurrentUser, clearSessionUser } from "../lib/session";
 import Footer from "./Footer";
 import { Avatar, AvatarFallback } from "./ui/avatar";
@@ -76,6 +77,7 @@ export default function Layout({
   const handleSignOut = async () => {
     clearSessionUser();
     await logout();
+    queryClient.clear();
     navigate("/login", { replace: true });
   };
 

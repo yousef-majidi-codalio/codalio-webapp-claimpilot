@@ -32,3 +32,21 @@ class User < ApplicationRecord
     !!phi_certified
   end
 end
+
+module RhinoAuthLoginUserPayload
+  def login
+    super
+    return unless response.status == 200
+
+    user = User.find_by(email: params[:email].to_s.strip)
+    return unless user
+
+    payload = JSON.parse(response.body)
+    payload["user"] ||= user.as_json(except: %w[password_digest api_token reset_password_token])
+    self.response_body = payload.to_json
+  end
+end
+
+if defined?(Rhino::AuthController) && !Rhino::AuthController.ancestors.include?(RhinoAuthLoginUserPayload)
+  Rhino::AuthController.prepend(RhinoAuthLoginUserPayload)
+end

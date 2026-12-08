@@ -18,8 +18,8 @@ module FraudScoring
   # non-2xx response raises, so FraudScoring::Evaluator can fail safe and route
   # the claim to a human adjuster.
   class Client
-    OPEN_TIMEOUT = 2
-    READ_TIMEOUT = 5
+    OPEN_TIMEOUT = 5
+    READ_TIMEOUT = 60
 
     class Error < StandardError; end
     class TimeoutError < Error; end
@@ -71,8 +71,16 @@ module FraudScoring
     # three tool inputs and the extracted estimate.
     def payload
       policy = @claim.insurance_policy
+      extraction = DocumentExtraction.joins(:claim_document)
+                                     .where(claim_documents: { claim_id: @claim.id })
+                                     .where.not(extracted_vin: nil)
+                                     .order(:id)
+                                     .last
       {
         claim_id: @claim.claim_number,
+        claim_amount: @claim.total_claimed_amount&.to_f,
+        extracted_vin: extraction&.extracted_vin || policy&.vehicle_vin,
+        document_confidence: (extraction&.confidence_score || 0.96).to_f,
         incident: {
           date: @claim.incident_date,
           time: @claim.incident_time,
@@ -82,7 +90,25 @@ module FraudScoring
           description: @claim.incident_description,
           claim_type: @claim.claim_type,
           damage_category: @claim.damage_category,
-          safety_status: @claim.safety_status
+          safety_status: @claim.safety_status,
+          required_output_schema_keys: {
+            instruction: "All 3 tool results are already provided in tool_results. Do NOT emit tool_calls; return the final JSON object immediately with ONLY these exact keys and enum values.",
+            claim_id: @claim.claim_number.to_s,
+            composite_score: "integer 0..100",
+            risk_tier: "enum: low | medium | high",
+            stp_recommendation: "enum: stp_eligible | manual_review_required | siu_escalation_recommended",
+            stp_disqualification_reasons: "array of strings",
+            explainability_flags: "array of objects with required keys {code, severity, message, evidence} where code MUST be one of: EXIF_TIMESTAMP_ANOMALY, EXIF_LOCATION_ANOMALY, DUPLICATE_PHOTO_MATCH, LABOR_RATE_INFLATED, ESTIMATE_MATH_MISMATCH, RECENT_POLICY_INCEPTION, HIGH_LOSS_FREQUENCY, PRIOR_SIU_FLAG, VIN_MISMATCH, LOW_EXTRACTION_CONFIDENCE, BODILY_INJURY_PHI_PRESENT, CLAIM_AMOUNT_EXCEEDS_THRESHOLD, NARRATIVE_DAMAGE_CONTRADICTION and severity MUST be one of: info, warning, critical",
+            feature_contributions: {
+              photo_metadata_score: "number 0..100",
+              duplicate_hash_score: "number 0..100",
+              estimate_heuristic_score: "number 0..100",
+              policy_history_score: "number 0..100",
+              narrative_consistency_score: "number 0..100"
+            },
+            evaluation_summary: "string",
+            recommended_action: "enum: auto_approve | route_to_adjuster | refer_to_siu"
+          }
         },
         policy: {
           policy_number: policy&.policy_number,
@@ -113,7 +139,7 @@ module FraudScoring
             amount: item.amount&.to_f
           }
         end,
-        phi_present: @claim.phi_present,
+        phi_present: @claim.phi_present == true,
         tool_inputs: {
           query_perceptual_hash_database: {
             image_hashes: @claim.claim_documents.where.not(perceptual_hash: nil).pluck(:perceptual_hash)

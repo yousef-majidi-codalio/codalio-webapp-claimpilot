@@ -12,7 +12,7 @@ class StpPolicyRulePolicy < Rhino::ResourcePolicy
         "max_fraud_score",
         "allowed_claim_types",
         "is_active"
-      ] if has_role?(user, "adjuster")
+      ] if has_role?(user, "adjuster") || has_role?(user, "policyholder")
     return [ "*" ] if has_role?(user, "claims_manager")
     []
   end

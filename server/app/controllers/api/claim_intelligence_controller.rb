@@ -86,6 +86,8 @@ module Api
         }, status: :service_unavailable
       end
 
+      ClaimsWorkerJob.perform_now(@claim.id) if ClaimsWorker::Client.configured?
+
       render json: { claim_id: @claim.id, assessment: assessment_payload(result) }, status: :ok
     end
 
@@ -95,6 +97,11 @@ module Api
       return unless authorize_claim(:show?)
 
       assessment = @claim.fraud_assessments.order(:id).last
+      if (assessment.nil? || assessment.agent_status == "local_engine") && FraudScoring::Client.configured?
+        evaluated = FraudScoring::Evaluator.call(@claim)
+        assessment = evaluated if evaluated.is_a?(FraudAssessment)
+      end
+
       if assessment.nil?
         return render json: { claim_id: @claim.id, assessment: nil,
                               fraud_agent_failed: @claim.fraud_agent_failed? }, status: :ok
@@ -110,6 +117,7 @@ module Api
 
       result = StpEngine::Evaluator.call(@claim)
       settlement = result.approved? ? Settlements::AutoApprove.call(@claim, user: current_user) : nil
+      ClaimsWorkerJob.perform_now(@claim.id) if ClaimsWorker::Client.configured?
 
       render json: {
         claim_id: @claim.id,
